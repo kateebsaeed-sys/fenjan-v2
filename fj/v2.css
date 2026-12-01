@@ -298,3 +298,31 @@ body:not(.fj-side) .fjmini{display:block;width:clamp(120px,34vw,180px);margin:0 
 .fjmenu .fjtag{margin-top:2px}
 @media (max-width:620px){.fjlogo,.view.game .fjlogo{height:58px}}
 @media (orientation:landscape) and (max-height:520px){.fjlogo,.view.game .fjlogo{height:42px}.fjbiglogo{width:min(230px,40vw);margin-top:-30px}}
+
+/* ---------- letters game (Dec 2026): board sized to the frame it sits in, on every screen ---------- */
+.lettergrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:620px;margin-inline:auto;gap:12px}
+.lettergrid .catpick .vis img.fjcov{width:100%;height:100%;object-fit:cover}
+.view.game.lmode > .hexwrap{container-type:inline-size;display:grid;place-items:center;box-sizing:border-box}
+.view.game.lmode .hexboard{--pad:calc(var(--hw) * .45);--hw:clamp(34px, min(calc((100cqw - 16px) / 6.45), calc((100dvh - 330px) / 5.55)), 100px)}
+.view.game.lmode > .hexwrap + .row .muted{color:#ffe7b0;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.view.game.lmode > .hexwrap + .row .btn.ghost{background:rgba(255,244,220,.95);color:#5e1019;border:2px solid var(--goldline)}
+.view.game.lmode .lscore .tm .nm span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}
+@media (orientation:portrait){
+  .view.game.lmode > .lscore .mid .left{display:none}
+  .view.game.lmode > .hexwrap{padding:6px;border-width:3px;border-radius:20px}
+}
+@media (orientation:landscape) and (min-width:640px){
+  #app > .view.game.lmode:has(> .hexwrap){box-sizing:border-box;height:100dvh;display:grid;grid-template-columns:minmax(190px,27%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto minmax(0,1fr);column-gap:14px;row-gap:10px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+  .view.game.lmode > .topbar{grid-column:1/-1}
+  .view.game.lmode > .lwin{grid-column:1;grid-row:3;margin:0;font-size:clamp(16px,2vw,24px);border-radius:18px}
+  .view.game.lmode:has(> .hexwrap) > .score{grid-column:1;grid-row:4;grid-template-columns:1fr;margin:0;align-self:auto}
+  .view.game.lmode > .hexwrap{grid-column:2;grid-row:2/7;container-type:size;min-height:0;height:100%;padding:8px}
+  .view.game.lmode > .hexwrap + .row{grid-column:1;grid-row:5;margin-top:0!important;flex-direction:column;gap:8px;text-align:center}
+  .view.game.lmode .hexboard{--pad:calc(var(--hw) * .42);--hw:clamp(26px, min(calc((100cqw - 14px) / 6.35), calc((100cqh - 12px) / 5.45)), 140px)}
+}
+@media (orientation:landscape) and (max-height:520px){
+  #app > .view.game.lmode:has(> .hexwrap){grid-template-columns:minmax(160px,32%) minmax(0,1fr);row-gap:6px}
+  .view.game.lmode > .hexwrap{padding:4px;border-width:2px;border-radius:16px}
+  .view.game.lmode > .hexwrap + .row .muted{font-size:12px}
+  .view.game.lmode > .lscore .ptsrow .muted{display:none}
+}
