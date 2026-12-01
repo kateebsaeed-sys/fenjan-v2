@@ -301,7 +301,7 @@ vQuestion = function(){
   if(!cfg || mediaOf(q) || qType(q)!=="normal") return h;
   const n = +String(q.id).split("-").pop();
   if(!cur.revealed){
-    const src = `fj/q/${q.cat}-q${hash(q.id)%cfg.pool+1}.webp`;
+    const src = `fj/q/${cfg.pcat||q.cat}-q${hash(q.id)%cfg.pool+1}.webp`;
     h = h.replace('<div class="qtext', `<img class="qimg fjqimg" src="${src}" alt="" onerror="this.remove()"><div class="qtext`);
   } else if(cfg.ans && n>=0){
     h = h.replace('<div class="answer">', `<img class="qimg fjaimg" src="fj/q/${q.cat}-a${n}.webp" alt="" onerror="this.remove()"><div class="answer">`);
