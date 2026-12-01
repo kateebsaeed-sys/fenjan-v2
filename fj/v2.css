@@ -271,3 +271,21 @@ body:not(.fj-side) .fjmini{display:block;width:clamp(120px,34vw,180px);margin:0 
 .fjqimg{max-height:22vh;width:auto}
 .fjaimg{max-height:28vh;width:auto}
 @media (orientation:landscape) and (max-height:520px){.fjqimg{max-height:20vh}.fjaimg{max-height:24vh}}
+/* ---------- 1 Dec: header + very short landscape fixes ---------- */
+.rotatehint{display:none!important}
+.brand small,.view.game .brand small{letter-spacing:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:12px;font-weight:600}
+@media (max-width:620px){
+  .topbar,.view.game .topbar{justify-content:space-between;padding-inline-start:60px;gap:8px}
+  .topbar .row{position:static}
+  .brand,.view.game .brand{padding:3px 16px 4px;border-radius:18px}
+  .brand .logo,.view.game .brand .logo{font-size:26px}
+  .brand small,.view.game .brand small{font-size:10px}
+  .topbar .btn.small,.view.game .topbar .btn.small{padding:5px 12px;font-size:13px;white-space:nowrap}
+}
+@media (orientation:landscape) and (max-height:360px){
+  #app > .view.game:has(> .board){height:auto;min-height:100dvh}
+  .view.game > .board{grid-template-rows:repeat(2,auto)}
+  .view.game > .board .side{grid-template-rows:repeat(3,auto)}
+  .view.game > .board .side .tile{min-height:26px;line-height:1.15;font-size:15px}
+  .view.game > .board .cover{min-height:84px}
+}
