@@ -289,3 +289,12 @@ body:not(.fj-side) .fjmini{display:block;width:clamp(120px,34vw,180px);margin:0 
   .view.game > .board .side .tile{min-height:26px;line-height:1.15;font-size:15px}
   .view.game > .board .cover{min-height:84px}
 }
+/* ---------- official logo ---------- */
+.brand.haslogo,.view.game .brand.haslogo{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.fjlogo{display:block;height:clamp(64px,9vh,96px);width:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.view.game .fjlogo{height:clamp(62px,10vh,96px)}
+.fjmenuv .topbar .brand{visibility:hidden}
+.fjbiglogo{display:block;width:min(420px,78vw);height:auto;margin:-40px auto 0;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4));animation:fjpop .5s ease}
+.fjmenu .fjtag{margin-top:2px}
+@media (max-width:620px){.fjlogo,.view.game .fjlogo{height:58px}}
+@media (orientation:landscape) and (max-height:520px){.fjlogo,.view.game .fjlogo{height:42px}.fjbiglogo{width:min(230px,40vw);margin-top:-30px}}

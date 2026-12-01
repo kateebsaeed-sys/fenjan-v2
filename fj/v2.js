@@ -90,6 +90,11 @@ setSide(); sideMQ.addEventListener ? sideMQ.addEventListener("change", setSide) 
 /* ---------- small helpers ---------- */
 const sub = () => ui.fjs || "menu";
 const goSub = s => { ui.fjs = s; ui.view = "home"; render(); window.scrollTo({top:0}); };
+/* ---------- official logo (1 Dec) ---------- */
+{
+const _tb = topbar;
+topbar = function(extra){ return _tb(extra).replace(/<span><span class="logo">[\s\S]*?<\/small><\/span>/, '<img class="fjlogo" src="fj/logo-s.webp" alt="فنجان · لعبة الجمعات العُمانية">').replace('class="brand"','class="brand haslogo"'); };
+}
 const logoBar = () => `<button class="fjhome" data-fj="menu" aria-label="الرئيسية">⌂</button>`;
 function topbarFJ(extra){ return topbar(extra).replace('<div class="topbar">', `<div class="topbar">${logoBar()}`); }
 
@@ -99,9 +104,9 @@ vHome = function(){
   const s = sub();
   const saved = lsGet(LS), canResume = saved && saved.board && Object.values(saved.board).flat().some(t=>!t.used);
   const mini = p => `<img class="fjmini" src="${FJ+p}.webp" alt="">`;
-  if(s==="menu") return `<div class="view">${topbarFJ("")}
+  if(s==="menu") return `<div class="view fjmenuv">${topbarFJ("")}
     <div class="fjmenu">
-      <div class="fjtag">لعبة الجمعات العُمانية · كل سؤال فنجان، وكل جواب نقطة</div>
+      <img class="fjbiglogo" src="fj/logo.webp" alt="فنجان · لعبة الجمعات العُمانية"><div class="fjtag">كل سؤال فنجان، وكل جواب نقطة</div>
       ${mini("welcome")}
       <div class="fjmodes">
         <button class="fjmode cat" data-fj="sections"><span class="ico">❓</span><h3>لعبة الفئات</h3><p>٦ فئات، ٣٦ سؤال، ومعاهم ٣ وسائل مساعدة</p><span class="gbtn">العب الآن ▶</span></button>
