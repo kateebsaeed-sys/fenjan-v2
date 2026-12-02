@@ -6,12 +6,54 @@ const FJ = "fj/";
 const POSES = {
   welcome:"welcome", thinking:"thinking", correct:"correct", wrong:"wrong", win:"win",
   q_scratch:"q_scratch", q_coffee:"q_coffee", q_watch:"q_watch", q_point:"q_point",
-  a_present:"a_present", a_card:"a_card"
+  a_present:"a_present", a_card:"a_card",
+  laugh:"fn/laugh", nervous:"fn/nervous", talk:"fn/talk", hot:"fn/hot",
+  "fa:welcome":"fa/welcome", "fa:thinking":"fa/thinking", "fa:correct":"fa/correct", "fa:wrong":"fa/wrong",
+  "fa:win":"fa/win", "fa:talk":"fa/talk", "fa:argue":"fa/argue", "fa:pour":"fa/pour"
 };
-const QPOOL = ["thinking","q_scratch","q_coffee","q_watch","q_point"];
-const APOOL = ["a_present","a_card"];
+/* Fenjan (fn) and Fenjana (fa) share the host spot; whoever speaks steps in */
+const QPOOL = {fn:["thinking","q_scratch","q_coffee","q_watch","q_point"], fa:["fa:thinking","fa:talk"]};
+const APOOL = {fn:["a_present","a_card"], fa:["fa:talk","fa:welcome"]};
 const have = new Set();             // poses whose image actually loaded
-const LINES = {1:"يا حيّ الله بالشباب! أنا فنجان، خويكم في اللعب!",2:"كفوووو! عليك علوم!",3:"هاااه؟ ما عليه، الجايات أكثر!",4:"بعدكم تفكروا؟ أروح أسوي لكم قهوة؟",5:"ستمية نقطة! هذي يبغالها مخ صاحي!",6:"الوقت يروح! بسرعة!",7:"كفوووو والله! تستاهلوا الفوز!",8:"تعادل؟ تو موه نسوي؟",9:"لو كل إجابة صحيحة عليها فنجان قهوة، خلّصتوا البن!"};
+const LINES = {
+  fn1:"يا حيّ الله بالشباب! أنا فنجان، خويكم في اللعب والتحديات! مستعدين؟ يلا نبدأ!",
+  fn2:"كفوووو! عليك علوم! شكلك شارب دلة قهوة كاملة!", fn3:"هاااه؟ موه ذي الإجابة؟ ما عليه، الجايات أكثر!",
+  fn4:"بعدكم تفكروا؟ أروح أسوي لكم قهوة وأرجع؟", fn5:"أووووه! ستمية نقطة! هذي يبغالها مخ صاحي!",
+  fn6:"هيه هيه! الوقت يروح! باقي لكم خمس ثواني!", fn7:"كفوووو والله! تستاهلوا الفوز يا أبطال!",
+  fn8:"هاااه! تعادل؟ تو موه نسوي؟", fn9:"لو كل إجابة صحيحة عليها فنجان قهوة، كان خلّصتوا البن اللي في عُمان!",
+  fn10:"صح! كفو عليكم!", fn11:"لا لا لا… مب هي!", fn12:"ولا أحد عرفها؟! حتى أنا كنت بتلخبط فيها!",
+  fn13:"ثلاث صح ورا بعض؟! منو معلّمكم؟!", fn14:"اختاروا أقسامكم على كيفكم، وأنا جاهز بالأسئلة!",
+  fn15:"ست فئات بس! اختاروا زين، ترا ما في رجعة!", fn16:"يلا حطّوا أسماء فرقكم، وخلّوها أسماء تخوّف!",
+  fn17:"ألو؟ في أحد هني؟ القهوة بردت!", fn18:"فنجانة تقول إني أسألها؟ لا تصدقونها، هي اللي تنقل مني!",
+  fa1:"يا هلا والله! نوّرتونا يا جماعة! أنا فنجانة، ومستعدة أشوف من أذكى فريق فيكم!",
+  fa2:"يا سلام عليكم! كذا الشطارة ولا بلاش! حتى فنجان ما كان بيعرف يجاوب!", fa3:"أوووه! ما عليه، تصير تصير! شدّوا حيلكم!",
+  fa4:"موه السالفة؟ بعدكم تفكروا؟ أحس السؤال دوّخكم شوي!", fa5:"ستمية نقطة! هذا السؤال يبغاله تركيز… ورّوني منو البطل فيكم!",
+  fa6:"يا ويلي! خمس ثواني بس! يلا يلا، قولوا أي شي!", fa7:"مبرووووك يا أبطال! فزتوا وبجدارة!",
+  fa8:"تعادل؟! ولا واحد يبغى يتنازل! أنا وفنجان بنحكم بينكم!",
+  fa9:"بقولكم سر… فنجان يقول إنه يعرف كل الأجوبة، بس بيني وبينكم، يسألني قبل كل لعبة!",
+  fa10:"صح عليكم! برافو!", fa11:"قريبة… بس مب هي!", fa12:"ولا أحد؟! يعني السؤال غلبكم كلكم؟ هالنقطة تروح للقهوة!",
+  fa13:"ثالث جواب صح ورا بعض؟! إنتوا مب طبيعيين اليوم!", fa14:"اختاروا الأقسام اللي تحبونها، وأنا عندي لكم أسئلة تحمّس!",
+  fa15:"اختاروا ست فئات… وأنا بشوف ذوقكم!", fa16:"حطّوا أسماء فرقكم! وخلّوها حلوة، مب فريق واحد وفريق اثنين!",
+  fa17:"يا جماعة… صرت أعدّ حبات البن من الملل! يلا اضغطوا شي!", fa18:"نص الوقت راح يا جماعة! فكّروا بسرعة، ترا فنجان بدا يتثاوب!",
+  fa19:"يلا يا أبطال! أنا واثقة فيكم، ورّونا شطارتكم!"
+};
+/* [voice key, speaker, pose (null = a thinking pose)] for each moment of the game */
+const LN = {
+  start:[["fn1","fn","welcome"],["fa1","fa","fa:welcome"]],
+  correct:[["fn2","fn","correct"],["fn10","fn","correct"],["fa2","fa","fa:correct"],["fa10","fa","fa:correct"]],
+  none:[["fn3","fn","wrong"],["fn11","fn","wrong"],["fn12","fn","wrong"],["fa3","fa","fa:wrong"],["fa11","fa","fa:wrong"],["fa12","fa","fa:wrong"]],
+  streak:[["fn13","fn","laugh"],["fa13","fa","fa:correct"]],
+  joke:[["fn9","fn","laugh"]], cheer:[["fa19","fa","fa:correct"]], secret:[["fa9","fa","fa:talk"]],
+  q600:[["fn5","fn",null],["fa5","fa",null]],
+  half:[["fn4","fn",null],["fa4","fa",null],["fa18","fa",null]],
+  five:[["fn6","fn","q_watch"],["fa6","fa","fa:thinking"]],
+  win:[["fn7","fn","win"],["fa7","fa","fa:win"]],
+  tie:[["fn8","fn","correct"],["fa8","fa","fa:talk"]],
+  sections:[["fn14","fn","welcome"],["fa14","fa","fa:welcome"]],
+  cats:[["fn15","fn","talk"],["fa15","fa","fa:talk"]],
+  teams:[["fn16","fn","welcome"],["fa16","fa","fa:talk"]],
+  idle:[["fn17","fn","q_coffee"],["fa17","fa","fa:thinking"]]
+};
 
 /* ---------- groups (same lists as the original home page) ---------- */
 const OMAN = ["history","geo","places","heritage","people","omecon","ompolitics","omproverbs","omfood","omsports","omnumbers"], ISL = ["surah","reciters","qcomplete","qsaid","qwords","prophets","sahaba","seerah","qwomen","qnums"], FOOT = ["whoami","transfers","guessclub"], GEOG = ["anthem","flags"], MIND = ["mind-riddles","mind-logic","mind-math","mind-seq","mind-words","mind-emoji","mind-trick","mind-odd"], PICS = ["pics","pics-anime","pics-oman","pics-tribes"], WK = ["wk-football","wk-anime"], LANG = ["lang-fr","lang-es","lang-tr","lang-ja","lang-hi"], ENG = ["en-jobs","en-fruits","en-veg","en-animals","en-birds","en-food","en-clothes","en-vehicles","en-objects","en-tech","en-body","en-nature","en-sports","en-places","en-feelings","en-actions","en-colors","en-family","en-opposites","en-phrases","en-idioms","en-grammar","en-vocab"], FAME = ["fm-leaders","fm-genius","fm-legends","fm-actors","fm-singers","fm-sports","fm-social"];
@@ -41,47 +83,71 @@ host.querySelectorAll("img").forEach(im => { im.onload = () => have.add(im.datas
 const $ = id => document.getElementById(id);
 const pick = (pool, avoid) => { const l = pool.filter(p=>have.has(p) && p!==avoid); return l.length ? l[Math.random()*l.length|0] : (have.has(pool[0]) ? pool[0] : "welcome"); };
 
-let curPose = "welcome", hideT = 0;
+let curPose = "welcome", who = "fn", hideT = 0;
+const whoOf = p => String(p).startsWith("fa:") ? "fa" : "fn";
 function pose(p, text, fx){
-  if(!have.has(p) && p!=="welcome") p = p.startsWith("a_") ? "welcome" : p.startsWith("q_") ? "thinking" : p;
+  if(!have.has(p)){
+    if(whoOf(p)==="fa") p = have.has("fa:welcome") ? "fa:welcome" : "welcome";
+    else if(p!=="welcome") p = p.startsWith("a_") ? "welcome" : p.startsWith("q_") ? "thinking" : "welcome";
+  }
+  const b = $("fjbody"), w = whoOf(p);
+  if(w!==who){ who = w; host.classList.toggle("isfa", w==="fa"); b.classList.remove("swap"); void b.offsetWidth; b.classList.add("swap"); setTimeout(()=>b.classList.remove("swap"), 600); }
   curPose = p;
   host.querySelectorAll("#fjbody img").forEach(m => m.classList.toggle("on", m.dataset.p===p));
-  const b = $("fjbody"); b.classList.remove("jump","shake");
+  b.classList.remove("jump","shake");
   if(fx){ void b.offsetWidth; b.classList.add(fx); setTimeout(()=>b.classList.remove(fx), 900); }
   if(text!==undefined){ $("fjbub").textContent = text; host.classList.remove("fjpop"); void host.offsetWidth; host.classList.add("fjpop"); }
 }
+const rest = () => who==="fa" ? "fa:welcome" : "welcome";
 function peek(ms){ if(!document.body.classList.contains("fj-side") && (ui.view==="question"||ui.view==="lq")) return; host.classList.add("fjpeek"); clearTimeout(hideT); if(ms) hideT = setTimeout(()=>{ if(!src) host.classList.remove("fjpeek"); }, ms); }
 function unpeek(){ clearTimeout(hideT); hideT = setTimeout(()=>host.classList.remove("fjpeek"), 900); }
 
 /* ---------- voice (Web Audio: unlocked by the first tap, then plays anytime) ---------- */
 let muted = false; try{ muted = localStorage.getItem("fj-mute")==="1"; }catch(e){}
-let ctx = null, src = null, after = null; const buf = {};
-function paintMute(){ $("fjmute").textContent = muted ? "🔇 صوت فنجان" : "🔊 صوت فنجان"; }
+let ctx = null, src = null, after = null, tok = 0; const buf = {}, loading = {};
+function paintMute(){ $("fjmute").textContent = muted ? "🔇 الصوت" : "🔊 الصوت"; }
 paintMute();
+function load(k){
+  if(buf[k]) return Promise.resolve(buf[k]);
+  if(!ctx) return Promise.reject(new Error("locked"));
+  return loading[k] || (loading[k] = fetch(FJ+"v/"+k+".mp3").then(r=>{ if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+    .then(a=>new Promise((ok,no)=>ctx.decodeAudioData(a,ok,no))).then(b=>buf[k]=b).catch(e=>{ delete loading[k]; throw e; }));
+}
+const CORE = ["fn1","fa1","fn2","fn10","fa2","fa10","fn3","fn11","fn12","fa3","fa11","fa12","fn5","fa5","fn6","fa6","fn4","fa4","fa18","fn7","fa7","fn8","fa8"];
 function unlock(){
   if(ctx || muted) { if(ctx && ctx.state!=="running") ctx.resume(); return; }
   try{ ctx = new (window.AudioContext||window.webkitAudioContext)(); ctx.resume(); }catch(e){ return; }
-  for(let i=1;i<=9;i++) fetch(FJ+"v"+i+".mp3").then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>ctx.decodeAudioData(a,ok,no))).then(b=>buf[i]=b).catch(()=>{});
+  CORE.forEach(k=>load(k).catch(()=>{}));
 }
 document.addEventListener("pointerdown", unlock, true);
 document.addEventListener("keydown", unlock, true);
-function stopVoice(){ if(src){ src.onended=null; try{src.stop()}catch(e){} src=null; } $("fjbody").classList.remove("talk"); $("fjskip").hidden = true; }
-function say(n, then){
-  stopVoice(); after = then || null;
-  if(!$("fjbub").textContent) $("fjbub").textContent = LINES[n] || "";
-  if(muted || !ctx || !buf[n]){ if(then) setTimeout(()=>{ const t=after; after=null; t&&t(); }, 300); unpeek(); return; }
-  if(ctx.state!=="running") ctx.resume();
-  src = ctx.createBufferSource(); src.buffer = buf[n]; src.connect(ctx.destination);
-  const b = $("fjbody"); setTimeout(()=>{ if(src) b.classList.add("talk"); }, 650);
-  $("fjskip").hidden = false; peek();
-  src.onended = () => { src = null; b.classList.remove("talk"); $("fjskip").hidden = true; unpeek(); const t=after; after=null; t&&t(); };
-  src.start();
+function stopVoice(){ tok++; if(src){ src.onended=null; try{src.stop()}catch(e){} src=null; } $("fjbody").classList.remove("talk"); $("fjskip").hidden = true; }
+function say(k, then){
+  stopVoice(); after = then || null; const my = tok;
+  if(!$("fjbub").textContent) $("fjbub").textContent = LINES[k] || "";
+  const fin = () => { if(my!==tok) return; const t=after; after=null; t&&t(); };
+  if(muted || !ctx){ setTimeout(fin, 300); unpeek(); return; }
+  load(k).then(b => {
+    if(my!==tok || muted) return;
+    if(ctx.state!=="running") ctx.resume();
+    src = ctx.createBufferSource(); src.buffer = b; src.connect(ctx.destination);
+    const body = $("fjbody"); setTimeout(()=>{ if(src && my===tok) body.classList.add("talk"); }, 500);
+    $("fjskip").hidden = false; peek();
+    src.onended = () => { src = null; body.classList.remove("talk"); $("fjskip").hidden = true; unpeek(); fin(); };
+    src.start();
+  }).catch(()=>{ setTimeout(fin, 300); unpeek(); });
+}
+/* one line for a moment of the game: picks a speaker (not the same line twice in a row) */
+const lastLine = {};
+function react(kind, fx, then){
+  const all = LN[kind], l = all.length>1 ? all.filter(x=>x[0]!==lastLine[kind]) : all;
+  const c = l[Math.random()*l.length|0]; lastLine[kind] = c[0];
+  pose(c[2] || pick(QPOOL[c[1]], curPose), LINES[c[0]], fx); say(c[0], then);
 }
 $("fjskip").onclick = () => { const t = after; after = null; stopVoice(); unpeek(); t && t(); };
-$("fjmute").onclick = () => { muted = !muted; try{ localStorage.setItem("fj-mute", muted?"1":"0"); }catch(e){} if(muted) stopVoice(); else unlock(); paintMute(); };
-/* a question's own clip always wins over Fenjan */
+$("fjmute").onclick = () => { muted = !muted; try{ localStorage.setItem("fj-mute", muted?"1":"0"); }catch(e){} if(muted){ stopVoice(); endScene(); } else unlock(); paintMute(); };
+/* a question's own clip always wins over the hosts */
 document.addEventListener("play", e => { if(e.target && /^(audio|video)$/i.test(e.target.tagName)) stopVoice(); }, true);
-
 /* side column on wide landscape screens, pop-in host on phones */
 const sideMQ = matchMedia("(min-width:760px) and (min-aspect-ratio:5/4)");
 const setSide = () => document.body.classList.toggle("fj-side", sideMQ.matches);
@@ -195,7 +261,9 @@ document.addEventListener("click", e => {
 }, true);
 
 /* ---------- react to what the game just drew ---------- */
-let lastQ = null, nCorrect = 0, mid = false, warned = false, lastView = null, lastSub = null;
+let lastQ = null, streak = 0, mid = false, warned = false, lastView = null, lastSub = null;
+let G = {bet:false, sc2:false, sc4:false, secret:false, scenes:0, lastSceneAt:-9};   // per-game flags
+const spoke = {}; const once = (k, ms) => { const n = Date.now(); if(spoke[k] && n-spoke[k] < (ms||180000)) return false; spoke[k] = n; return true; };
 function qInfo(){
   if(ui.view==="question" && game && game.cur){
     const t = game.board[game.cur.cat][game.cur.idx], q = curQ() || {};
@@ -205,36 +273,61 @@ function qInfo(){
   if(ui.view==="lq" && lg && lg.cur) return {key:"l:"+lg.cur.i+":"+lg.cur.qid, pts:0, media:false, revealed:lg.cur.revealed, ask:true};
   return null;
 }
+const usedTiles = () => game ? Object.values(game.board).flat().filter(t=>t.used).length : 0;
+const allTiles = () => game ? Object.values(game.board).flat().length : 0;
+function afterAward(t){
+  const next = () => maybeScene();
+  if(t===null){ streak = 0; react("none", "shake", next); return; }
+  streak++;
+  const gap = game ? Math.abs(game.teams[0].score-game.teams[1].score) : 0;
+  if(streak===3 || streak===6) react("streak", "jump", next);
+  else if(!G.secret && usedTiles()>=6 && Math.random()<.15){ G.secret = true; react("secret", "jump", ()=>{ pose("laugh", LINES.fn18, "jump"); say("fn18", next); peek(6000); }); }
+  else if(gap>=1000 && Math.random()<.25) react("cheer", "jump", next);
+  else if(Math.random()<.1) react("joke", "jump", next);
+  else react("correct", "jump", next);
+}
+function endReact(){
+  const [a,b] = game.teams, tie = a.score===b.score;
+  if(G.bet && !tie && !muted && ctx){ pose(rest(), ""); setTimeout(()=>{ if(ui.view==="end") playScene(5); }, 900); return; }
+  react(tie?"tie":"win", "jump");
+}
 function afterRender(){
   const v = ui.view, s = sub();
-  
   const p = pending; pending = null;
   const qi = qInfo();
-  if(p && p.k==="award" || p && p.k==="laward"){
+  if(p && (p.k==="award" || p.k==="laward")){
     const t = p.t==="none" ? null : +p.t;
-    if(v==="end"){ const [a,b] = game.teams, tie = a.score===b.score; pose(tie?"correct":"win", tie?"تعادل؟ تو موه نسوي؟":`كفوووو ${game.teams[a.score>b.score?0:1].name}!`, "jump"); say(tie?8:7); }
-    else if(p.k==="laward" && lg && lg.winner!==null){ pose("win", `كفوووو ${lg.teams[lg.winner]}!`, "jump"); say(7); }
-    else if(t===null){ pose("wrong", "معليه، الجايات أكثر!", "shake"); say(3); }
-    else { nCorrect++; const funny = nCorrect%3===0; pose("correct", funny ? LINES[9] : "كفوووو! عليك علوم!", "jump"); say(funny?9:2); }
+    if(v==="end") endReact();
+    else if(p.k==="laward" && lg && lg.winner!==null) react("win", "jump");
+    else afterAward(t);
     peek(4500); lastQ = null; return;
   }
-  if(p && p.k==="start"){ pose("welcome", v==="letters" ? "يلا! اختاروا الحرف وابدأوا!" : "يا حيّ الله بالشباب! اختاروا فئة وابدأوا التحدي!", "jump"); say(1); peek(5000); return; }
+  if(p && p.k==="start"){
+    if(v==="board"){ G = {bet:false, sc2:false, sc4:false, secret:false, scenes:0, lastSceneAt:-9}; streak = 0; }
+    let seen = false; try{ seen = localStorage.getItem("fj-sc1")==="1"; }catch(e){}
+    if(v==="board" && !seen && !muted && ctx){ try{ localStorage.setItem("fj-sc1","1"); }catch(e){} pose(rest(), ""); playScene(1); return; }
+    react("start", "jump"); if(v==="letters") $("fjbub").textContent = "يلا! اختاروا الحرف وابدأوا!"; peek(5000); return;
+  }
   if(qi){
     if(qi.key!==lastQ){ lastQ = qi.key; mid = false; warned = false; if(!document.body.classList.contains("fj-side")) host.classList.remove("fjpeek");
-      if(qi.pts===600 && !qi.media && qi.ask){ pose(pick(QPOOL,curPose), "ستمية نقطة! هذي يبغالها مخ صاحي!"); say(5); }
-      else { pose(pick(QPOOL,curPose), ["شدّوا حيلكم!","فكروا زين…","منو يعرف الإجابة؟","ركّزوا يا أبطال!"][Math.random()*4|0]); peek(3000); }
+      if(qi.pts===600 && !qi.media && qi.ask) react("q600");
+      else { pose(pick(QPOOL[who],curPose), ["شدّوا حيلكم!","فكروا زين…","منو يعرف الإجابة؟","ركّزوا يا أبطال!"][Math.random()*4|0]); peek(3000); }
     }
-    if(p && p.k==="reveal"){ stopVoice(); pose(pick(APOOL), "تفضلوا الإجابة!", "jump"); peek(3500); }
+    if(p && p.k==="reveal"){ stopVoice(); pose(pick(APOOL[who]), "تفضلوا الإجابة!", "jump"); peek(3500); }
     return;
   }
   if(v!==lastView || s!==lastSub){
     lastQ = null;
     const T = {menu:"يا حيّ الله! اختاروا اللعبة", sections:"اختاروا أقسامكم المفضلة للمنافسة!", teams:"يلا نجهّز الفرق… منو التحدي اليوم؟"};
-    if(v==="home") pose("welcome", s.startsWith("group:") ? "اختاروا اللي يناسب لعبتكم!" : T[s] || "");
-    else if(v==="board"){ pose(have.has("q_point")?"q_point":"welcome", `دور ${game.teams[game.turn].name}، اختاروا فئة!`); }
-    else if(v==="letters") pose("welcome", lg && lg.winner===null ? `دور ${lg.teams[lg.turn]} يختار الحرف` : "");
+    if(v==="home"){
+      const k = s==="sections" ? "sections" : s.startsWith("group:") ? "cats" : s==="teams" ? "teams" : null;
+      if(k && ctx && !muted && once(k)) react(k);
+      else pose(rest(), s.startsWith("group:") ? "اختاروا اللي يناسب لعبتكم!" : T[s] || "");
+    }
+    else if(v==="board"){ pose(who==="fa" ? "fa:talk" : have.has("q_point")?"q_point":"welcome", `دور ${game.teams[game.turn].name}، اختاروا فئة!`); }
+    else if(v==="letters") pose(rest(), lg && lg.winner===null ? `دور ${lg.teams[lg.turn]} يختار الحرف` : "");
     else if(v==="end"){ const [a,b] = game.teams; pose(a.score===b.score?"correct":"win", a.score===b.score?"تعادل!":"كفو والله!"); }
-    else pose("welcome", "");
+    else pose(rest(), "");
   }
   lastView = v; lastSub = s;
 }
@@ -246,9 +339,118 @@ const _paint = paintTimer;
 paintTimer = function(){
   _paint.apply(this, arguments);
   const qi = qInfo(); if(!qi || qi.revealed || !qi.ask || qi.media || !timer.run) return;
-  if(!mid && timer.total>=30 && timer.left===Math.floor(timer.total/2)){ mid = true; if(!src && Math.random()<.6){ pose(pick(QPOOL,curPose), LINES[4]); say(4); } }
-  if(!warned && timer.total>=15 && timer.left===5){ warned = true; pose(have.has("q_watch")?"q_watch":curPose, "الوقت يروح! بسرعة!", "shake"); say(6); }
+  if(!mid && timer.total>=30 && timer.left===Math.floor(timer.total/2)){ mid = true; if(!src && Math.random()<.6) react("half"); }
+  if(!warned && timer.total>=15 && timer.left===5){ warned = true; react("five", "shake"); }
 };
+
+/* nobody touched anything for a while on a menu or the board */
+let lastAct = Date.now();
+["pointerdown","keydown"].forEach(e => document.addEventListener(e, () => { lastAct = Date.now(); }, true));
+setInterval(() => {
+  if(document.hidden || src || sceneOn || muted || !ctx) return;
+  if((ui.view==="board" || ui.view==="home") && Date.now()-lastAct > 50000){ lastAct = Date.now(); react("idle"); peek(6000); }
+}, 5000);
+
+/* ---------- cinematic scenes: the two walk in, bicker, and walk off (always skippable) ---------- */
+/* t = when each line starts in the clip (seconds); each line: [speaker, pose, text] */
+const SCENES = {
+  1:{in:{fn:0, fa:3.2}, t:[0,4.06,7.55,11.04], L:[
+    ["fn","welcome","يا حيّ الله بالشباب! أنا فنجان، وهذي…"],
+    ["fa","argue","وأنا فنجانة! والأذكى بعد 😏"],
+    ["fn","laugh","الأذكى؟ اللي أمس حسبت الصقر حمامة!"],
+    ["fa","argue","كان بعيد! يلا نبدأ قبل لا يفضحني أكثر!"]]},
+  2:{t:[0,3.75,6.05,9.14,12.63], L:[
+    ["fn","talk","فنجانة، وين القهوة اللي وعدتيني فيها؟"],
+    ["fa","pour","هذي هي، تفضّل… أووبس!"],
+    ["fn","burnt","حاااار! صبّيتيها عليّ!"],
+    ["fa","correct","عادي، إنت فنجان أصلاً!"],
+    ["fn","nervous","…صح والله 😅"]]},
+  3:{t:[0,5.68,11.22,13.65,16.43], L:[
+    ["fn","argue","فنجانة، أراهنك إن الفريق الأول بيفوز اليوم."],
+    ["fa","argue","وأنا أقول الثاني! واللي يخسر يسوي القهوة أسبوع كامل."],
+    ["fn","nervous","أسبوع كامل؟… خليني أفكر شوي."],
+    ["fa","correct","شفتوا؟ خاف!"],
+    ["fn","crossed","ما خفت! بس… القهوة غالية هالأيام."]]},
+  4:{t:[0,5.02,7.06,12.18,16.05], L:[
+    ["fn","hot","أوف، الحر اليوم! أحس القهوة اللي فيني بتغلي."],
+    ["fa","correct","لا تشتكي، إنت مصنوع للحر!"],
+    ["fn","talk","زين، بس على الأقل شغّلوا لي المكيف!"],
+    ["fa","talk","يا جماعة، لا تشغلونه… خلّوه يتبخّر شوي 🤭"],
+    ["fn","burnt","هاه؟! سمعتش!"]]},
+  5:{t:[0,3.89,9.71,12.79,15.78], L:[
+    ["fn","win","مبروك للفايزين! واليوم القهوة عليكم!"],
+    ["fa","argue","لا لا، القهوة على فنجان… لأنه خسر الرهان!"],
+    ["fn","nervous","هاه؟! أي رهان؟ ما أذكر شي!"],
+    ["fa","correct","شفتوا؟ يتهرّب!"],
+    ["fn","laugh","خلاص خلاص… الحلوى عليكم، والقهوة عليّ!"]]}
+};
+const FNART = {welcome:"welcome", win:"win", correct:"correct", wrong:"wrong", thinking:"thinking"};
+const art = (w, p) => FJ + (w==="fa" ? "fa/"+p : (FNART[p] || "fn/"+p)) + ".webp";
+const sc = document.createElement("div"); sc.className = "fjsc"; sc.hidden = true;
+sc.innerHTML = `<div class="fjsc-dim"></div><button class="fjsc-skip">تخطّي المشهد ⏭</button>
+  <div class="fjsc-stage"><div class="act fa"><div class="sb"></div><div class="bd"><img alt="فنجانة"></div></div><div class="act fn"><div class="sb"></div><div class="bd"><img alt="فنجان"></div></div></div>`;
+document.body.appendChild(sc);
+const A = {fa:sc.querySelector(".act.fa"), fn:sc.querySelector(".act.fn")};
+let sceneOn = false, scTimers = [], scSrc = null, scDone = null;
+const later = (ms, f) => scTimers.push(setTimeout(f, ms));
+function actPose(w, p){ A[w].querySelector("img").src = art(w, p); }
+function walk(w, where, ms){ const a = A[w]; actPose(w, "walk"); a.classList.add("walking"); a.style.transitionDuration = ms+"ms"; a.dataset.at = where; later(ms, () => a.classList.remove("walking")); }
+function bubble(w, text){ ["fa","fn"].forEach(k => { const b = A[k].querySelector(".sb"); if(k===w){ b.textContent = text; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop","on"); A[k].classList.add("talk"); } else { b.classList.remove("on"); A[k].classList.remove("talk"); } }); }
+function playScene(n, done){
+  const S = SCENES[n]; if(!S || sceneOn || muted || !ctx) { done && done(); return; }
+  sceneOn = true; scDone = done || null; G.scenes++; G.lastSceneAt = usedTiles();
+  stopVoice(); host.classList.add("fjhide");
+  S.L.forEach(([w,p]) => { const im = new Image(); im.src = art(w, p); }); ["fa","fn"].forEach(w => { const im = new Image(); im.src = art(w, "walk"); });
+  load("sc"+n).then(b => {
+    if(!sceneOn) return;
+    ["fa","fn"].forEach(w => { A[w].className = "act "+w; A[w].dataset.at = "off"; A[w].querySelector(".sb").className = "sb"; A[w].style.transitionDuration = "0ms"; });
+    sc.hidden = false; void sc.offsetWidth; sc.classList.add("on");
+    const WALK = 1300, inn = S.in || {fn:0, fa:0};
+    ["fa","fn"].forEach(w => later(inn[w]*1000 + 40, () => walk(w, "in", WALK)));
+    later(WALK + 60, () => { if(!inn.fa) actPose("fa", "welcome"); if(!inn.fn) actPose("fn", "welcome"); });
+    later(WALK*.85, () => {
+      if(!sceneOn) return;
+      if(ctx.state!=="running") ctx.resume();
+      scSrc = ctx.createBufferSource(); scSrc.buffer = b; scSrc.connect(ctx.destination);
+      scSrc.onended = () => { scSrc = null; later(500, exitScene); };
+      scSrc.start();
+      S.L.forEach(([w, p, text], i) => later(S.t[i]*1000, () => {
+        if(!A[w].classList.contains("walking")) actPose(w, p);
+        else later(400, () => actPose(w, p));
+        bubble(w, text);
+        if(p==="burnt" || p==="hot") { A[w].classList.remove("shake"); void A[w].offsetWidth; A[w].classList.add("shake"); }
+      }));
+    });
+  }).catch(() => endScene());
+}
+function exitScene(){
+  if(!sceneOn) return;
+  bubble(null, ""); ["fa","fn"].forEach(w => { A[w].classList.add("leaving"); walk(w, "off", 1300); });
+  later(1350, endScene);
+}
+function endScene(){
+  if(!sceneOn) return; sceneOn = false;
+  scTimers.forEach(clearTimeout); scTimers = [];
+  if(scSrc){ scSrc.onended = null; try{ scSrc.stop(); }catch(e){} scSrc = null; }
+  sc.classList.remove("on"); setTimeout(()=>{ if(!sceneOn) sc.hidden = true; }, 350);
+  host.classList.remove("fjhide");
+  const d = scDone; scDone = null; d && d();
+}
+sc.querySelector(".fjsc-skip").onclick = e => { e.stopPropagation(); endScene(); };
+/* scenes come between turns on the board, never during a question */
+function maybeScene(){
+  if(ui.view!=="board" || !game || sceneOn || muted || !ctx) return;
+  const u = usedTiles(), all = allTiles();
+  if(u - G.lastSceneAt < 3 || G.scenes >= 3) return;
+  if(!G.bet && u >= Math.floor(all/2)){ G.bet = true; playScene(3); return; }
+  if(!G.sc2 && u >= 8){ G.sc2 = true; if(Math.random()<.6) { playScene(2); return; } }
+  if(!G.sc4 && u >= Math.floor(all*.72)){ G.sc4 = true; if(Math.random()<.6) { playScene(4); return; } }
+}
+/* warm the clip a scene is about to need */
+setInterval(() => { if(!ctx || muted || ui.view!=="board" || !game) return; const u = usedTiles(), all = allTiles();
+  if(u>=6) load("sc2").catch(()=>{}); if(u>=all/2-3) load("sc3").catch(()=>{}); if(u>=all*.72-3) load("sc4").catch(()=>{}); if(G.bet) load("sc5").catch(()=>{}); }, 4000);
+setTimeout(() => { if(ctx && !muted) load("sc1").catch(()=>{}); }, 1500);
+document.addEventListener("pointerdown", () => { if(ctx && !muted) { let seen=false; try{ seen = localStorage.getItem("fj-sc1")==="1"; }catch(e){} if(!seen) load("sc1").catch(()=>{}); } }, {once:false, passive:true});
 
 /* team B is green in the category game */
 const _nameB = nameB;

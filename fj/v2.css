@@ -400,3 +400,36 @@ body:not(.fj-side) .fjmini{display:block;width:clamp(120px,34vw,180px);margin:0 
 .hexboard{box-shadow:0 0 0 3px #f6c64f,0 0 0 6px rgba(40,8,12,.55),0 12px 30px rgba(0,0,0,.35);border-radius:8px}
 /* whose turn: the board glows in that team's colour */
 .board.fjturn,.hexwrap.fjturn{border-color:var(--tc);box-shadow:0 0 0 2px var(--goldline),0 0 0 5px var(--tc),0 0 34px 6px var(--tc),0 16px 40px rgba(0,0,0,.45);transition:box-shadow .4s,border-color .4s}
+
+/* ---------- Fenjana shares the host spot (2 Dec) ---------- */
+.fjh .fjb.swap{animation:fjswap .55s cubic-bezier(.3,1.4,.5,1)}
+@keyframes fjswap{from{transform:translateY(18%) scale(.85);opacity:0}}
+.fjh.isfa .bub{background:#fff1ee;border-color:#c9963a}
+.fjh{transition:opacity .3s}
+.fjh.fjhide{opacity:0}
+body:not(.fj-side) .fjh.fjhide{transform:translateY(105%)}
+
+/* ---------- cinematic scenes: the two walk across the page ---------- */
+.fjsc{position:fixed;inset:0;z-index:90;pointer-events:auto;opacity:0;transition:opacity .35s}
+.fjsc[hidden]{display:none}
+.fjsc.on{opacity:1}
+.fjsc-dim{position:absolute;inset:0;background:linear-gradient(to top,rgba(30,6,8,.85),rgba(30,6,8,.5) 55%,rgba(30,6,8,.3))}
+.fjsc-skip{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);font-family:var(--body);font-weight:800;font-size:15px;background:#5e1019;color:#ffe7b0;border:2px solid var(--goldline);border-radius:999px;padding:7px 18px;box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer}
+.fjsc-stage{position:absolute;left:0;right:0;bottom:0;height:min(62vh,560px);overflow:visible}
+.fjsc .act{position:absolute;bottom:2%;height:min(56vh,60vw,470px);aspect-ratio:3/4;transition-property:left,right;transition-timing-function:linear}
+.fjsc .act.fa{left:-50%}.fjsc .act.fa[data-at=in]{left:max(4%,calc(50% - min(56vh,60vw,470px)*.82))}
+.fjsc .act.fn{right:-50%}.fjsc .act.fn[data-at=in]{right:max(4%,calc(50% - min(56vh,60vw,470px)*.82))}
+.fjsc .act.fa[data-at=off]{left:-50%}.fjsc .act.fn[data-at=off]{right:-50%}
+.fjsc .bd{position:absolute;inset:0;transform-origin:50% 100%;animation:fjidle 3.2s ease-in-out infinite}
+.fjsc .bd img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45))}
+.fjsc .act.leaving .bd img{transform:scaleX(-1)}
+.fjsc .act.walking .bd{animation:fjwalk .42s ease-in-out infinite}
+.fjsc .act.talk:not(.walking) .bd{animation:fjtalk .5s ease-in-out infinite alternate}
+.fjsc .act.shake .bd{animation:fjshake .6s ease-in-out}
+@keyframes fjwalk{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5%) rotate(2deg)}}
+.fjsc .sb{position:absolute;bottom:96%;left:50%;width:max-content;max-width:min(44vw,420px);transform:translateX(-50%) scale(.6);opacity:0;background:#fff8e8;color:#3a1410;border:3px solid var(--goldline);border-radius:20px;padding:9px 15px;font-family:var(--display);font-size:clamp(16px,3vmin,27px);line-height:1.45;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:opacity .2s,transform .25s cubic-bezier(.3,1.5,.5,1)}
+.fjsc .act.fa .sb{background:#fff1ee}
+.fjsc .sb::after{content:"";position:absolute;bottom:-12px;left:50%;margin-left:-10px;border:10px solid transparent;border-top-color:var(--goldline);border-bottom:0}
+.fjsc .sb.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:620px){.fjsc .sb{max-width:52vw;font-size:14px;padding:7px 10px}.fjsc .act.fa .sb{left:62%}.fjsc .act.fn .sb{left:38%}}
+@media (prefers-reduced-motion:reduce){.fjsc .act{transition-duration:0ms!important}.fjsc .bd{animation:none!important}}
