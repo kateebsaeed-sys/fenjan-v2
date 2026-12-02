@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Lalezar;src:url(Lalezar-Regular.ttf)}
+@font-face{font-family:Cairo;src:url(Cairo.ttf);font-weight:200 1000}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#123}
+#c{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#2f6df2 0%,#1c4fd6 55%,#1640b8 100%);font-family:Cairo,Lalezar,sans-serif}
+#c>svg.topo{position:absolute;inset:0;width:100%;height:100%}
+.abs{position:absolute}
+.tile{background:linear-gradient(#ffffff,#eceef3);border-radius:34px;box-shadow:0 10px 0 #b9bfcc,0 14px 22px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.arrow{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#b14df5,#7a1fd0);border:6px solid #fff;box-shadow:0 5px 10px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;z-index:3}
+.yr{font-family:Cairo;font-weight:900;color:#fff;font-size:58px;-webkit-text-stroke:10px #111;paint-order:stroke fill;letter-spacing:1px;text-shadow:0 5px 0 #111}
+.ttl{font-family:Lalezar;color:#fff;-webkit-text-stroke:12px #0b1440;paint-order:stroke fill;text-shadow:0 7px 0 #0b1440;line-height:1.15;text-align:center}
+.y{color:#ffe23a}
+.flag{border-radius:50%;overflow:hidden;border:7px solid #fff;box-shadow:0 6px 12px rgba(0,0,0,.4);background:#fff}
+.flag img{width:100%;height:100%;object-fit:cover;display:block}
+.pill{background:#111;color:#ffe9a8;font-family:Cairo;font-weight:800;border-radius:8px;padding:1px 12px;font-size:22px;white-space:nowrap;box-shadow:0 3px 0 #000}
+.lbl{font-family:Cairo;font-weight:900;color:#fff;-webkit-text-stroke:7px #0b1440;paint-order:stroke fill;text-align:center}
+</style></head><body><div id="c"></div>
+<script>
+const C = document.getElementById('c');
+// seeded rnd
+let seed=1; const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+function topo(w,h,s){
+  seed=s||7; let out='';
+  const centers=[[w*(.15+rnd()*.2),h*(.2+rnd()*.3)],[w*(.6+rnd()*.3),h*(.55+rnd()*.35)],[w*(.4+rnd()*.3),h*(rnd())]];
+  centers.forEach(([cx,cy],ci)=>{
+    const ph=[rnd()*6,rnd()*6,rnd()*6];
+    for(let k=1;k<18;k++){
+      const R=k*Math.max(w,h)/15; let d='';
+      for(let i=0;i<=120;i++){const t=i/120*Math.PI*2;
+        const r=R*(1+.13*Math.sin(3*t+ph[0]+k*.07)+.07*Math.sin(5*t+ph[1]-k*.05)+.04*Math.sin(2*t+ph[2]));
+        d+=(i?'L':'M')+(cx+r*Math.cos(t)).toFixed(1)+' '+(cy+r*.8*Math.sin(t)).toFixed(1);}
+      out+=`<path d="${d}Z" fill="none" stroke="rgba(120,180,255,${ci==1?.22:.15})" stroke-width="${(w>700?4:2.5)+(k%3)}"/>`;
+    }
+  });
+  return `<svg class="topo" viewBox="0 0 ${w} ${h}">${out}</svg>`;
+}
+function setSize(w,h,s){C.style.width=w+'px';C.style.height=h+'px';C.innerHTML=topo(w,h,s);}
+function add(html){C.insertAdjacentHTML('beforeend',html);}
+const chev=`<svg width="44" height="44" viewBox="0 0 40 40"><path d="M14 7 L28 20 L14 33" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const flag=(code,size)=>`<div class="flag" style="width:${size}px;height:${size}px"><img src="flags/${code}.svg"></div>`;
+// generic club shield (NOT the real crest): club colours + name
+let sid=0;
+function shield(cl,w){
+  if(cl.img) return `<img src="${cl.img}" style="width:${w}px;height:${w}px;object-fit:contain;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))">`;
+  const id='s'+(sid++); const [a,b,c3]=cl.c; const st=cl.s||'stripes';
+  let fill='';
+  if(st==='stripes'){for(let i=0;i<7;i++)fill+=`<rect x="${i*30}" y="0" width="30" height="240" fill="${i%2?b:a}"/>`;}
+  else if(st==='hoops'){for(let i=0;i<8;i++)fill+=`<rect x="0" y="${i*30}" width="210" height="30" fill="${i%2?b:a}"/>`;}
+  else if(st==='half'){fill=`<rect width="105" height="240" fill="${a}"/><rect x="105" width="105" height="240" fill="${b}"/>`;}
+  else if(st==='diag'){fill=`<rect width="210" height="240" fill="${a}"/><path d="M0 70 L210 190 L210 240 L0 120Z" fill="${b}"/>`;}
+  else if(st==='band'){fill=`<rect width="210" height="240" fill="${a}"/><rect x="0" y="95" width="210" height="60" fill="${b}"/>`;}
+  else if(st==='cross'){fill=`<rect width="210" height="240" fill="${a}"/><rect x="80" width="50" height="240" fill="${b}"/>`;}
+  else {fill=`<rect width="210" height="240" fill="${a}"/>`;}
+  const tc=cl.t||'#fff', sc=cl.ts||'#0b1440', ring=c3||'#d9b24a';
+  const name=cl.n; const fs=name.length>9?30:name.length>6?36:44;
+  return `<svg width="${w}" height="${w*240/210}" viewBox="-6 -6 222 252">
+   <defs><clipPath id="${id}"><path d="M105 0 L210 22 L210 120 Q210 200 105 240 Q0 200 0 120 L0 22Z"/></clipPath></defs>
+   <g clip-path="url(#${id})">${fill}<path d="M0 0 H210 V60 Q105 85 0 60Z" fill="rgba(255,255,255,.18)"/></g>
+   <path d="M105 0 L210 22 L210 120 Q210 200 105 240 Q0 200 0 120 L0 22Z" fill="none" stroke="${ring}" stroke-width="10"/>
+   <path d="M105 13 L198 32 L198 120 Q198 190 105 226 Q12 190 12 120 L12 32Z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
+   ${cl.star?`<path d="M105 34 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2z" fill="#ffd94a" stroke="#7a5a00" stroke-width="2"/>`:''}
+   <text x="105" y="140" text-anchor="middle" font-family="Lalezar" font-size="${fs}" fill="${tc}" stroke="${sc}" stroke-width="9" paint-order="stroke" >${name}</text>
+  </svg>`;
+}
+function jersey(col,num,w){ // col [body, sleeve, number]
+  const [a,b,n]=col;
+  return `<svg width="${w}" height="${w}" viewBox="0 0 300 300">
+  <path d="M95 30 Q150 60 205 30 L285 75 L255 140 L225 125 L225 280 L75 280 L75 125 L45 140 L15 75Z" fill="${a}" stroke="#0b1440" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M285 75 L255 140 L225 125 L240 70Z M15 75 L45 140 L75 125 L60 70Z" fill="${b}" stroke="#0b1440" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M110 36 Q150 70 190 36" fill="none" stroke="${b}" stroke-width="12"/>
+  <text x="150" y="225" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="120" fill="${n||'#fff'}" stroke="#0b1440" stroke-width="10" paint-order="stroke">${num}</text></svg>`;
+}
+const R={};
+// ---------- transfers ----------
+R.trq=d=>{ // d.path [{club, y}]
+  const n=d.path.length, per=n<=4?n:Math.ceil(n/2), rows=Math.ceil(n/per);
+  const T=per>=5?210:250, gap=per>=5?60:70, W=Math.max(1400,per*(T+gap)+60), rowH=T+110, H=rows*rowH+60; setSize(W,H,d.seed);
+  for(let r=0;r<rows;r++){
+    const items=d.path.slice(r*per,(r+1)*per), m=items.length, tot=m*T+(m-1)*gap, x0=(W-tot)/2, y=40+r*rowH;
+    items.forEach((it,i)=>{
+      const x=x0+(m-1-i)*(T+gap); // RTL order
+      add(`<div class="tile abs" style="left:${x}px;top:${y}px;width:${T}px;height:${T}px">${shield(it.club,170)}</div>`);
+      add(`<div class="yr abs" style="left:${x}px;top:${y+T+12}px;width:${T}px;text-align:center">${it.y}</div>`);
+      if(i<m-1) add(`<div class="arrow abs" style="left:${x-gap/2-46}px;top:${y+T/2-46}px;transform:scaleX(-1)">${chev}</div>`);
+    });
+    if(r<rows-1){}
+  }
+};
+R.tra=d=>{ // d.name1,d.name2,d.flag,d.kit,d.num
+  setSize(1400,800,d.seed);
+  add(`<div class="abs" style="left:70px;top:120px">${jersey(d.kit,d.num,560)}</div>`);
+  add(`<div class="abs" style="left:80px;top:90px">${flag(d.flag,170)}</div>`);
+  add(`<div class="ttl abs" style="right:60px;top:${d.name2?210:300}px;width:700px;font-size:${d.fs||150}px">${d.name1}${d.name2?`<br><span class="y">${d.name2}</span>`:''}</div>`);
+};
+// ---------- guess club ----------
+const FORM={
+ '433':[[.2,.13],[.5,.1],[.8,.13],[.22,.42],[.5,.42],[.78,.42],[.08,.7],[.32,.68],[.68,.68],[.92,.7],[.5,.9]],
+ '442':[[.35,.12],[.65,.12],[.08,.4],[.36,.42],[.64,.42],[.92,.4],[.08,.7],[.32,.68],[.68,.68],[.92,.7],[.5,.9]],
+ '4321':[[.5,.1],[.32,.3],[.68,.3],[.2,.5],[.5,.52],[.8,.5],[.08,.72],[.32,.72],[.68,.72],[.92,.72],[.5,.91]],
+ '3421':[[.5,.09],[.3,.26],[.7,.26],[.06,.45],[.36,.46],[.64,.46],[.94,.45],[.2,.67],[.5,.67],[.8,.67],[.5,.91]],
+ '4231':[[.5,.1],[.15,.3],[.5,.32],[.85,.3],[.35,.52],[.65,.52],[.08,.72],[.32,.72],[.68,.72],[.92,.72],[.5,.91]],
+ '352':[[.35,.12],[.65,.12],[.5,.36],[.08,.42],[.3,.48],[.7,.48],[.92,.42],[.22,.72],[.5,.74],[.78,.72],[.5,.91]],
+ '343':[[.15,.13],[.5,.1],[.85,.13],[.08,.4],[.36,.42],[.64,.42],[.92,.4],[.2,.67],[.5,.67],[.8,.67],[.5,.91]]
+};
+function pitch(x,y,w,h){
+  return `<svg class="abs" style="left:${x}px;top:${y}px" width="${w}" height="${h}" viewBox="0 0 100 100" preserveAspectRatio="none">
+  <g fill="none" stroke="#fff" stroke-width=".5" vector-effect="non-scaling-stroke" style="stroke-width:3px">
+  <path d="M12 6 L88 6 L98 96 L2 96Z" vector-effect="non-scaling-stroke"/>
+  <path d="M7 48 L93 48" vector-effect="non-scaling-stroke"/>
+  <ellipse cx="50" cy="48" rx="9" ry="6" vector-effect="non-scaling-stroke"/>
+  <path d="M34 6 L34 16 L66 16 L66 6" vector-effect="non-scaling-stroke"/>
+  <path d="M30 96 L31 78 L69 78 L70 96" vector-effect="non-scaling-stroke"/>
+  <path d="M42 96 L42.5 89 L57.5 89 L58 96" vector-effect="non-scaling-stroke"/>
+  <path d="M42 78 Q50 72 58 78" vector-effect="non-scaling-stroke"/></g></svg>`;
+}
+R.clq=d=>{ setSize(980,600,d.seed); add(pitch(20,20,940,560));
+  FORM[d.f].forEach(([px,py],i)=>{const s=118; add(`<div class="abs" style="left:${40+px*900-s/2}px;top:${20+py*560-s/2}px">${flag(d.p[i][0],s)}</div>`)});
+};
+R.cla=d=>{ setSize(1130,600,d.seed);
+  add(`<div class="abs" style="left:0;top:0;width:300px;height:600px;background:linear-gradient(160deg,#7b2ff7,#4b10b8);box-shadow:6px 0 0 #2b0a73"></div>`);
+  add(`<div class="abs" style="left:45px;top:40px">${shield(d.club,210)}</div>`);
+  add(`<div class="ttl abs y" style="left:0;top:340px;width:300px;font-size:${d.club.n.length>8?48:62}px">${d.club.n}</div>`);
+  if(d.sub) add(`<div class="lbl abs" style="left:0;top:470px;width:300px;font-size:30px">${d.sub}</div>`);
+  add(pitch(340,20,770,560));
+  FORM[d.f].forEach(([px,py],i)=>{const s=78, cx=360+px*730, cy=20+py*560-14;
+    add(`<div class="abs" style="left:${cx-s/2}px;top:${cy-s/2}px">${flag(d.p[i][0],s)}</div>`);
+    add(`<div class="abs pill" style="left:${cx}px;top:${cy+s/2-4}px;transform:translateX(-50%)">${d.p[i][1]}</div>`);});
+};
+// ---------- square cards (QART) ----------
+R.sq=d=>{ // generic square answer/question card 480x480
+  const S=480; setSize(S,S,d.seed);
+  let top='';
+  if(d.flag) top=`<div class="abs" style="left:${S/2-(d.fsz||150)/2}px;top:${d.ty||40}px">${flag(d.flag,d.fsz||150)}</div>`;
+  if(d.flags){const k=d.flags.length, s=k>3?96:k>2?110:130, tot=k*s+(k-1)*14; d.flags.forEach((f,i)=>top+=`<div class="abs" style="left:${S/2-tot/2+i*(s+14)}px;top:50px">${flag(f,s)}</div>`);}
+  if(d.emoji) top=`<div class="tile abs" style="left:${S/2-105}px;top:36px;width:210px;height:210px;font-size:${d.esz||130}px;line-height:1">${d.emoji}</div>`;
+  if(d.svg) top=`<div class="abs" style="left:${S/2-(d.sw||220)/2}px;top:${d.sy||26}px">${d.svg}</div>`;
+  if(d.club) top=`<div class="abs" style="left:${S/2-105}px;top:24px">${shield(d.club,210)}</div>`;
+  if(d.kit) top=`<div class="abs" style="left:${S/2-125}px;top:${d.flag?60:20}px">${jersey(d.kit,d.num,250)}</div>`+(d.flag?`<div class="abs" style="left:40px;top:28px">${flag(d.flag,110)}</div>`:'');
+  add(top);
+  const t=d.t||''; const fs=d.tfs||(t.length>16?44:t.length>11?54:t.length>7?66:80);
+  add(`<div class="ttl abs ${d.white?'':'y'}" style="left:14px;right:14px;top:${d.tt||300}px;font-size:${fs}px">${t}</div>`);
+  if(d.sub) add(`<div class="lbl abs" style="left:14px;right:14px;top:${d.st||410}px;font-size:${d.sfs||30}px">${d.sub}</div>`);
+};
+R.letq=d=>{ // shuffled letters
+  const n=d.l.length, T=n>6?150:180, gap=22, W=Math.max(980,n*(T+gap)+80), H=420; setSize(W,H,d.seed);
+  const tot=n*T+(n-1)*gap, x0=(W-tot)/2;
+  d.l.forEach((ch,i)=>{ add(`<div class="tile abs" style="left:${x0+(n-1-i)*(T+gap)}px;top:${(H-T)/2-10}px;width:${T}px;height:${T}px;font-family:Lalezar;font-size:${T*.62}px;color:#4b10b8">${ch}</div>`); });
+};
+R.shielda=d=>{ setSize(1130,600,d.seed);
+  add(`<div class="abs" style="left:110px;top:50px">${shield(d.club,400)}</div>`);
+  add(`<div class="ttl abs y" style="right:40px;top:${d.sub?190:240}px;width:560px;font-size:${d.club.n.length>8?92:118}px">${d.t||d.club.n}</div>`);
+  if(d.sub) add(`<div class="lbl abs" style="right:40px;top:380px;width:560px;font-size:44px">${d.sub}</div>`);
+};
+window.render=(d)=>{sid=0;(R[d.type])(d);return [C.offsetWidth,C.offsetHeight]};
+</script></body></html>
