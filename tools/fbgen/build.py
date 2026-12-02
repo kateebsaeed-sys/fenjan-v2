@@ -1,3 +1,4 @@
+import os
 import json, random
 from d_common import KIT, CL
 from d_whoami import W
@@ -5,7 +6,6 @@ from d_transfers import T
 from d_clubs import G, L
 from d_new import CATS, NUMS
 
-import os
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')) + '/'
 jobs = []; js = {}
 def J(**k): jobs.append(k)
@@ -73,6 +73,10 @@ for cid, cat in CATS.items():
         if 'flag' in s and 'tt' not in s: s.update(fsz=190, ty=40, tt=255, st=372)
         if 'emoji' in s: s.setdefault('tt', 275); s.setdefault('st', 385)
         if 'flags' in s: s.setdefault('tt', 215); s.setdefault('st', 340)
+        artf = f'art/{cid}-{i:02d}.png'
+        if os.path.exists(artf):
+            for k in ('emoji', 'flags', 'fsz', 'ty', 'esz'): s.pop(k, None)
+            s.update(art=artf, tt=305, st=400)
         if cid == 'stadiums':
             s.update(wphoto=f'stadiums/{STAD[i]}.jpg', credit='صورة: ويكيبيديا', tt=300, st=398)
             s.pop('fsz', None); s.pop('ty', None)
@@ -80,6 +84,10 @@ for cid, cat in CATS.items():
     if cid == 'stadiums':
         for k, key in enumerate(['campnou', 'maracana', 'lusail', 'wembley', 'azteca', 'allianz']):
             J(type='sq', seed=700 + k, wphoto=f'stadiums/{key}.jpg', blur=1, big='؟', t='خمّن الملعب', tt=300, sub='ملاعب العالم', st=398, out=REPO + f'fj/q/stadiums-q{k+1}.webp')
+        continue
+    if os.path.exists(f'art/q-{cid}.png'):
+        for k, a in enumerate([f'art/q-{cid}.png', 'art/q-tunnel.png', 'art/q-ball.png']):
+            J(type='sq', seed=700 + k, art=a, t='خمّن الجواب', tt=305, sub=cat['name'], st=400, out=REPO + f'fj/q/{cid}-q{k+1}.webp')
         continue
     for k, e in enumerate(cat['pool']):
         J(type='sq', seed=700 + k, emoji=e, t='؟', tfs=150, tt=255, sub=cat['name'], st=405, out=REPO + f'fj/q/{cid}-q{k+1}.webp')
