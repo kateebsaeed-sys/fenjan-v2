@@ -169,7 +169,7 @@ async function hostResume(saved){
   try{
     await DB.init();
     const g = await DB.getRoom(saved.code);
-    S.g = g || saved.g; S.sec = saved.sec || {};
+    S.g = g || saved.g; S.sec = saved.sec || {}; S.lastCmd = saved.lc || "";
     if(!g) await DB.setRoom(saved.code, stamp(S.g));
     hostAttach(saved.code);
   }catch(e){ S.err = "ما قدرنا نرجّع الغرفة."; }
@@ -179,23 +179,35 @@ function hostAttach(code){
   S.role = "host"; S.code = code;
   if(location.hash !== "#host") history.replaceState(null, "", location.pathname + location.search + "#host");
   S.unsubs.push(DB.watchPlayers(code, list => { S.players = list; hostSync(); }));
-  clearInterval(S.hostH); S.hostH = setInterval(hostTick, 400);
+  startTicker();
+  keepAwake();
   save();
 }
-function save(){ lsSet(HOST_KEY, {code:S.code, g:S.g, sec:S.sec, at:Date.now()}); }
+// عدّاد التلفاز داخل Worker: كروم يبطّئ مؤقتات التبويب لو انخفى، والـWorker أقل تأثر
+function startTicker(){
+  if(S.hostH) return;
+  try{
+    const w = new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessage(0),400)"], {type:"text/javascript"})));
+    w.onmessage = hostTick; S.hostH = w;
+  }catch(e){ S.hostH = setInterval(hostTick, 400); }
+}
+let wake = null;
+async function keepAwake(){ try{ if("wakeLock" in navigator && !wake && document.visibilityState === "visible"){ wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => wake = null); } }catch(e){} }
+document.addEventListener("visibilitychange", () => { if(S.role === "host") keepAwake(); });
+function save(){ lsSet(HOST_KEY, {code:S.code, g:S.g, sec:S.sec, lc:S.lastCmd, at:Date.now()}); }
 function stamp(g){ g.now = Date.now(); return g; }
-let pushT = null, pushing = false, pushAgain = false;
+// Firestore يتحمّل تقريباً كتابة وحدة في الثانية لنفس الوثيقة، فنجمع التغييرات ونكتب مرة كل 700ms كحد أقصى
+// وما ننتظر الكتابة اللي قبلها (الـSDK يرسلهم بالترتيب).
+let pushT = null, lastPush = 0;
+const PUSH_GAP = 700;
 function push(){
   save(); render();
   if(pushT) return;
-  pushT = setTimeout(async function go(){
-    pushT = null;
-    if(pushing){ pushAgain = true; return; }
-    pushing = true;
-    try{ await DB.setRoom(S.code, stamp(S.g)); netBad = false; }catch(e){ console.warn(e); netBad = true; }
-    pushing = false;
-    if(pushAgain){ pushAgain = false; go(); }
-  }, 60);
+  const wait = Math.max(0, lastPush + PUSH_GAP - Date.now());
+  pushT = setTimeout(() => {
+    pushT = null; lastPush = Date.now();
+    DB.setRoom(S.code, stamp(S.g)).then(() => { if(netBad){ netBad = false; render(); } }).catch(e => { console.warn(e); netBad = true; render(); });
+  }, wait);
 }
 const order = g => Object.keys(g.pl).sort((a, b) => g.pl[a].i - g.pl[b].i);
 const pdoc = id => S.players.find(p => p.id === id);
@@ -214,6 +226,17 @@ function hostSync(){
     else if(g.pl[p.id] && (g.pl[p.id].n !== p.n || g.pl[p.id].a !== p.a) && p.n){ g.pl[p.id].n = String(p.n).slice(0, 14); g.pl[p.id].a = p.a; ch = true; }
   }
   if(g.ph === "lobby"){ for(const id of Object.keys(g.pl)) if(!pdoc(id)){ delete g.pl[id]; ch = true; } }
+  // المضيف (👑): أول لاعب يدخل، ويدير اللعبة من جواله مثل «كلك»
+  if(!g.adm || !g.pl[g.adm] || !pdoc(g.adm)){
+    const first = order(g).find(id => pdoc(id));
+    if((first || "") !== (g.adm || "")){ g.adm = first || ""; S.lastCmd = first ? (pdoc(first).m || "") : ""; ch = true; }
+  }
+  const ad = g.adm && pdoc(g.adm);
+  if(ad && ad.m && ad.m !== S.lastCmd){
+    S.lastCmd = ad.m; save();
+    const [cmd, arg] = String(ad.m).split("|");
+    if(["start","rounds","wt","skip","end","again","kick","hide","allcats"].includes(cmd)){ if(ch) push(); hostAct(cmd, arg); return hostTick(); }
+  }
   if(ch) push(); else render();
   hostTick();
 }
@@ -232,7 +255,7 @@ function nextRound(){
   Object.values(g.pl).forEach(p => p.d = 0);
   g.pk = ids[(g.r - 1) % ids.length];
   g.ch = shuffle(cats).slice(0, 5);
-  delete g.q; delete g.opts; delete g.rv; delete g.a; g.sub = []; g.vot = []; g.bad = {}; g.cat = "";
+  delete g.q; delete g.opts; delete g.rv; delete g.a; delete g.sub; delete g.vot; S.sub = []; S.vot = []; g.bad = {}; g.cat = "";
   setPhase(g, "pick", PICK_S * 1000);
   push();
 }
@@ -244,7 +267,7 @@ function startWrite(catId){
   g.used.push(qid); g.cat = c.id;
   g.q = {t:Q[qid].q, img:Q[qid].img};
   S.sec = {qid};
-  g.sub = []; g.bad = {};
+  S.sub = []; g.bad = {};
   setPhase(g, "write", g.wt * 1000);
   push();
 }
@@ -266,7 +289,7 @@ function startVote(){
   const items = shuffle([...groups.values(), {t:q.a, by:[], tr:1}]);
   S.sec.items = items;
   g.opts = items.map(x => x.t);
-  g.vot = [];
+  S.vot = [];
   if(items.length < 2){ return startReveal(); }
   setPhase(g, "vote", g.vt * 1000);
   push();
@@ -275,7 +298,7 @@ function hideOpt(i){
   const g = S.g; if(g.ph !== "vote" || !S.sec.items || S.sec.items[i].tr) return;
   S.sec.items.splice(i, 1); g.opts = S.sec.items.map(x => x.t);
   const k = g.key; setPhase(g, "vote", Math.max(8000, g.end - Date.now()));     // مفتاح جديد عشان الكل يعيد التصويت
-  g.vot = []; void k;
+  S.vot = []; void k;
   push();
 }
 function startReveal(){
@@ -292,10 +315,11 @@ function startReveal(){
   const fooled = items.filter(x => !x.tr && x.vs.length).sort((a, b) => a.vs.length - b.vs.length);
   const quiet = items.filter(x => !x.tr && !x.vs.length);
   const truth = items.find(x => x.tr);
-  g.rv = {items: [...fooled, truth], quiet, step: 0};
+  g.rv = {items: [...fooled, truth], quiet};
   g.a = truth.t;
   setPhase(g, "reveal", 0);
-  S.revealAt = Date.now();
+  g.rv.t0 = Date.now() + 600;          // نبدأ الكشف بعد لحظة عشان يوصل للكل
+  S.revealAt = g.rv.t0; S.lastStep = 0;
   push();
 }
 function toScores(){ setPhase(S.g, "score", SCORE_S * 1000); push(); }
@@ -317,25 +341,24 @@ function hostTick(){
   }
   else if(g.ph === "write"){
     const {out, bad} = fakesNow(), sub = Object.keys(out).sort();
-    const bs = JSON.stringify(bad);
-    if(sub.join() !== (g.sub || []).join() || bs !== JSON.stringify(g.bad || {})){ g.sub = sub; g.bad = bad; push(); }
+    if(sub.join() !== (S.sub || []).join()){ S.sub = sub; render(); }
+    if(JSON.stringify(bad) !== JSON.stringify(g.bad || {})){ g.bad = bad; push(); }
     if(left <= 0 || (ids.length && ids.every(id => out[id]))) return startVote();
   }
   else if(g.ph === "vote"){
     const items = S.sec.items || [];
     const can = ids.filter(id => items.some(x => !x.by.includes(id)));
     const vot = can.filter(id => { const p = pdoc(id); return p && p.vk === g.key && Number.isInteger(p.v) && items[p.v] && !items[p.v].by.includes(id); }).sort();
-    if(vot.join() !== (g.vot || []).join()){ g.vot = vot; push(); }
+    if(vot.join() !== (S.vot || []).join()){ S.vot = vot; render(); }
     if(left <= 0 || (can.length && can.every(id => vot.includes(id)))) return startReveal();
   }
   else if(g.ph === "reveal"){
-    const n = g.rv.items.length, step = Math.min(n, Math.floor((now - S.revealAt) / REVEAL_STEP) + 1);
-    if(step !== g.rv.step){
-      g.rv.step = step;
+    const n = g.rv.items.length, step = revStep();
+    if(step !== S.lastStep){
+      S.lastStep = step; render();
       if(step === n){ const t = g.rv.items[n - 1]; say(t.vs.length ? "right" : "none"); }
-      push();
     }
-    if(now - S.revealAt > n * REVEAL_STEP + 3500) return toScores();
+    if(now - g.rv.t0 > n * REVEAL_STEP + 3500) return toScores();
   }
   else if(g.ph === "score"){ if(left <= 0) return nextRound(); }
   tickTimers();
@@ -359,7 +382,7 @@ function hostAct(a, v){
   else if(a === "end") endGame();
   else if(a === "again") { S.g = freshGame(S.code, g); S.sec = {}; push(); }
   else if(a === "close") {
-    lsSet(HOST_KEY, null); clearInterval(S.hostH);
+    lsSet(HOST_KEY, null); if(S.hostH && S.hostH.terminate) S.hostH.terminate(); else clearInterval(S.hostH);
     const code = S.code, ids = S.players.map(p => p.id);
     Promise.allSettled([...ids.map(id => DB.delPlayer(code, id)), code ? DB.delRoom(code) : null])
       .finally(() => { location.hash = ""; location.reload(); });
@@ -404,6 +427,21 @@ async function playSend(field, val){
   render();
   try{ await DB.setPlayer(S.code, S.me.pid, d); }catch(e){ S.err = "ما وصل، حاول مرة ثانية"; render(); }
 }
+function adminCmd(cmd, arg){
+  if(!S.g || S.g.adm !== S.me.pid) return;
+  DB.setPlayer(S.code, S.me.pid, {m: cmd + "|" + (arg ?? "") + "|" + rid(4)}).catch(() => { S.err = "ما وصل الأمر، حاول مرة ثانية"; render(); });
+}
+const isAdm = () => S.g && S.g.adm === S.me.pid;
+function admBar(){
+  const g = S.g; if(!isAdm()) return "";
+  if(g.ph === "lobby") return "";
+  if(g.ph === "end") return `<div class="admbar"><span>👑 أنت المضيف</span><button class="gbtn" data-a="adm" data-v="again">لعبة جديدة</button></div>`;
+  const hide = g.ph === "vote" && S.hideOpen ? `<div class="hidelist"><p>اضغط على أي جواب غير لائق عشان ينشال:</p>${(g.opts || []).map((t, i) => `<button data-a="adm" data-v="hide" data-x="${i}">🚫 ${esc(t)}</button>`).join("")}</div>` : "";
+  return `<div class="admbar"><span>👑 أنت المضيف</span>
+    <button data-a="adm" data-v="skip">⏭ التالي</button>
+    ${g.ph === "vote" ? `<button data-a="hidetoggle">🚫 شيل جواب</button>` : ""}
+    <button data-a="adm" data-v="end">🏁 إنهاء</button></div>${hide}`;
+}
 // مثل «كلك»: لو اللاعب طلع من الصفحة وقت السؤال، شخصيته تتعلّم على الشاشة
 document.addEventListener("visibilitychange", () => {
   if(S.role !== "play" || !S.g) return;
@@ -413,10 +451,14 @@ document.addEventListener("visibilitychange", () => {
 const myP = () => pdoc(S.me.pid);
 
 /* ---------- العدّاد ---------- */
+// خطوة الكشف تنحسب من الوقت في كل جهاز، بدون ما التلفاز يكتب كل خطوة
+function revStep(){ const g = S.g; if(!g || !g.rv || !g.rv.t0) return 0; const now = Date.now() - (S.role === "host" ? 0 : S.offset);
+  return Math.max(0, Math.min(g.rv.items.length, Math.floor((now - g.rv.t0) / REVEAL_STEP) + 1)); }
 function leftMs(){ const g = S.g; if(!g || !g.end) return 0; return Math.max(0, g.end + (S.role === "host" ? 0 : S.offset) - Date.now()); }
 function totalMs(){ const g = S.g; return g.ph === "pick" ? PICK_S*1000 : g.ph === "write" ? g.wt*1000 : g.ph === "vote" ? g.vt*1000 : g.ph === "score" ? SCORE_S*1000 : 1; }
 function tickTimers(){
   if(!S.g) return;
+  if(S.g.ph === "reveal"){ const st = revStep(); if(st !== S.shownStep){ S.shownStep = st; render(); return; } }
   const l = leftMs(), t = totalMs(), s = Math.ceil(l / 1000);
   document.querySelectorAll(".tktime").forEach(el => { el.textContent = arNum(s); el.parentElement.classList.toggle("hurry", s <= 5 && S.g.ph !== "score"); });
   document.querySelectorAll(".tkring").forEach(el => el.style.setProperty("--p", (l / t).toFixed(3)));
@@ -488,7 +530,7 @@ function tvLobby(){
       </section>
       <section class="playersbox">
         <h2>اللاعبين <span>${arNum(n)}</span></h2>
-        <div class="pgrid">${n ? ids.map(id => `<div class="pp big">${avHTML(g.pl[id].a)}<span class="nm">${esc(g.pl[id].n)}</span><button class="kick" data-a="kick" data-v="${id}" title="طلّعه">✕</button></div>`).join("") : `<p class="muted">ننتظر أول لاعب…</p>`}</div>
+        <div class="pgrid">${n ? ids.map(id => `<div class="pp big">${avHTML(g.pl[id].a)}<span class="nm">${id === g.adm ? "👑 " : ""}${esc(g.pl[id].n)}</span><button class="kick" data-a="kick" data-v="${id}" title="طلّعه">✕</button></div>`).join("") : `<p class="muted">ننتظر أول لاعب…</p>`}</div>
         <div class="settings">
           <div class="set"><span>عدد الجولات</span>${[5,10,15,20].map(x => `<button data-a="rounds" data-v="${x}" class="${g.R === x ? "on" : ""}">${arNum(x)}</button>`).join("")}</div>
           <div class="set"><span>وقت الكتابة</span>${[45,60,90].map(x => `<button data-a="wt" data-v="${x}" class="${g.wt === x ? "on" : ""}">${arNum(x)} ث</button>`).join("")}</div>
@@ -496,7 +538,8 @@ function tvLobby(){
             <div class="catchips"><button data-a="allcats" class="all">${g.cats.length === CATS.length ? "إلغاء الكل" : "اختيار الكل"}</button>${CATS.map(c => `<button data-a="cat" data-v="${c.id}" class="${g.cats.includes(c.id) ? "on" : ""}">${c.icon} ${esc(c.name)}</button>`).join("")}</div>
           </details>
         </div>
-        <button class="gbtn huge" data-a="start" ${n < 2 || !g.cats.length ? "disabled" : ""}>${n < 2 ? "نحتاج لاعبين على الأقل" : "ابدأ اللعب ▶"}</button>
+        ${g.adm && g.pl[g.adm] ? `<p class="admnote">👑 <b>${esc(g.pl[g.adm].n)}</b> هو المضيف، ويقدر يبدأ اللعبة ويديرها من جواله</p>` : ""}
+        <button class="gbtn huge" data-a="start" ${n < 2 || !g.cats.length ? "disabled" : ""}>${n < 2 ? "ننتظر لاعبَين على الأقل" : "ابدأ اللعب ▶"}</button>
         ${n === 2 ? `<p class="muted small">اللعبة أحلى من 3 لاعبين وفوق</p>` : ""}
       </section>
     </div></div>`;
@@ -511,14 +554,14 @@ function tvPick(){
 }
 function qBox(){ const g = S.g, c = CAT[g.cat] || {}; return `<div class="qbox"><div class="qcat">${c.icon || ""} ${esc(c.name || "")}</div>${picHTML(g.q.img)}<div class="qt">${esc(g.q.t)}</div></div>`; }
 function tvWrite(){
-  const g = S.g, sub = new Set(g.sub || []);
+  const g = S.g, sub = new Set(S.sub || []);
   return `<div class="tv">${tvTop()}<div class="stage">
     ${ring()}${qBox()}
     <p class="hint">اكتبوا جواب مزيّف في جوالاتكم… خلّوه مقنع! 🎭</p>
   </div>${strip(id => sub.has(id) ? "done" : "wait")}</div>`;
 }
 function tvVote(){
-  const g = S.g, vot = new Set(g.vot || []);
+  const g = S.g, vot = new Set(S.vot || []);
   return `<div class="tv">${tvTop()}<div class="stage">
     ${ring()}${qBox()}
     <div class="opts">${(g.opts || []).map((t, i) => `<div class="opt">${esc(t)}${S.sec && S.sec.items && !S.sec.items[i].tr ? `<button class="hideopt" data-a="hide" data-v="${i}" title="شيل هذا الجواب">🚫</button>` : ""}</div>`).join("")}</div>
@@ -534,7 +577,7 @@ function revealCard(it, i, cur){
   </div>`;
 }
 function tvReveal(){
-  const g = S.g, rv = g.rv, cur = rv.step - 1, it = rv.items[cur];
+  const g = S.g, rv = g.rv, cur = revStep() - 1, it = rv.items[cur];
   return `<div class="tv">${tvTop()}<div class="stage reveal">
     <div class="qbox slim"><div class="qt">${esc(g.q.t)}</div></div>
     ${it ? revealCard(it, cur, cur) : ""}
@@ -597,8 +640,15 @@ function phWait(msg, sub){
   return `<div class="phone">${phTop()}<div class="pmid">${me ? avHTML(me.a, "huge") : ""}<h2>${msg}</h2>${sub ? `<p>${sub}</p>` : ""}</div></div>`;
 }
 function phLobby(){
-  return `<div class="phone">${phTop()}<div class="pmid">${avHTML(S.g.pl[S.me.pid].a, "huge")}
-    <h2>دخلت يا ${esc(S.g.pl[S.me.pid].n)}! 🎉</h2><p>انتظر الباقين، واللعبة تبدأ من الشاشة الكبيرة.</p>
+  const g = S.g, n = order(g).filter(id => pdoc(id)).length, adm = g.pl[g.adm];
+  const ctl = isAdm() ? `<div class="admbox"><h3>👑 أنت المضيف</h3>
+      <div class="set"><span>الجولات</span>${[5,10,15,20].map(x => `<button data-a="adm" data-v="rounds" data-x="${x}" class="${g.R === x ? "on" : ""}">${arNum(x)}</button>`).join("")}</div>
+      <div class="set"><span>وقت الكتابة</span>${[45,60,90].map(x => `<button data-a="adm" data-v="wt" data-x="${x}" class="${g.wt === x ? "on" : ""}">${arNum(x)}</button>`).join("")}</div>
+      <p class="small">في الغرفة ${arNum(n)} ${n === 1 ? "لاعب" : "لاعبين"}</p>
+      <button class="gbtn wide" data-a="adm" data-v="start" ${n < 2 ? "disabled" : ""}>${n < 2 ? "ننتظر لاعب ثاني…" : "ابدأ اللعب ▶"}</button></div>`
+    : `<p>انتظر الباقين، و${adm ? `<b>${esc(adm.n)}</b> 👑` : "المضيف"} يبدأ اللعبة.</p>`;
+  return `<div class="phone">${phTop()}<div class="pmid">${avHTML(g.pl[S.me.pid].a, "huge")}
+    <h2>دخلت يا ${esc(g.pl[S.me.pid].n)}! 🎉</h2>${ctl}
     <button class="lnk" data-a="eopen">غيّر شخصيتك</button></div></div>`;
 }
 function phPick(){
@@ -639,10 +689,10 @@ function myResult(){
   return h + `<div class="ans small">الجواب الصح: <b>${esc(truth.t)}</b></div>`;
 }
 function phReveal(){
-  const g = S.g, rv = g.rv, done = rv.step >= rv.items.length;
+  const g = S.g, rv = g.rv, st = revStep(), done = st >= rv.items.length;
   return `<div class="phone">${phTop()}
-    ${done ? myResult() : `<div class="pmid"><h2>شوفوا الشاشة! 👀</h2><p>ننكشف الأجوبة…</p></div>`}
-    <div class="allans">${rv.items.slice(0, rv.step).map(it => `<div class="arow ${it.tr ? "t" : ""}"><span class="at">${esc(it.t)}</span><span class="ab">${it.tr ? "✅ الصح" : "🎭 " + it.by.map(x => esc((g.pl[x] || {}).n)).join(" و ")}</span><span class="avs">${it.vs.map(x => g.pl[x] ? avHTML(g.pl[x].a, "xs") : "").join("")}</span></div>`).join("")}</div>
+    ${done ? myResult() : `<div class="pmid"><h2>شوفوا الشاشة! 👀</h2><p>الأجوبة تنكشف…</p></div>`}
+    <div class="allans">${rv.items.slice(0, st).map(it => `<div class="arow ${it.tr ? "t" : ""}"><span class="at">${esc(it.t)}</span><span class="ab">${it.tr ? "✅ الصح" : "🎭 " + it.by.map(x => esc((g.pl[x] || {}).n)).join(" و ")}</span><span class="avs">${it.vs.map(x => g.pl[x] ? avHTML(g.pl[x].a, "xs") : "").join("")}</span></div>`).join("")}</div>
   </div>`;
 }
 function phScore(){
@@ -650,7 +700,8 @@ function phScore(){
   return `<div class="phone">${phTop()}<h2 class="ph2">${g.ph === "end" ? "🏆 النتيجة النهائية" : "النتيجة"}</h2>${g.ph === "end" ? podium() : ""}${board()}
     ${g.ph === "score" ? `<div class="tkbar"><i></i></div>` : ""}</div>`;
 }
-function vPlay(){
+function vPlay(){ const h = vPlay0(); return S.g && !S.edit && S.g.pl && S.g.pl[S.me.pid] ? h.replace(/<\/div>$/, admBar() + "</div>") : h; }
+function vPlay0(){
   const g = S.g;
   if(!g) return phWait("الغرفة انقفلت", "اطلب من المضيف يفتح غرفة جديدة");
   if((g.kick || []).includes(S.me.pid)) return `<div class="phone">${phTop()}<div class="pmid"><h2>انطلعت من الغرفة</h2></div></div>`;
@@ -692,6 +743,8 @@ app.addEventListener("click", e => {
   if(a === "resume") return hostResume(lsGet(HOST_KEY));
   if(a === "join"){ S.joinCode = (document.getElementById("jc") || {}).value || ""; return playJoin(S.joinCode); }
   if(S.role === "host") return hostAct(a, v);
+  if(a === "adm"){ return adminCmd(v, b.dataset.x); }
+  if(a === "hidetoggle"){ S.hideOpen = !S.hideOpen; return render(); }
   if(a === "eopen"){ S.edit = {n:S.me.n, ...avParse(S.me.a)}; return render(); }
   if(a === "eb"){ S.edit.b = v; if(ACC[S.edit.x].only && ACC[S.edit.x].only !== v) S.edit.x = 0; S.edit.n = (document.getElementById("nm") || {}).value ?? S.edit.n; return render(); }
   if(["eo","ex","ec"].includes(a)){ S.edit[a[1]] = +v; S.edit.n = (document.getElementById("nm") || {}).value ?? S.edit.n; return render(); }
