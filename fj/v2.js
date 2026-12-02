@@ -78,7 +78,7 @@ const groupCats = g => { const l = allCats().filter(g.f); return g.sort ? l.sort
 /* ---------- background + host elements ---------- */
 const bg = document.createElement("div"); bg.className = "fjbg"; bg.style.backgroundImage = ""; document.body.prepend(bg);
 const host = document.createElement("div"); host.className = "fjh"; host.setAttribute("aria-live","polite");
-host.innerHTML = `<div class="bub" id="fjbub"></div><div class="fjst"><div class="fjsh"></div><div class="fjb" id="fjbody">${Object.keys(POSES).map(k=>`<img data-p="${k}" alt="" src="${FJ+POSES[k]}.webp">`).join("")}</div></div><div class="ctl"><button id="fjskip" hidden>تخطّي ⏭</button><button id="fjmute"></button></div>`;
+host.innerHTML = `<div class="bub" id="fjbub"></div><div class="fjst"><div class="fjsh"></div><div class="fjb" id="fjbody">${Object.keys(POSES).map(k=>`<img data-p="${k}" alt="" src="${FJ+POSES[k]}.webp">`).join("")}</div></div><div class="ctl"><button id="fjskip" hidden>تخطّي ⏭</button><button id="fjmute"></button><button id="fjoff" title="إخفاء فنجان وفنجانة">🙈 إخفاء</button></div>`;
 document.body.appendChild(host);
 host.querySelectorAll("img").forEach(im => { im.onload = () => have.add(im.dataset.p); im.onerror = () => im.remove(); });
 const $ = id => document.getElementById(id);
@@ -105,6 +105,9 @@ function unpeek(){ clearTimeout(hideT); hideT = setTimeout(()=>host.classList.re
 
 /* ---------- voice (Web Audio: unlocked by the first tap, then plays anytime) ---------- */
 let muted = false; try{ muted = localStorage.getItem("fj-mute")==="1"; }catch(e){}
+/* "بدون فنجان": hides Fenjan and Fenjana everywhere (no character, no voice, no scenes) for anyone who'd rather not see them */
+let off = false; try{ off = localStorage.getItem("fj-off")==="1"; }catch(e){}
+function applyOff(){ document.body.classList.toggle("fj-off", off); setSide(); }
 let ctx = null, src = null, after = null, tok = 0; const buf = {}, loading = {};
 function paintMute(){ $("fjmute").textContent = muted ? "🔇 الصوت" : "🔊 الصوت"; }
 paintMute();
@@ -125,6 +128,7 @@ document.addEventListener("keydown", unlock, true);
 function stopVoice(){ tok++; if(src){ src.onended=null; try{src.stop()}catch(e){} src=null; } $("fjbody").classList.remove("talk"); $("fjskip").hidden = true; }
 function say(k, then){
   stopVoice(); after = then || null; const my = tok;
+  if(off){ setTimeout(() => { if(my!==tok) return; const t=after; after=null; t&&t(); }, 0); return; }
   if(!$("fjbub").textContent) $("fjbub").textContent = LINES[k] || "";
   const fin = () => { if(my!==tok) return; const t=after; after=null; t&&t(); };
   if(muted || !ctx){ setTimeout(fin, 300); unpeek(); return; }
@@ -146,13 +150,15 @@ function react(kind, fx, then){
   pose(c[2] || pick(QPOOL[c[1]], curPose), LINES[c[0]], fx); say(c[0], then);
 }
 $("fjskip").onclick = () => { const t = after; after = null; stopVoice(); unpeek(); t && t(); };
+function setOff(v){ off = v; try{ localStorage.setItem("fj-off", off?"1":"0"); }catch(e){} if(off){ stopVoice(); endScene(); } applyOff(); render(); }
+$("fjoff").onclick = () => setOff(true);
 $("fjmute").onclick = () => { muted = !muted; try{ localStorage.setItem("fj-mute", muted?"1":"0"); }catch(e){} if(muted){ stopVoice(); endScene(); } else unlock(); paintMute(); };
 /* a question's own clip always wins over the hosts */
 document.addEventListener("play", e => { if(e.target && /^(audio|video)$/i.test(e.target.tagName)) stopVoice(); }, true);
 /* side column on wide landscape screens, pop-in host on phones */
 const sideMQ = matchMedia("(min-width:760px) and (min-aspect-ratio:5/4)");
-const setSide = () => document.body.classList.toggle("fj-side", sideMQ.matches);
-setSide(); sideMQ.addEventListener ? sideMQ.addEventListener("change", setSide) : sideMQ.addListener(setSide);
+const setSide = () => document.body.classList.toggle("fj-side", sideMQ.matches && !off);
+applyOff(); sideMQ.addEventListener ? sideMQ.addEventListener("change", setSide) : sideMQ.addListener(setSide);
 
 /* ---------- small helpers ---------- */
 const sub = () => ui.fjs || "menu";
@@ -170,7 +176,7 @@ const _vHome = vHome;
 vHome = function(){
   const s = sub();
   const saved = lsGet(LS), canResume = saved && saved.board && Object.values(saved.board).flat().some(t=>!t.used);
-  const mini = p => `<img class="fjmini" src="${FJ+p}.webp" alt="">`;
+  const mini = p => off ? "" : `<img class="fjmini" src="${FJ+p}.webp" alt="">`;
   if(s==="menu") return `<div class="view fjmenuv">${topbarFJ("")}
     <div class="fjmenu">
       <img class="fjbiglogo" src="fj/logo.webp" alt="فنجان · لعبة الجمعات العُمانية"><div class="fjtag">كل سؤال فنجان، وكل جواب نقطة</div>
@@ -184,6 +190,7 @@ vHome = function(){
         <button data-fj="priv"><span>🔒</span>برايفت</button>
         <button data-fj="quick"><span>🎲</span>فئات عشوائية</button>
         <button data-fj="help"><span>📖</span>وسائل المساعدة</button>
+        <button data-fj="fjoff"><span>${off?"☕":"🙈"}</span>${off?"رجّع فنجان":"بدون فنجان"}</button>
       </div>
       ${ui.fjHelp ? `<div class="fjhelp">${HELPERS.map(h=>`<div><b>${h.i} ${esc(h.n)}</b>${esc(h.d)}</div>`).join("")}<div><b>🎭 ولا كلمة</b>امسح الباركود، شوف الشخص، ومثّله: 60 ثم 40 ثم 30 ثانية</div></div>` : ""}
     </div></div>`;
@@ -262,6 +269,7 @@ document.addEventListener("click", e => {
     else if(v==="sections"||v==="teams"||v==="priv"||v.startsWith("group:")) goSub(v);
     else if(v==="quick"){ ui.pickCats = shuffle(allCats().filter(c=>questionsOf(c.id).length>=6).map(c=>c.id)).slice(0,6); goSub("teams"); }
     else if(v==="help"){ ui.fjHelp = !ui.fjHelp; render(); }
+    else if(v==="fjoff") setOff(!off);
     else if(v.startsWith("secs:")){ ui.seconds = +v.slice(5); render(); }
     return;
   }
@@ -362,7 +370,7 @@ paintTimer = function(){
 let lastAct = Date.now();
 ["pointerdown","keydown"].forEach(e => document.addEventListener(e, () => { lastAct = Date.now(); }, true));
 setInterval(() => {
-  if(document.hidden || src || sceneOn || muted || !ctx) return;
+  if(document.hidden || src || sceneOn || muted || off || !ctx) return;
   if((ui.view==="board" || ui.view==="home") && Date.now()-lastAct > 50000){ lastAct = Date.now(); react("idle"); peek(6000); }
 }, 5000);
 
@@ -412,7 +420,7 @@ function actPose(w, p){ A[w].querySelector("img").src = art(w, p); }
 function walk(w, where, ms){ const a = A[w]; actPose(w, "walk"); a.classList.add("walking"); a.style.transitionDuration = ms+"ms"; a.dataset.at = where; later(ms, () => a.classList.remove("walking")); }
 function bubble(w, text){ ["fa","fn"].forEach(k => { const b = A[k].querySelector(".sb"); if(k===w){ b.textContent = text; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop","on"); A[k].classList.add("talk"); } else { b.classList.remove("on"); A[k].classList.remove("talk"); } }); }
 function playScene(n, done){
-  const S = SCENES[n]; if(!S || sceneOn || muted || !ctx) { done && done(); return; }
+  const S = SCENES[n]; if(!S || sceneOn || muted || off || !ctx) { done && done(); return; }
   sceneOn = true; scDone = done || null; G.scenes++; G.lastSceneAt = usedTiles();
   stopVoice(); host.classList.add("fjhide");
   S.L.forEach(([w,p]) => { const im = new Image(); im.src = art(w, p); }); ["fa","fn"].forEach(w => { const im = new Image(); im.src = art(w, "walk"); });

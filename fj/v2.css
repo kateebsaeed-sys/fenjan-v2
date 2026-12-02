@@ -120,7 +120,7 @@ body{background:#4a0c15;color:var(--fg)}
 .side .tile:nth-child(2){background:linear-gradient(180deg,#ffe089,#e9a92a)}
 .side .tile:nth-child(3){background:linear-gradient(180deg,#a3202f,#6b1420);color:#ffe7b0;border-color:var(--goldline)}
 .tile:hover:not(:disabled){filter:brightness(1.08);background:linear-gradient(180deg,#ffe089,#e9a92a);color:#4a1508}
-.tile.used{background:rgba(0,0,0,.25)!important;box-shadow:inset 0 0 0 2px rgba(229,182,85,.4);border-color:transparent}
+.tile.used{background:rgba(0,0,0,.25)!important;color:transparent!important;box-shadow:inset 0 0 0 2px rgba(229,182,85,.4);border-color:transparent}
 .tile.used.ta::after{background:#e03a46}.tile.used.tb::after{background:#22b06a}
 
 /* ---------- question ---------- */
@@ -452,3 +452,5 @@ body:not(.fj-side) .fjh.fjhide{transform:translateY(105%)}
 .pvok{background:#e3f6e8;color:#0a5230;border-radius:12px;padding:8px 12px;margin:0;font-weight:700}
 .pvfile{position:relative;overflow:hidden;cursor:pointer}
 .pvfile input{position:absolute;inset:0;opacity:0;cursor:pointer}
+/* بدون فنجان: no character, bubble, voice controls or scenes anywhere */
+body.fj-off .fjh, body.fj-off .fjsc, body.fj-off .fjmini{display:none!important}
