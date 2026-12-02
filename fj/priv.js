@@ -256,7 +256,6 @@ P.panel = function(){
         <button class="gbtn" data-act="admin">✏️ أضف وعدّل أسئلتكم</button>
         <button class="rbtn" data-act="lettersmenu">🔤 حروفنا</button>
         <button class="rbtn" data-pv="show">${P.show?"إخفاء الكود":"👁️ إظهار الكود"}</button>
-        <button class="rbtn" data-pv="link">🔗 نسخ رابط الدخول</button>
         <button class="rbtn" data-pv="backup" ${P.busy?"disabled":""}>💾 نسخة احتياطية</button>
         <label class="rbtn pvfile">📥 استرجاع نسخة<input type="file" id="pv-restore" accept="application/json,.json" ${P.busy?"disabled":""}></label>
         <button class="rbtn" data-pv="lock">🔒 قفل هذا الجهاز</button>
@@ -271,10 +270,10 @@ P.panel = function(){
       <p class="pvnote">رقم التفعيل ما يفتح الأسئلة ولا يكشف الكود. بعد ما تتفعّل المساحة، ادخلوا بالكود.</p>
       <div class="fjrow pvbtns"><button class="rbtn" data-pv="copycode">📋 نسخ الكود (لك بس)</button><button class="gbtn" data-pv="copysid">📋 نسخ رقم التفعيل</button><button class="rbtn" data-pv="back">→ رجوع للدخول</button></div>${st}</div>`;
   }
-  return `<div class="pvbox"><div class="pvhead"><span class="pvlock">🔒</span><div><b>اكتب الكود</b></div></div>
+  return `<div class="pvbox"><div class="pvhead"><span class="pvlock">🔒</span><div><b>ادخلوا بالكود الخاص</b><small>أسئلتكم مشفّرة، وما تنفتح إلا بالكود</small></div></div>
     <input id="pv-code" class="pvin" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="24" value="${esc(P.typed||"")}">
     <label class="pvrem"><input type="checkbox" id="pv-rem" ${P.rem===false?"":"checked"}> تذكّر الكود في هذا الجهاز</label>
-    <div class="fjrow pvbtns"><button class="gbtn" data-pv="enter" ${P.busy?"disabled":""}>${P.busy?"جاري الفتح…":"افتح 🔓"}</button><button class="rbtn" data-pv="new">كود جديد</button></div>${st}</div>`;
+    <div class="fjrow pvbtns"><button class="gbtn" data-pv="enter" ${P.busy?"disabled":""}>${P.busy?"جاري الفتح…":"افتح 🔓"}</button><button class="rbtn" data-pv="new">ما عندي كود: أنشئ مساحة جديدة</button></div>${st}</div>`;
 };
 
 async function copy(text){ try{ await navigator.clipboard.writeText(text); return true; }catch(e){ return false; } }
@@ -294,7 +293,6 @@ document.addEventListener("click", async e => {
   else if(v==="copycode"){ const ok = await copy(fmtCode(P.fresh.code)); P.ok = ok ? "انتسخ الكود. احفظه عندك ولا ترسله لأحد غير اللي بيلعبون معك." : "ما قدرنا ننسخ، اكتبه بيدك."; render(); }
   else if(v==="copysid"){ const ok = await copy(P.fresh.sid); P.ok = ok ? "انتسخ رقم التفعيل. أرسله لإدارة فنجان." : "ما قدرنا ننسخ، اكتبه بيدك."; render(); }
   else if(v==="show"){ P.show = !P.show; render(); }
-  else if(v==="link"){ const ok = await copy(location.origin + location.pathname + "#priv=" + fmtCode(code)); P.ok = ok ? "انتسخ الرابط. اللي يفتحه يدخل مباشرة، فأرسله بس للي تبيهم يلعبون معك." : "ما قدرنا ننسخ."; render(); }
   else if(v==="lock") lock();
   else if(v==="backup"){ P.busy = true; P.ok = "جاري تجهيز النسخة…"; render();
     try{ await backup(); P.ok = "تنزّلت النسخة. احفظها في مكان آمن، لأنها مب مشفّرة."; }catch(err){ P.err = "ما قدرنا نجهّز النسخة."; }
@@ -323,31 +321,10 @@ document.addEventListener("click", e => {
   const first = adminCats().find(c => c.priv); if(first && !(catById(ui.adminCat)||{}).priv) ui.adminCat = first.id;
 }, true);
 
-/* ---------- hidden ways in: nothing on screen mentions the private space until a device has opened it ---------- */
-function goPriv(){ ui.view = "home"; ui.fjs = "priv"; render(); window.scrollTo({top:0}); }
-function fromHash(){
-  const m = /^#priv(?:=([0-9A-Za-z\- ]{16,24}))?$/.exec(decodeURIComponent(location.hash || ""));
-  if(!m) return false;
-  history.replaceState(null, "", location.pathname + location.search);    // the code never stays in the address bar
-  goPriv();
-  if(m[1] && !P.on){ P.busy = true; render();
-    unlock(m[1], true).catch(err => { P.err = ERR[err && err.message] || "ما قدرنا نتصل. تأكد من الإنترنت وحاول مرة ثانية."; })
-      .finally(() => { P.busy = false; render(); }); }
-  return true;
-}
-window.addEventListener("hashchange", fromHash);
-let taps = [];
-document.addEventListener("click", e => {
-  if(!e.target.closest(".fjbiglogo")) return;
-  const t = Date.now(); taps = taps.filter(x => t - x < 2500).concat(t);
-  if(taps.length >= 5){ taps = []; goPriv(); }
-}, true);
-
 /* ---------- reopen a remembered space quietly on load ---------- */
 try{ if(sessionStorage.getItem("fenjan-priv-view")){ sessionStorage.removeItem("fenjan-priv-view"); ui.fjs = "priv"; render(); } }catch(e){}
 const saved = remembered();
-fromHash();
-if(saved && !P.busy && !P.on){ P.busy = true; unlock(saved, !!(function(){ try{ return localStorage.getItem(LSK); }catch(e){ return ""; } })())
+if(saved){ P.busy = true; unlock(saved, !!(function(){ try{ return localStorage.getItem(LSK); }catch(e){ return ""; } })())
   .catch(err => { P.err = ERR[err && err.message] || ""; })
   .finally(() => { P.busy = false; render(); }); }
 })();
