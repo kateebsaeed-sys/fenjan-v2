@@ -358,7 +358,12 @@ function hostAct(a, v){
   else if(a === "hide") hideOpt(+v);
   else if(a === "end") endGame();
   else if(a === "again") { S.g = freshGame(S.code, g); S.sec = {}; push(); }
-  else if(a === "close") { if(S.code) DB.delRoom(S.code).catch(() => {}); lsSet(HOST_KEY, null); location.hash = ""; location.reload(); }
+  else if(a === "close") {
+    lsSet(HOST_KEY, null); clearInterval(S.hostH);
+    const code = S.code, ids = S.players.map(p => p.id);
+    Promise.allSettled([...ids.map(id => DB.delPlayer(code, id)), code ? DB.delRoom(code) : null])
+      .finally(() => { location.hash = ""; location.reload(); });
+  }
   else if(a === "mute") { muted = !muted; lsSet("tk-mute", muted); render(); }
   else if(a === "full") { const d = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : d.requestFullscreen && d.requestFullscreen()).catch?.(() => {}); }
 }
