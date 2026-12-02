@@ -192,3 +192,6 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.25}
 .arow.t{background:rgba(23,138,72,.75)}
 .arow .at{font-weight:700;font-size:17px}.arow .ab{font-size:13px;opacity:.9}
 .arow .avs{grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap}
+
+.r-host.ph-reveal .strip .sc{visibility:hidden}
+.plus{unicode-bidi:isolate;display:inline-block}

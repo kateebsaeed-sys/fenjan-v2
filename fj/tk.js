@@ -17,6 +17,7 @@ const CODE_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ";
 const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(4)), x => CODE_ABC[x % CODE_ABC.length]).join("");
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const arNum = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const plus = n => `<span dir="ltr" class="plus">+${arNum(n)}</span>`;
 
 /* ---------- الأسئلة ---------- */
 const CATS = window.TK_CATS || [];
@@ -42,15 +43,14 @@ const BASES = {
 const COLORS = [["عنابي","#8d1b2a","#5e1019"],["ذهبي","#f2b632","#b07a12"],["أخضر","#178a48","#0a5233"],["أزرق","#2d5bb8","#173a80"],
   ["بنفسجي","#7b2c8f","#4b1659"],["تركوازي","#1aa39a","#0c6c66"],["برتقالي","#e8792b","#a64c10"],["وردي","#e0528a","#9c2457"]];
 /* مكان العيون والفم في صورة الشخصية (نسبة مئوية من مربع الصورة)، انقاس من الصور نفسها */
-const FACES = {"fn-0":[53.3,53,51.4],"fn-1":[50.5,52.9,51.3],"fn-2":[49.1,52.9,51.3],"fn-3":[53.3,48.7,51.4],"fn-4":[50.5,45.1,51.3],"fn-5":[49.1,49,51.3],"fn-6":[52.5,49.5,48.2],"fn-7":[50.4,48.9,51.5],"fn-8":[48.8,48.9,51.3],
-  "fa-0":[53,46.4,53.2],"fa-1":[50.4,46.4,53.2],"fa-2":[46.8,46.4,52.9],"fa-3":[53.1,42.8,53.1],"fa-4":[50.5,42.8,53.2],"fa-5":[47.5,42.9,53],"fa-6":[52.8,44.8,53.2],"fa-7":[50.1,43.7,53.3],"fa-8":[48.1,45.1,53.3]};
+const FACES = {"fn-0":[53.3,53.2,51.4],"fn-1":[50.5,52.9,51.3],"fn-2":[49.1,52.9,51.3],"fn-3":[53.3,48.7,51.4],"fn-4":[50.4,48.9,51.3],"fn-5":[49.1,49.0,51.3],"fn-6":[52.5,49.5,48.2],"fn-7":[50.4,49.2,51.5],"fn-8":[48.8,48.9,51.3],"fa-0":[53.0,46.4,53.2],"fa-1":[50.4,46.4,53.2],"fa-2":[46.8,46.4,52.9],"fa-3":[53.0,43.0,53.1],"fa-4":[50.5,43.0,53.2],"fa-5":[47.4,43.1,52.9],"fa-6":[52.8,44.8,53.2],"fa-7":[50.1,43.7,53.3],"fa-8":[48.1,45.1,53.3]};
 function faceOf(b, o){ const f = FACES[b + "-" + o] || [50, 50, 51]; return {ex:f[0], ey:f[1], ew:f[2], my:f[1] + f[2]*0.235}; }
 const ACC = [
   {n:"بدون", svg:() => ""},
   {n:"نظارة", svg:f => glasses(f, "none", "#3a1410")},
   {n:"نظارة شمسية", svg:f => glasses(f, "#1d1a22", "#111")},
   {n:"نظارة نجوم", svg:f => starGlasses(f)},
-  {n:"شنب", svg:f => `<path d="M${f.ex-9} ${f.my-1.5} q4.5 -4 9 -0.5 q4.5 -3.5 9 0.5 q-3 3.5 -9 1 q-6 2.5 -9 -1z" fill="#2b1810"/>`},
+  {n:"شنب", only:"fn", svg:f => { const y = f.ey + f.ew*0.15, w = f.ew*0.2; return `<path d="M${f.ex} ${y-1.5} c-${w*0.35} -3.2 -${w*0.85} -3 -${w} 1.2 c${w*0.3} 1.2 ${w*0.7} 1.8 ${w} 0.4 c${w*0.3} 1.4 ${w*0.7} 0.8 ${w} -0.4 c-${w*0.15} -4.2 -${w*0.65} -4.4 -${w} -1.2z" fill="#2b1810"/>`; }},
   {n:"خدود", svg:f => `<ellipse cx="${f.ex-f.ew*0.33}" cy="${f.ey+7}" rx="4.5" ry="2.6" fill="#ff6f8f" opacity=".55"/><ellipse cx="${f.ex+f.ew*0.33}" cy="${f.ey+7}" rx="4.5" ry="2.6" fill="#ff6f8f" opacity=".55"/>`},
   {n:"فيونكة", svg:f => bow(f.ex, f.my + 17, "#c0202d")},
   {n:"ميدالية", svg:f => `<path d="M${f.ex-6} ${f.my+12} l6 12 l6 -12" fill="none" stroke="#2d5bb8" stroke-width="3"/><circle cx="${f.ex}" cy="${f.my+27}" r="5.5" fill="#f2b632" stroke="#8a5a10" stroke-width="1.4"/><path d="M${f.ex} ${f.my+24.2} l1 2 2.2.3 -1.6 1.5.4 2.2 -2 -1.1 -2 1.1.4 -2.2 -1.6 -1.5 2.2 -.3z" fill="#fff4dc"/>`},
@@ -134,12 +134,14 @@ function say(k){
 const S = {
   role: "home",          // home | host | play
   code: "", g: null, players: [], unsubs: [],
-  me: lsGet("tk-me") || null,   // {pid, n, a}
+  me: (LOCAL ? JSON.parse(sessionStorage.getItem("tk-me") || "null") : lsGet("tk-me")) || null,   // {pid, n, a}
   edit: null,                    // مسودة الشخصية وقت الدخول
   joinCode: "", err: "", busy: false, draft: "", sentKey: "", votedKey: "", pickedKey: "",
   offset: 0, timerH: null, hostH: null, sec: null, revealAt: 0, open: {}
 };
-if(!S.me || !S.me.pid){ S.me = {pid: rid(10), n: "", a: avRandom()}; lsSet("tk-me", S.me); }
+// في وضع التجربة المحلي كل تبويب لاعب مستقل
+const saveMe = () => LOCAL ? sessionStorage.setItem("tk-me", JSON.stringify(S.me)) : lsSet("tk-me", S.me);
+if(!S.me || !S.me.pid){ S.me = {pid: rid(10), n: "", a: avRandom()}; saveMe(); }
 
 /* ---------- التلفاز: الحكم ---------- */
 const HOST_KEY = "tk-host";
@@ -385,7 +387,7 @@ function onNewKey(g){ S.draft = ""; S.err = ""; void g; }
 async function playSave(){
   const e = S.edit; const n = String(e.n || "").trim().slice(0, 14);
   if(!n){ S.err = "اكتب اسمك"; return render(); }
-  S.me = {...S.me, n, a: avCode(e)}; lsSet("tk-me", S.me);
+  S.me = {...S.me, n, a: avCode(e)}; saveMe();
   S.edit = null; S.err = ""; render();
   try{ await DB.setPlayer(S.code, S.me.pid, {n:S.me.n, a:S.me.a}); }catch(err){ S.err = "ما وصل، حاول مرة ثانية"; render(); }
 }
@@ -523,7 +525,7 @@ function revealCard(it, i, cur){
   return `<div class="rcard ${it.tr ? "truth" : "fake"} ${i === cur ? "now" : ""}">
     <div class="rt">${esc(it.t)}</div>
     <div class="rvs">${it.vs.map(id => g.pl[id] ? `<div class="mini">${avHTML(g.pl[id].a)}<span>${esc(g.pl[id].n)}</span></div>` : "").join("") || `<span class="muted">محد اختاره</span>`}</div>
-    <div class="rby">${it.tr ? `✅ الجواب الصح${it.vs.length ? ` · <b>+٢</b> لكل واحد` : ""}` : `🎭 جواب ${it.by.map(id => `<b>${esc((g.pl[id] || {}).n || "")}</b>`).join(" و ")} · <b>+${arNum(it.vs.length)}</b>`}</div>
+    <div class="rby">${it.tr ? `✅ الجواب الصح${it.vs.length ? ` · <b>${plus(2)}</b> لكل واحد` : ""}` : `🎭 جواب ${it.by.map(id => `<b>${esc((g.pl[id] || {}).n || "")}</b>`).join(" و ")} · <b>${plus(it.vs.length)}</b>`}</div>
   </div>`;
 }
 function tvReveal(){
@@ -536,7 +538,7 @@ function tvReveal(){
 }
 function board(cls){
   const g = S.g, ids = order(g).sort((a, b) => g.pl[b].s - g.pl[a].s || g.pl[a].i - g.pl[b].i);
-  return `<ol class="board ${cls || ""}">${ids.map((id, k) => { const p = g.pl[id]; return `<li class="${id === S.me.pid ? "me" : ""}"><span class="rk">${arNum(k + 1)}</span>${avHTML(p.a)}<span class="nm">${esc(p.n)}</span>${p.d ? `<span class="gain">+${arNum(p.d)}</span>` : ""}<b class="pts">${arNum(p.s)}</b></li>`; }).join("")}</ol>`;
+  return `<ol class="board ${cls || ""}">${ids.map((id, k) => { const p = g.pl[id]; return `<li class="${id === S.me.pid ? "me" : ""}"><span class="rk">${arNum(k + 1)}</span>${avHTML(p.a)}<span class="nm">${esc(p.n)}</span>${p.d ? `<span class="gain">${plus(p.d)}</span>` : ""}<b class="pts">${arNum(p.s)}</b></li>`; }).join("")}</ol>`;
 }
 function tvScore(){
   const g = S.g;
@@ -578,7 +580,7 @@ function phEdit(){
     <h3>اللبس</h3>
     <div class="pickgrid">${B.o.map((n, i) => `<button data-a="eo" data-v="${i}" class="${e.o === i ? "on" : ""}" title="${esc(n)}">${avHTML(avCode({...e, o:i, x:0}))}<span>${esc(n)}</span></button>`).join("")}</div>
     <h3>الإكسسوار</h3>
-    <div class="pickgrid">${ACC.map((a, i) => `<button data-a="ex" data-v="${i}" class="${e.x === i ? "on" : ""}">${avHTML(avCode({...e, x:i}))}<span>${esc(a.n)}</span></button>`).join("")}</div>
+    <div class="pickgrid">${ACC.map((a, i) => a.only && a.only !== e.b ? "" : `<button data-a="ex" data-v="${i}" class="${e.x === i ? "on" : ""}">${avHTML(avCode({...e, x:i}))}<span>${esc(a.n)}</span></button>`).join("")}</div>
     <h3>اللون</h3>
     <div class="colors">${COLORS.map((c, i) => `<button data-a="ec" data-v="${i}" class="${e.c === i ? "on" : ""}" style="background:${c[1]}" title="${esc(c[0])}"></button>`).join("")}</div>
     ${S.err ? `<p class="err">${esc(S.err)}</p>` : ""}
@@ -625,10 +627,10 @@ function myResult(){
   const g = S.g, id = S.me.pid, items = g.rv.items.concat(g.rv.quiet || []);
   const truth = items.find(x => x.tr), picked = items.find(x => x.vs.includes(id)), mine = items.find(x => x.by.includes(id));
   let h = "";
-  if(picked && picked.tr) h += `<div class="res good">✅ صح! <b>+٢</b></div>`;
+  if(picked && picked.tr) h += `<div class="res good">✅ صح! <b>${plus(2)}</b></div>`;
   else if(picked) h += `<div class="res bad">😅 انخدعت بجواب ${picked.by.map(x => esc((g.pl[x] || {}).n)).join(" و ")}</div>`;
   else h += `<div class="res">ما صوّتت هالمرة</div>`;
-  if(mine) h += mine.vs.length ? `<div class="res good">🎭 خدعت ${arNum(mine.vs.length)} ${mine.vs.length > 2 ? "لاعبين" : mine.vs.length === 2 ? "لاعبَين" : "لاعب"} <b>+${arNum(mine.vs.length)}</b></div>` : `<div class="res">محد انخدع بجوابك «${esc(mine.t)}»</div>`;
+  if(mine) h += mine.vs.length ? `<div class="res good">🎭 خدعت ${arNum(mine.vs.length)} ${mine.vs.length > 2 ? "لاعبين" : mine.vs.length === 2 ? "لاعبَين" : "لاعب"} <b>${plus(mine.vs.length)}</b></div>` : `<div class="res">محد انخدع بجوابك «${esc(mine.t)}»</div>`;
   return h + `<div class="ans small">الجواب الصح: <b>${esc(truth.t)}</b></div>`;
 }
 function phReveal(){
@@ -686,7 +688,7 @@ app.addEventListener("click", e => {
   if(a === "join"){ S.joinCode = (document.getElementById("jc") || {}).value || ""; return playJoin(S.joinCode); }
   if(S.role === "host") return hostAct(a, v);
   if(a === "eopen"){ S.edit = {n:S.me.n, ...avParse(S.me.a)}; return render(); }
-  if(a === "eb"){ S.edit.b = v; S.edit.n = (document.getElementById("nm") || {}).value ?? S.edit.n; return render(); }
+  if(a === "eb"){ S.edit.b = v; if(ACC[S.edit.x].only && ACC[S.edit.x].only !== v) S.edit.x = 0; S.edit.n = (document.getElementById("nm") || {}).value ?? S.edit.n; return render(); }
   if(["eo","ex","ec"].includes(a)){ S.edit[a[1]] = +v; S.edit.n = (document.getElementById("nm") || {}).value ?? S.edit.n; return render(); }
   if(a === "esave"){ S.edit.n = (document.getElementById("nm") || {}).value || ""; return playSave(); }
   if(a === "pc") return playSend("c", v);
