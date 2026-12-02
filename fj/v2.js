@@ -181,7 +181,7 @@ vHome = function(){
       </div>
       <div class="fjsmall">
         ${canResume ? `<button data-act="resume"><span>↺</span>كمّل اللعبة</button>` : ""}
-        <button data-fj="priv"><span>🔒</span>برايفت</button>
+        ${window.FJP && FJP.on ? `<button data-fj="priv"><span>🔒</span>برايفت</button>` : ""}
         <button data-fj="quick"><span>🎲</span>فئات عشوائية</button>
         <button data-fj="help"><span>📖</span>وسائل المساعدة</button>
       </div>
@@ -196,7 +196,7 @@ vHome = function(){
   if(s==="priv"){
     const PV = window.FJP, on = PV && PV.unlocked(), n = ui.pickCats.length, cats = on ? allCats().filter(c=>c.priv) : [];
     return `<div class="view">${topbarFJ("")}
-    <div class="fjtitle"><h2>برايفت 🔒</h2><p>${on?"أسئلتكم الخاصة، ما يشوفها إلا اللي عنده الكود":"أسئلة خاصة لعائلتك وربعك، ما تنفتح إلا بالكود الخاص"}</p></div>
+    <div class="fjtitle"><h2>${on?"برايفت 🔒":"🔑"}</h2>${on?`<p>أسئلتكم الخاصة، ما يشوفها إلا اللي عنده الكود</p>`:""}</div>
     <div class="fjpanel">${PV ? PV.panel() : `<p class="pvnote">جاري التحميل…</p>`}
       ${cats.length ? `<div class="fjcats">${cats.map(c=>{ const q = questionsOf(c.id).length, sel = ui.pickCats.includes(c.id);
         return `<button class="fjcard ${sel?"on":""}" data-act="pick" data-id="${esc(c.id)}" ${(q<6 || (n>=6 && !sel))?"disabled":""}>${catVisual(c,"")}<span class="nm">${esc(c.name)}</span><span class="ct">${q<6?`فيها ${q} من 6`:`${q} سؤال`}</span></button>`; }).join("")}</div>` : ""}
@@ -224,9 +224,10 @@ vHome = function(){
     </div></div>`;
   return _vHome();
 };
-function privCard(){
-  const PV = window.FJP, on = PV && PV.unlocked(), l = on ? allCats().filter(c=>c.priv) : [], n = l.filter(c=>ui.pickCats.includes(c.id)).length;
-  return `<button class="fjcard ${n?"on":""}" data-fj="priv"><img src="${FJ}g/private.webp" alt=""><span class="nm">برايفت 🔒</span><span class="ct">${n?`اخترتوا ${n}`:on?`${l.length} فئة`:"بالكود الخاص"}</span></button>`;
+function privCard(){   // invisible to anyone whose device hasn't opened the space with its code
+  const PV = window.FJP, on = PV && PV.unlocked(); if(!on) return "";
+  const l = allCats().filter(c=>c.priv), n = l.filter(c=>ui.pickCats.includes(c.id)).length;
+  return `<button class="fjcard ${n?"on":""}" data-fj="priv"><img src="${FJ}g/private.webp" alt=""><span class="nm">برايفت 🔒</span><span class="ct">${n?`اخترتوا ${n}`:`${l.length} فئة`}</span></button>`;
 }
 function tray(inGroup){
   const n = ui.pickCats.length;
