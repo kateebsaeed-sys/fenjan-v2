@@ -181,6 +181,7 @@ vHome = function(){
       </div>
       <div class="fjsmall">
         ${canResume ? `<button data-act="resume"><span>↺</span>كمّل اللعبة</button>` : ""}
+        <button data-fj="priv"><span>🔒</span>برايفت</button>
         <button data-fj="quick"><span>🎲</span>فئات عشوائية</button>
         <button data-fj="help"><span>📖</span>وسائل المساعدة</button>
       </div>

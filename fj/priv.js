@@ -201,9 +201,17 @@ async function unlock(raw, remember){
   try{ (remember ? localStorage : sessionStorage).setItem(LSK, c); }catch(e){}
   store.db = shim; store.assets = assets; store.canEdit = true; store.priv = true; store.tried = true; store.ready = false;
   P.on = true;
+  addLettersPack();
   shim.collection("cats").onSnapshot(s => { store.cats = s.docs.map(d => ({id:d.id, ...d.data()})); store.ready = true; scheduleRender(); }, e => console.warn(e));
   shim.collection("qs").onSnapshot(s => { store.qs = s.docs.map(d => ({id:d.id, ...d.data()})); store.ready = true; scheduleRender(); }, e => console.warn(e));
   shim.doc("meta/used").onSnapshot(d => { usedRemote = d.exists ? ((d.data()||{}).ids || []) : []; }, () => {});
+}
+/* the family's own letters pack: questions saved with cat "letters-priv" in the same encrypted space */
+function addLettersPack(){
+  if(LETTER_PACKS.priv) return;
+  LETTER_PACKS.priv = {name:"حروفنا 🔒", icon:"🔒", letters:LETTERS.slice(), qs:[]};
+  LETTER_PACK_IDS.push("priv");
+  LETTERS_CATS.push({id:"letters-priv", name:"حروف: حروفنا 🔒", icon:"🔒", kind:"letters", pack:"priv", cover:"", builtin:true, priv:true});
 }
 function lock(){
   try{ localStorage.removeItem(LSK); sessionStorage.removeItem(LSK); }catch(e){}
@@ -246,6 +254,7 @@ P.panel = function(){
       ${P.show ? `<div class="pvcode">${fmtCode(code)}</div><p class="pvnote">هذا الكود هو المفتاح الوحيد. ما ينحفظ عندنا، فلو ضاع ما أحد يقدر يفتح الأسئلة.</p>` : ""}
       <div class="fjrow pvbtns">
         <button class="gbtn" data-act="admin">✏️ أضف وعدّل أسئلتكم</button>
+        <button class="rbtn" data-act="lettersmenu">🔤 حروفنا</button>
         <button class="rbtn" data-pv="show">${P.show?"إخفاء الكود":"👁️ إظهار الكود"}</button>
         <button class="rbtn" data-pv="backup" ${P.busy?"disabled":""}>💾 نسخة احتياطية</button>
         <label class="rbtn pvfile">📥 استرجاع نسخة<input type="file" id="pv-restore" accept="application/json,.json" ${P.busy?"disabled":""}></label>
@@ -302,10 +311,14 @@ document.addEventListener("click", e => {
   const b = e.target.closest('[data-act="setup"]'); if(!b || !store.priv) return;
   e.stopPropagation(); ui.view = "home"; ui.fjs = "priv"; render(); window.scrollTo({top:0});
 }, true);
+// "حروفنا" on the private screen opens the letters game on the family's pack
+document.addEventListener("click", e => {
+  const b = e.target.closest('.pvbox [data-act="lettersmenu"]'); if(b && LETTER_PACKS.priv) ui.lpack = "priv";
+}, true);
 // opening the editor from the private screen starts on the family's first category
 document.addEventListener("click", e => {
   const b = e.target.closest('[data-act="admin"]'); if(!b || !store.priv) return;
-  const first = allCats().find(c => c.priv); if(first && !(catById(ui.adminCat)||{}).priv) ui.adminCat = first.id;
+  const first = adminCats().find(c => c.priv); if(first && !(catById(ui.adminCat)||{}).priv) ui.adminCat = first.id;
 }, true);
 
 /* ---------- reopen a remembered space quietly on load ---------- */
