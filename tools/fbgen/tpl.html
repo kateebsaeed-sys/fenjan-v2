@@ -5,7 +5,7 @@
 @font-face{font-family:Cairo;src:url(Cairo.ttf);font-weight:200 1000}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#123}
-#c{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#2f6df2 0%,#1c4fd6 55%,#1640b8 100%);font-family:Cairo,Lalezar,sans-serif}
+#c{direction:rtl;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#2f6df2 0%,#1c4fd6 55%,#1640b8 100%);font-family:Cairo,Lalezar,sans-serif}
 #c>svg.topo{position:absolute;inset:0;width:100%;height:100%}
 .abs{position:absolute}
 .tile{background:linear-gradient(#ffffff,#eceef3);border-radius:34px;box-shadow:0 10px 0 #b9bfcc,0 14px 22px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
@@ -137,8 +137,9 @@ R.sq=d=>{ // generic square answer/question card 480x480
   if(d.flags){const k=d.flags.length, s=k>3?96:k>2?110:130, tot=k*s+(k-1)*14; d.flags.forEach((f,i)=>top+=`<div class="abs" style="left:${S/2-tot/2+i*(s+14)}px;top:50px">${flag(f,s)}</div>`);}
   if(d.emoji) top=`<div class="tile abs" style="left:${S/2-105}px;top:36px;width:210px;height:210px;font-size:${d.esz||130}px;line-height:1">${d.emoji}</div>`;
   if(d.svg) top=`<div class="abs" style="left:${S/2-(d.sw||220)/2}px;top:${d.sy||26}px">${d.svg}</div>`;
+  if(d.photo) top=`<div class="abs" style="left:${S/2-118}px;top:16px;width:236px;height:272px;border-radius:26px;border:7px solid #fff;overflow:hidden;box-shadow:0 8px 0 #b9bfcc,0 12px 20px rgba(0,0,0,.4);background:#fff"><img src="${d.photo}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`+(d.flag?`<div class="abs" style="left:${S/2-150}px;top:210px">${flag(d.flag,86)}</div>`:'');
   if(d.club) top=`<div class="abs" style="left:${S/2-105}px;top:24px">${shield(d.club,210)}</div>`;
-  if(d.kit) top=`<div class="abs" style="left:${S/2-125}px;top:${d.flag?60:20}px">${jersey(d.kit,d.num,250)}</div>`+(d.flag?`<div class="abs" style="left:40px;top:28px">${flag(d.flag,110)}</div>`:'');
+  if(d.kit && !d.photo) top=`<div class="abs" style="left:${S/2-125}px;top:${d.flag?60:20}px">${jersey(d.kit,d.num,250)}</div>`+(d.flag?`<div class="abs" style="left:40px;top:28px">${flag(d.flag,110)}</div>`:'');
   add(top);
   const t=d.t||''; const fs=d.tfs||(t.length>16?44:t.length>11?54:t.length>7?66:80);
   add(`<div class="ttl abs ${d.white?'':'y'}" style="left:14px;right:14px;top:${d.tt||300}px;font-size:${fs}px">${t}</div>`);

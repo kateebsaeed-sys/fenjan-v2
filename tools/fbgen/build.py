@@ -22,6 +22,9 @@ for i, (lv, text, ans, h1, h2, h3, fl, num, sub) in enumerate(W):
     spec = dict(type='sq', seed=100 + i, t=ans, sub=sub, out=REPO + f'fj/q/whoami-a{i}.webp')
     if num is not None and kit: spec.update(flag=fl, kit=kit, num=num, tt=290, st=395)
     else: spec.update(flag=fl, fsz=200, ty=50, tt=290, st=395)
+    ph=f'players/who{i+1:02d}.jpg'
+    import os
+    if os.path.exists(ph): spec.update(photo=ph, tt=298, st=398)
     J(**spec)
 js['whoami'] = qs
 QK = [['#3a3f4b', '#23262d', '#ffe23a'], ['#ffffff', '#c9ced8', '#7a1fd0'], ['#111111', '#ffd24a', '#ffd24a'], ['#7a1fd0', '#4b10b8', '#ffffff'], ['#c60b1e', '#7d0612', '#ffffff'], ['#0a8a3a', '#05561f', '#ffffff']]
