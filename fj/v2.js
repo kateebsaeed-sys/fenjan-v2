@@ -59,6 +59,7 @@ const LN = {
 const OMAN = ["history","geo","places","heritage","people","omecon","ompolitics","omproverbs","omfood","omsports","omnumbers"], ISL = ["surah","reciters","qcomplete","qsaid","qwords","prophets","sahaba","seerah","qwomen","qnums"], FOOT = ["whoami","transfers","guessclub"], GEOG = ["anthem","flags"], MIND = ["mind-riddles","mind-logic","mind-math","mind-seq","mind-words","mind-emoji","mind-trick","mind-odd"], PICS = ["pics","pics-anime","pics-oman","pics-tribes"], WK = ["wk-football","wk-anime"], LANG = ["lang-fr","lang-es","lang-tr","lang-ja","lang-hi"], ENG = ["en-jobs","en-fruits","en-veg","en-animals","en-birds","en-food","en-clothes","en-vehicles","en-objects","en-tech","en-body","en-nature","en-sports","en-places","en-feelings","en-actions","en-colors","en-family","en-opposites","en-phrases","en-idioms","en-grammar","en-vocab"], FAME = ["fm-leaders","fm-genius","fm-legends","fm-actors","fm-singers","fm-sports","fm-social"];
 const isGen = c => ["gk","econ","politics"].includes(c.id) || (!ENG.includes(c.id) && /شاعر/.test(c.name));
 const GROUPS = [
+  {k:"private", h:"برايفت 🔒", f:c=>!!c.priv},
   {k:"oman", h:"فئات عُمان", f:c=>OMAN.includes(c.id)},
   {k:"general", h:"ثقافة عامة", f:isGen},
   {k:"islamic", h:"إسلاميات", f:c=>ISL.includes(c.id)},
@@ -70,7 +71,7 @@ const GROUPS = [
   {k:"mind", h:"ألعاب العقل", f:c=>MIND.includes(c.id)},
   {k:"pics", h:"تحدي الصور", f:c=>PICS.includes(c.id)},
   {k:"wk", h:"ولا كلمة", f:c=>WK.includes(c.id)},
-  {k:"group", h:"فئات القروب", f:c=>![...OMAN,...ISL,...FOOT,...GEOG,...MIND,...PICS,...WK,...LANG,...ENG,...FAME].includes(c.id) && !isGen(c)}
+  {k:"group", h:"فئات القروب", f:c=>![...OMAN,...ISL,...FOOT,...GEOG,...MIND,...PICS,...WK,...LANG,...ENG,...FAME].includes(c.id) && !isGen(c) && !c.priv}
 ];
 const groupCats = g => { const l = allCats().filter(g.f); return g.sort ? l.sort(g.sort) : l; };
 
@@ -187,10 +188,19 @@ vHome = function(){
     </div></div>`;
   if(s==="sections") return `<div class="view">${topbarFJ("")}
     <div class="fjtitle"><img class="fjpagelogo" src="fj/logo-cats-s.webp" alt="لعبة الفئات"><h2>اختيار الأقسام</h2><p>اختاروا القسم، وبعدها الفئات اللي تبون تلعبون فيها</p></div>
-    <div class="fjpanel"><div class="fjsec">${GROUPS.filter(g=>groupCats(g).length).map(g=>{
+    <div class="fjpanel"><div class="fjsec">${privCard()}${GROUPS.filter(g=>g.k!=="private" && groupCats(g).length).map(g=>{
       const n = groupCats(g).filter(c=>ui.pickCats.includes(c.id)).length;
       return `<button class="fjcard ${n?"on":""}" data-fj="group:${g.k}"><img src="${FJ}g/${g.k}.webp" alt=""><span class="nm">${g.h}</span><span class="ct">${n?`اخترتوا ${n}`:`${groupCats(g).length} فئة`}</span></button>`; }).join("")}</div>
       ${tray()}</div></div>`;
+  if(s==="priv"){
+    const PV = window.FJP, on = PV && PV.unlocked(), n = ui.pickCats.length, cats = on ? allCats().filter(c=>c.priv) : [];
+    return `<div class="view">${topbarFJ("")}
+    <div class="fjtitle"><h2>برايفت 🔒</h2><p>${on?"أسئلتكم الخاصة، ما يشوفها إلا اللي عنده الكود":"أسئلة خاصة لعائلتك وربعك، ما تنفتح إلا بالكود الخاص"}</p></div>
+    <div class="fjpanel">${PV ? PV.panel() : `<p class="pvnote">جاري التحميل…</p>`}
+      ${cats.length ? `<div class="fjcats">${cats.map(c=>{ const q = questionsOf(c.id).length, sel = ui.pickCats.includes(c.id);
+        return `<button class="fjcard ${sel?"on":""}" data-act="pick" data-id="${esc(c.id)}" ${(q<6 || (n>=6 && !sel))?"disabled":""}>${catVisual(c,"")}<span class="nm">${esc(c.name)}</span><span class="ct">${q<6?`فيها ${q} من 6`:`${q} سؤال`}</span></button>`; }).join("")}</div>` : ""}
+      ${on ? tray(true) : `<div class="fjrow"><button class="rbtn" data-fj="sections">→ الأقسام</button></div>`}</div></div>`;
+  }
   if(s.startsWith("group:")){
     const g = GROUPS.find(x=>x.k===s.slice(6)) || GROUPS[0], n = ui.pickCats.length;
     return `<div class="view">${topbarFJ("")}
@@ -213,6 +223,10 @@ vHome = function(){
     </div></div>`;
   return _vHome();
 };
+function privCard(){
+  const PV = window.FJP, on = PV && PV.unlocked(), l = on ? allCats().filter(c=>c.priv) : [], n = l.filter(c=>ui.pickCats.includes(c.id)).length;
+  return `<button class="fjcard ${n?"on":""}" data-fj="priv"><img src="${FJ}g/private.webp" alt=""><span class="nm">برايفت 🔒</span><span class="ct">${n?`اخترتوا ${n}`:on?`${l.length} فئة`:"بالكود الخاص"}</span></button>`;
+}
 function tray(inGroup){
   const n = ui.pickCats.length;
   const slots = [...Array(6)].map((_,i)=>{ const id = ui.pickCats[i], c = id && catById(id);
@@ -244,7 +258,7 @@ document.addEventListener("click", e => {
   if(f && !f.closest(".fjh")){
     e.stopPropagation(); const v = f.dataset.fj;
     if(v==="menu"){ stopTimer(); ui.confirmEnd=false; ui.peek=false; goSub("menu"); }
-    else if(v==="sections"||v==="teams"||v.startsWith("group:")) goSub(v);
+    else if(v==="sections"||v==="teams"||v==="priv"||v.startsWith("group:")) goSub(v);
     else if(v==="quick"){ ui.pickCats = shuffle(allCats().filter(c=>questionsOf(c.id).length>=6).map(c=>c.id)).slice(0,6); goSub("teams"); }
     else if(v==="help"){ ui.fjHelp = !ui.fjHelp; render(); }
     else if(v.startsWith("secs:")){ ui.seconds = +v.slice(5); render(); }

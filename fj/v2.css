@@ -433,3 +433,22 @@ body:not(.fj-side) .fjh.fjhide{transform:translateY(105%)}
 .fjsc .sb.on{opacity:1;transform:translateX(-50%)}
 @media (max-width:620px){.fjsc .sb{max-width:52vw;font-size:14px;padding:7px 10px}.fjsc .act.fa .sb{left:62%}.fjsc .act.fn .sb{left:38%}}
 @media (prefers-reduced-motion:reduce){.fjsc .act{transition-duration:0ms!important}.fjsc .bd{animation:none!important}}
+/* برايفت (private space) */
+.pvbox{max-width:620px;margin:0 auto 16px;display:grid;gap:12px;text-align:center}
+.pvhead{display:flex;align-items:center;gap:14px;justify-content:center;text-align:right}
+.pvhead b{display:block;font-family:var(--display);font-size:clamp(20px,2.4vw,26px);color:#ffe089}
+.pvhead small{color:#ffe7b0;opacity:.85;font-size:14px}
+.pvlock{font-size:40px;line-height:1;filter:drop-shadow(0 3px 0 rgba(0,0,0,.3))}
+.pvin{direction:ltr;text-align:center;font:700 clamp(20px,3vw,28px)/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;background:#fff8e6;color:#4a1508;border:3px solid var(--goldline);border-radius:16px;padding:12px 10px;width:100%;box-sizing:border-box}
+.pvrem{display:flex!important;flex-direction:row;gap:8px;align-items:center;justify-content:center;color:#ffe7b0;font-size:14px;width:auto;margin:0 auto}
+.pvrem input{width:auto!important;margin:0;flex:none}
+.pvbtns{flex-wrap:wrap;justify-content:center;gap:10px}
+.pvbtns .rbtn{font-size:14px}
+.pvcode,.pvsid{direction:ltr;font:800 clamp(22px,3.4vw,32px)/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;background:#fff8e6;color:#4a1508;border:3px dashed var(--goldline);border-radius:16px;padding:12px;user-select:all;word-break:break-all}
+.pvsid{font-size:clamp(14px,2vw,18px);letter-spacing:.04em;border-style:solid;opacity:.95}
+.pvlab{color:#ffe089;font-weight:700;font-size:14px;margin-bottom:-6px}
+.pvnote{color:#ffe7b0;font-size:14px;margin:0;opacity:.9}
+.pverr{background:#ffdede;color:#7a0b16;border-radius:12px;padding:8px 12px;margin:0;font-weight:700}
+.pvok{background:#e3f6e8;color:#0a5230;border-radius:12px;padding:8px 12px;margin:0;font-weight:700}
+.pvfile{position:relative;overflow:hidden;cursor:pointer}
+.pvfile input{position:absolute;inset:0;opacity:0;cursor:pointer}
