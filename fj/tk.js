@@ -169,8 +169,8 @@ async function hostResume(saved){
   try{
     await DB.init();
     const g = await DB.getRoom(saved.code);
-    S.g = g || saved.g; S.sec = saved.sec || {}; S.lastCmd = saved.lc || "";
-    if(!g) await DB.setRoom(saved.code, stamp(S.g));
+    if(!g){ lsSet(HOST_KEY, null); S.err = "هذي الغرفة انقفلت. افتح غرفة جديدة."; S.busy = false; history.replaceState(null, "", location.pathname + location.search); return render(); }
+    S.g = g; S.sec = saved.sec || {}; S.lastCmd = saved.lc || "";
     hostAttach(saved.code);
   }catch(e){ S.err = "ما قدرنا نرجّع الغرفة."; }
   S.busy = false; render();
@@ -201,6 +201,7 @@ function stamp(g){ g.now = Date.now(); return g; }
 let pushT = null, lastPush = 0;
 const PUSH_GAP = 700;
 function push(){
+  if(S.closing) return;
   save(); render();
   if(pushT) return;
   const wait = Math.max(0, lastPush + PUSH_GAP - Date.now());
@@ -383,6 +384,7 @@ function hostAct(a, v){
   else if(a === "again") { S.g = freshGame(S.code, g); S.sec = {}; push(); }
   else if(a === "close") {
     lsSet(HOST_KEY, null); if(S.hostH && S.hostH.terminate) S.hostH.terminate(); else clearInterval(S.hostH);
+    S.closing = true; clearTimeout(pushT); S.unsubs.forEach(u => { try{ u(); }catch(e){} }); S.unsubs = [];
     const code = S.code, ids = S.players.map(p => p.id);
     Promise.allSettled([...ids.map(id => DB.delPlayer(code, id)), code ? DB.delRoom(code) : null])
       .finally(() => { location.hash = ""; location.reload(); });
@@ -446,6 +448,8 @@ function admBar(){
 document.addEventListener("visibilitychange", () => {
   if(S.role !== "play" || !S.g) return;
   const away = document.hidden && (S.g.ph === "write" || S.g.ph === "vote") ? 1 : 0;
+  if(away === (S.away || 0) || !S.g.pl[S.me.pid]) return;      // نكتب بس لو تغيّر، عشان ما نرجّع وثيقة انمسحت
+  S.away = away;
   DB.setPlayer(S.code, S.me.pid, {w: away}).catch(() => {});
 });
 const myP = () => pdoc(S.me.pid);
