@@ -396,3 +396,7 @@ body:not(.fj-side) .fjmini{display:block;width:clamp(120px,34vw,180px);margin:0 
   .fjpickg{grid-template-columns:repeat(6,1fr);gap:6px}
   .fjpo{font-size:11px;padding:4px 2px}
 }
+/* gold line between the letters frame and the team edges, so a maroon/red team edge still reads */
+.hexboard{box-shadow:0 0 0 3px #f6c64f,0 0 0 6px rgba(40,8,12,.55),0 12px 30px rgba(0,0,0,.35);border-radius:8px}
+/* whose turn: the board glows in that team's colour */
+.board.fjturn,.hexwrap.fjturn{border-color:var(--tc);box-shadow:0 0 0 2px var(--goldline),0 0 0 5px var(--tc),0 0 34px 6px var(--tc),0 16px 40px rgba(0,0,0,.45);transition:box-shadow .4s,border-color .4s}

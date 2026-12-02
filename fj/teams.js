@@ -109,6 +109,9 @@ render = function(){
   const w = document.querySelector(".lwin"); if(w && !w.querySelector(".tlogo")) w.insertAdjacentHTML("afterbegin", img(ks[w.classList.contains("b")?1:0]));
   const ban = document.querySelector(".fjend .ban:not(.tie) .cup");
   if(ban && game){ const [a,b] = game.teams; ban.innerHTML = img(ks[a.score>b.score?0:1],"tlogo big"); }
+  const glow = (el, t) => { if(!el) return; const c = byK(t ? ui.logoB : ui.logoA); el.classList.add("fjturn"); el.style.setProperty("--tc", c.c); };
+  if(ui.view==="board" && game) glow(document.querySelector(".view.game > .board"), game.turn);
+  if(ui.view==="letters" && lg && lg.winner===null) glow(document.querySelector(".view.game > .hexwrap"), lg.turn);
   document.querySelectorAll('.who [data-t="0"],.who [data-t="1"]').forEach(btn=>{ if(!btn.querySelector(".tlogo")) btn.insertAdjacentHTML("afterbegin", img(ks[+btn.dataset.t])); });
 };
 window.FJ_TEAMS = TEAMS;
