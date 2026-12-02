@@ -33,6 +33,21 @@ function isRight(text, q){
   const n = norm(text); if(!n) return false;
   return [q.a, ...q.alt].map(norm).some(x => x && (x === n || (x.length >= 4 && n.includes(x)) || (n.length >= 4 && x.includes(n) && n.length >= x.length * 0.6)));
 }
+// نوع الجواب يطلع تحت السؤال (اسم ثنائي، رقم، سنة، كلمتين…) بدل الفراغات
+const PERSON = new Set(window.TK_PERSON || []);
+function kindHint(qid){
+  const q = Q[qid], a = String(q.a).trim(), w = a.split(/\s+/).length;
+  if(/^[\d٠-٩][\d٠-٩.,\s-]*$/.test(a)){
+    if(/^\d{4}$/.test(a) && /سنة/.test(q.q)) return "📅 الجواب سنة";
+    if(/-/.test(a)) return "🔢 الجواب نتيجة بالأرقام";
+    return "🔢 الجواب رقم";
+  }
+  if(/^[A-Za-z]$/.test(a)) return "🔤 الجواب حرف إنجليزي";
+  if(/^[A-Za-z][A-Za-z\s]*$/.test(a)) return "🔤 الجواب كلمة بالإنجليزي";
+  if(PERSON.has(qid)) return w === 2 ? "👤 الجواب اسم ثنائي" : w === 3 ? "👤 الجواب اسم ثلاثي" : w === 1 ? "👤 الجواب اسم شخص" : `👤 الجواب اسم من ${arNum(w)} كلمات`;
+  return w === 1 ? "✍️ الجواب كلمة وحدة" : w === 2 ? "✍️ الجواب كلمتين" : `✍️ الجواب ${arNum(w)} كلمات`;
+}
+const hintHTML = h => h ? `<div class="qhint">${esc(h)}</div>` : "";
 const picHTML = img => (window.tkPicHTML && img) ? window.tkPicHTML(img) : "";
 
 /* ---------- الشخصيات: فنجان أو فنجانة + لبس + إكسسوار + لون ---------- */
@@ -120,16 +135,6 @@ const DB = LOCAL ? (() => {
 let netBad = false;
 function netErr(){ netBad = true; render(); }
 
-/* ---------- الأصوات (على التلفاز بس) ---------- */
-const VO = {start:["fn1","fa1"], right:["fn2","fn10","fa2","fa10"], none:["fn3","fn11","fn12","fa3","fa11","fa12"], five:["fn6","fa6"], win:["fn7","fa7"], tie:["fn8","fa8"], half:["fn4","fa4"]};
-let muted = !!lsGet("tk-mute"), lastVo = "", voEl = null;
-function say(k){
-  if(muted || !VO[k]) return;
-  let list = VO[k].filter(x => x !== lastVo); if(!list.length) list = VO[k];
-  const id = list[Math.floor(Math.random() * list.length)]; lastVo = id;
-  try{ if(voEl) voEl.pause(); voEl = new Audio("fj/v/" + id + ".mp3"); voEl.volume = .9; voEl.play().catch(() => {}); }catch(e){}
-}
-
 /* ---------- الحالة المحلية ---------- */
 const S = {
   role: "home",          // home | host | play
@@ -145,7 +150,9 @@ if(!S.me || !S.me.pid){ S.me = {pid: rid(10), n: "", a: avRandom()}; saveMe(); }
 
 /* ---------- التلفاز: الحكم ---------- */
 const HOST_KEY = "tk-host";
-const PICK_S = 20, REVEAL_STEP = 4200, SCORE_S = 9;
+const PICK_S = 20, SCORE_S = 9;
+// مراحل الكشف (مثل «كلك»): 1 الأجوبة، 2 مين اختار كل جواب، 3 مين كتبه، 4 الجواب الصح
+const REVEAL_AT = [0, 1800, 4300, 6800], REVEAL_END = 13000;
 function freshGame(code, keep){
   return {v:1, code, ph:"lobby", r:0, R:10, wt:60, vt:30, cats:CATS.map(c => c.id), used: keep ? keep.used : [],
     pl: keep ? Object.fromEntries(Object.entries(keep.pl).map(([k, p]) => [k, {...p, s:0, d:0}])) : {}, kick: keep ? keep.kick : [],
@@ -247,7 +254,7 @@ function startGame(){
   if(active(g).length < 2) return;
   for(const id of Object.keys(g.pl)) if(!pdoc(id)) delete g.pl[id];
   Object.values(g.pl).forEach(p => { p.s = 0; p.d = 0; });
-  g.r = 0; say("start"); nextRound();
+  g.r = 0; nextRound();
 }
 function nextRound(){
   const g = S.g, ids = active(g), cats = playable(g);
@@ -266,7 +273,7 @@ function startWrite(catId){
   const left = c.qs.map((_, i) => c.id + "-" + i).filter(id => !used.has(id));
   const qid = left[Math.floor(Math.random() * left.length)];
   g.used.push(qid); g.cat = c.id;
-  g.q = {t:Q[qid].q, img:Q[qid].img};
+  g.q = {t:Q[qid].q, img:Q[qid].img, h:kindHint(qid)};
   S.sec = {qid};
   S.sub = []; g.bad = {};
   setPhase(g, "write", g.wt * 1000);
@@ -313,10 +320,8 @@ function startReveal(){
   const add = (id, n) => { if(g.pl[id]) gain[id] = (gain[id] || 0) + n; };
   for(const it of items){ if(it.tr) it.vs.forEach(id => add(id, 2)); else it.by.forEach(a => add(a, it.vs.length)); }
   for(const [id, n] of Object.entries(gain)){ g.pl[id].s += n; g.pl[id].d = n; }
-  const fooled = items.filter(x => !x.tr && x.vs.length).sort((a, b) => a.vs.length - b.vs.length);
-  const quiet = items.filter(x => !x.tr && !x.vs.length);
   const truth = items.find(x => x.tr);
-  g.rv = {items: [...fooled, truth], quiet};
+  g.rv = {items: items.map(x => ({t:x.t, by:x.by, vs:x.vs, tr:x.tr ? 1 : 0}))};      // نفس ترتيب التصويت
   g.a = truth.t;
   setPhase(g, "reveal", 0);
   g.rv.t0 = Date.now() + 600;          // نبدأ الكشف بعد لحظة عشان يوصل للكل
@@ -327,14 +332,11 @@ function toScores(){ setPhase(S.g, "score", SCORE_S * 1000); push(); }
 function endGame(){
   const g = S.g;
   setPhase(g, "end", 0);
-  const top = Object.values(g.pl).sort((a, b) => b.s - a.s);
-  say(top.length > 1 && top[0].s === top[1].s ? "tie" : "win");
   push();
 }
 function hostTick(){
   const g = S.g; if(!g || S.role !== "host") return;
   const now = Date.now(), left = g.end ? g.end - now : Infinity, ids = active(g);
-  if(g.ph === "write" || g.ph === "vote"){ if(left < 5600 && left > 4000 && !S.said5){ S.said5 = true; if(Math.random() < .5) say("five"); } }
   if(g.ph === "pick"){
     const p = pdoc(g.pk);
     if(p && p.ck === g.key && g.ch.includes(p.c)) return startWrite(p.c);
@@ -354,12 +356,9 @@ function hostTick(){
     if(left <= 0 || (can.length && can.every(id => vot.includes(id)))) return startReveal();
   }
   else if(g.ph === "reveal"){
-    const n = g.rv.items.length, step = revStep();
-    if(step !== S.lastStep){
-      S.lastStep = step; render();
-      if(step === n){ const t = g.rv.items[n - 1]; say(t.vs.length ? "right" : "none"); }
-    }
-    if(now - g.rv.t0 > n * REVEAL_STEP + 3500) return toScores();
+    const step = revStep();
+    if(step !== S.lastStep){ S.lastStep = step; render(); }
+    if(now - g.rv.t0 > REVEAL_END) return toScores();
   }
   else if(g.ph === "score"){ if(left <= 0) return nextRound(); }
   tickTimers();
@@ -389,7 +388,6 @@ function hostAct(a, v){
     Promise.allSettled([...ids.map(id => DB.delPlayer(code, id)), code ? DB.delRoom(code) : null])
       .finally(() => { location.hash = ""; location.reload(); });
   }
-  else if(a === "mute") { muted = !muted; lsSet("tk-mute", muted); render(); }
   else if(a === "full") { const d = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : d.requestFullscreen && d.requestFullscreen()).catch?.(() => {}); }
 }
 
@@ -457,7 +455,7 @@ const myP = () => pdoc(S.me.pid);
 /* ---------- العدّاد ---------- */
 // خطوة الكشف تنحسب من الوقت في كل جهاز، بدون ما التلفاز يكتب كل خطوة
 function revStep(){ const g = S.g; if(!g || !g.rv || !g.rv.t0) return 0; const now = Date.now() - (S.role === "host" ? 0 : S.offset);
-  return Math.max(0, Math.min(g.rv.items.length, Math.floor((now - g.rv.t0) / REVEAL_STEP) + 1)); }
+  const t = now - g.rv.t0; let st = 0; REVEAL_AT.forEach((x, i) => { if(t >= x) st = i + 1; }); return st; }
 function leftMs(){ const g = S.g; if(!g || !g.end) return 0; return Math.max(0, g.end + (S.role === "host" ? 0 : S.offset) - Date.now()); }
 function totalMs(){ const g = S.g; return g.ph === "pick" ? PICK_S*1000 : g.ph === "write" ? g.wt*1000 : g.ph === "vote" ? g.vt*1000 : g.ph === "score" ? SCORE_S*1000 : 1; }
 function tickTimers(){
@@ -511,7 +509,6 @@ function tvTop(){
     ${g.r ? `<div class="roundchip">جولة ${arNum(g.r)} / ${arNum(g.R)}</div>` : ""}
     <div class="tools">
       ${["pick","write","vote","reveal","score"].includes(g.ph) ? `<button data-a="skip" title="تخطّي">⏭</button><button data-a="end" title="إنهاء اللعبة">🏁</button>` : ""}
-      <button data-a="mute" title="الصوت">${muted ? "🔇" : "🔊"}</button>
       <button data-a="full" title="ملء الشاشة">⛶</button>
       <button data-a="close" title="قفل الغرفة">✕</button>
     </div>
@@ -556,7 +553,7 @@ function tvPick(){
     <div class="choices">${(g.ch || []).map(id => `<div class="cchip">${CAT[id].icon} ${esc(CAT[id].name)}</div>`).join("")}</div>
   </div>${strip()}</div>`;
 }
-function qBox(){ const g = S.g, c = CAT[g.cat] || {}; return `<div class="qbox"><div class="qcat">${c.icon || ""} ${esc(c.name || "")}</div>${picHTML(g.q.img)}<div class="qt">${esc(g.q.t)}</div></div>`; }
+function qBox(){ const g = S.g, c = CAT[g.cat] || {}; return `<div class="qbox"><div class="qcat">${c.icon || ""} ${esc(c.name || "")}</div>${picHTML(g.q.img)}<div class="qt">${esc(g.q.t)}</div>${hintHTML(g.q.h)}</div>`; }
 function tvWrite(){
   const g = S.g, sub = new Set(S.sub || []);
   return `<div class="tv">${tvTop()}<div class="stage">
@@ -572,20 +569,24 @@ function tvVote(){
     <p class="hint">صوّتوا من جوالاتكم على الجواب الصح</p>
   </div>${strip(id => vot.has(id) ? "done" : "wait")}</div>`;
 }
-function revealCard(it, i, cur){
-  const g = S.g;
-  return `<div class="rcard ${it.tr ? "truth" : "fake"} ${i === cur ? "now" : ""}">
-    <div class="rt">${esc(it.t)}</div>
-    <div class="rvs">${it.vs.map(id => g.pl[id] ? `<div class="mini">${avHTML(g.pl[id].a)}<span>${esc(g.pl[id].n)}</span></div>` : "").join("") || `<span class="muted">محد اختاره</span>`}</div>
-    <div class="rby">${it.tr ? `✅ الجواب الصح${it.vs.length ? ` · <b>${plus(2)}</b> لكل واحد` : ""}` : `🎭 جواب ${it.by.map(id => `<b>${esc((g.pl[id] || {}).n || "")}</b>`).join(" و ")} · <b>${plus(it.vs.length)}</b>`}</div>
-  </div>`;
+function revealGrid(cls){
+  const g = S.g, st = revStep();
+  const nm = id => esc((g.pl[id] || {}).n || "");
+  return `<div class="rgrid ${cls || ""} st${st}">${g.rv.items.map((it, k) => `
+    <div class="rc ${it.tr ? "truth" : "fake"}" style="--k:${k}">
+      <div class="rt">${esc(it.t)}</div>
+      <div class="rsub">${it.tr ? "✅ الإجابة الصح" : `إجابة ${it.by.map(nm).join(" و ")}`}</div>
+      <div class="rvs">${it.vs.map((id, j) => g.pl[id] ? `<span class="rv" style="--j:${j}" title="${nm(id)}">${avHTML(g.pl[id].a)}<i>${nm(id)}</i></span>` : "").join("")}</div>
+      ${!it.tr && it.vs.length ? `<b class="rpts">${plus(it.vs.length)}</b>` : ""}${it.tr && it.vs.length ? `<b class="rpts">${plus(2)}</b>` : ""}
+    </div>`).join("")}</div>`;
 }
 function tvReveal(){
-  const g = S.g, rv = g.rv, cur = revStep() - 1, it = rv.items[cur];
+  const g = S.g, st = revStep();
+  const cap = ["", "هذي كل الأجوبة…", "مين اختار إيش؟", "ومين كاتب كل جواب؟", "والجواب الصح هو…"][st] || "";
   return `<div class="tv">${tvTop()}<div class="stage reveal">
     <div class="qbox slim"><div class="qt">${esc(g.q.t)}</div></div>
-    ${it ? revealCard(it, cur, cur) : ""}
-    <div class="rdone">${rv.items.slice(0, Math.max(0, cur)).map(x => `<span class="${x.tr ? "t" : ""}">${esc(x.t)} <i>${arNum(x.vs.length)}</i></span>`).join("")}</div>
+    <p class="rcap">${cap}</p>
+    ${revealGrid("tvg")}
   </div>${strip()}</div>`;
 }
 function board(cls){
@@ -596,7 +597,7 @@ function tvScore(){
   const g = S.g;
   return `<div class="tv">${tvTop()}<div class="stage">
     <h2 class="sh">النتيجة بعد الجولة ${arNum(g.r)}</h2>
-    <div class="ans">الجواب الصح كان: <b>${esc(g.a)}</b>${(g.rv.quiet || []).length ? `<small>وأجوبة ما انخدع فيها أحد: ${g.rv.quiet.map(x => esc(x.t)).join("، ")}</small>` : ""}</div>
+    <div class="ans">الجواب الصح كان: <b>${esc(g.a)}</b></div>
     ${board("tvb")}
     <div class="row"><div class="tkbar"><i></i></div><button class="gbtn" data-a="skip">${g.r >= g.R ? "النتيجة النهائية" : "الجولة التالية"} ◀</button></div>
   </div></div>`;
@@ -669,7 +670,7 @@ function phWrite(){
   if(sent && !badNow && S.sentKey === g.key && !S.editing) return `<div class="phone">${phTop()}<div class="tkbar"><i></i></div>
     <div class="pmid"><div class="sentbox">✓ وصل جوابك<b>${esc(p.f)}</b></div><p>ننتظر الباقين…</p><button class="lnk" data-a="reedit">عدّل جوابي</button></div></div>`;
   return `<div class="phone">${phTop()}<div class="tkbar"><i></i></div>
-    <div class="pq"><div class="qcat">${c.icon || ""} ${esc(c.name || "")}</div>${picHTML(g.q.img)}<div class="qt">${esc(g.q.t)}</div></div>
+    <div class="pq"><div class="qcat">${c.icon || ""} ${esc(c.name || "")}</div>${picHTML(g.q.img)}<div class="qt">${esc(g.q.t)}</div>${hintHTML(g.q.h)}</div>
     ${badNow ? `<p class="err">😄 هذا هو الجواب الصح! اكتب جواب مزيّف ثاني</p>` : ""}
     <textarea id="fk" class="fakein" maxlength="60" rows="2" placeholder="اكتب جواب مزيّف يخدعهم…">${esc(S.draft)}</textarea>
     <button class="gbtn wide" data-a="sendf">أرسل 🎭</button></div>`;
@@ -677,13 +678,13 @@ function phWrite(){
 function phVote(){
   const g = S.g, p = myP(), mine = p && p.fk ? norm(p.f) : "";
   if(S.votedKey === g.key && p && p.vk === g.key) return phWait("✓ صوّتت", "ننتظر الباقين…");
-  const opts = (g.opts || []).map((t, i) => ({t, i})).filter(o => !mine || norm(o.t) !== mine);
+  const opts = (g.opts || []).map((t, i) => ({t, i, own: !!mine && norm(t) === mine}));
   return `<div class="phone">${phTop()}<div class="tkbar"><i></i></div><div class="pq"><div class="qt">${esc(g.q.t)}</div></div>
     <h2 class="ph2">وين الجواب الصح؟</h2>
-    <div class="votebtns">${opts.map(o => `<button data-a="vote" data-v="${o.i}">${esc(o.t)}</button>`).join("")}</div></div>`;
+    <div class="votebtns">${opts.map(o => o.own ? `<button class="own" disabled>${esc(o.t)}<small>✍️ جوابك</small></button>` : `<button data-a="vote" data-v="${o.i}">${esc(o.t)}</button>`).join("")}</div></div>`;
 }
 function myResult(){
-  const g = S.g, id = S.me.pid, items = g.rv.items.concat(g.rv.quiet || []);
+  const g = S.g, id = S.me.pid, items = g.rv.items;
   const truth = items.find(x => x.tr), picked = items.find(x => x.vs.includes(id)), mine = items.find(x => x.by.includes(id));
   let h = "";
   if(picked && picked.tr) h += `<div class="res good">✅ صح! <b>${plus(2)}</b></div>`;
@@ -693,10 +694,11 @@ function myResult(){
   return h + `<div class="ans small">الجواب الصح: <b>${esc(truth.t)}</b></div>`;
 }
 function phReveal(){
-  const g = S.g, rv = g.rv, st = revStep(), done = st >= rv.items.length;
+  const g = S.g, st = revStep(), done = st >= 4;
   return `<div class="phone">${phTop()}
-    ${done ? myResult() : `<div class="pmid"><h2>شوفوا الشاشة! 👀</h2><p>الأجوبة تنكشف…</p></div>`}
-    <div class="allans">${rv.items.slice(0, st).map(it => `<div class="arow ${it.tr ? "t" : ""}"><span class="at">${esc(it.t)}</span><span class="ab">${it.tr ? "✅ الصح" : "🎭 " + it.by.map(x => esc((g.pl[x] || {}).n)).join(" و ")}</span><span class="avs">${it.vs.map(x => g.pl[x] ? avHTML(g.pl[x].a, "xs") : "").join("")}</span></div>`).join("")}</div>
+    ${done ? myResult() : `<div class="pmid tight"><h2>شوفوا الشاشة! 👀</h2></div>`}
+    <div class="pq"><div class="qt">${esc(g.q.t)}</div></div>
+    ${revealGrid("phg")}
   </div>`;
 }
 function phScore(){
