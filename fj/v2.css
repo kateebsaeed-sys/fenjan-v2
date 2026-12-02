@@ -326,3 +326,11 @@ body:not(.fj-side) .fjmini{display:block;width:clamp(120px,34vw,180px);margin:0 
   .view.game.lmode > .hexwrap + .row .muted{font-size:12px}
   .view.game.lmode > .lscore .ptsrow .muted{display:none}
 }
+
+/* ---------- mode logos (Dec 2026): «لعبة الفئات» and «لعبة الحروف» wordmarks ---------- */
+.fjmode .fjmodelogo{width:clamp(150px,20vw,250px);height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4));margin:-6px 0 -4px;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.fjmode:hover .fjmodelogo,.fjmode:focus-visible .fjmodelogo{transform:scale(1.05) rotate(-1.5deg)}
+.fjpagelogo{display:block;width:clamp(120px,16vw,190px);height:auto;margin:0 auto 4px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.sec-h.lsetlogo{justify-content:center;margin-bottom:4px}
+@media (max-width:620px){.fjmode .fjmodelogo{width:min(52vw,210px)}.fjpagelogo{width:130px}}
+@media (orientation:landscape) and (max-height:520px){.fjmode .fjmodelogo{width:120px;margin:-8px 0 -6px}.fjpagelogo{width:96px}}

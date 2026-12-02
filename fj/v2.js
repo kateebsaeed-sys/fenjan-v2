@@ -109,8 +109,8 @@ vHome = function(){
       <img class="fjbiglogo" src="fj/logo.webp" alt="فنجان · لعبة الجمعات العُمانية"><div class="fjtag">كل سؤال فنجان، وكل جواب نقطة</div>
       ${mini("welcome")}
       <div class="fjmodes">
-        <button class="fjmode cat" data-fj="sections"><span class="ico">❓</span><h3>لعبة الفئات</h3><p>٦ فئات، ٣٦ سؤال، ومعاهم ٣ وسائل مساعدة</p><span class="gbtn">العب الآن ▶</span></button>
-        <button class="fjmode let" data-act="lettersmenu"><span class="hexes"><b>ت</b><b>ب</b><b>أ</b></span><h3>لعبة الحروف</h3><p>تحدي سرعة وذكاء وربط الحروف</p><span class="gbtn">العب الآن ▶</span></button>
+        <button class="fjmode cat" data-fj="sections"><img class="fjmodelogo" src="fj/logo-cats-s.webp" alt="لعبة الفئات"><p>٦ فئات، ٣٦ سؤال، ومعاهم ٣ وسائل مساعدة</p><span class="gbtn">العب الآن ▶</span></button>
+        <button class="fjmode let" data-act="lettersmenu"><img class="fjmodelogo" src="fj/logo-letters-s.webp" alt="لعبة الحروف"><p>تحدي سرعة وذكاء وربط الحروف</p><span class="gbtn">العب الآن ▶</span></button>
       </div>
       <div class="fjsmall">
         ${canResume ? `<button data-act="resume"><span>↺</span>كمّل اللعبة</button>` : ""}
@@ -120,7 +120,7 @@ vHome = function(){
       ${ui.fjHelp ? `<div class="fjhelp">${HELPERS.map(h=>`<div><b>${h.i} ${esc(h.n)}</b>${esc(h.d)}</div>`).join("")}<div><b>🎭 ولا كلمة</b>امسح الباركود، شوف الشخص، ومثّله: 60 ثم 40 ثم 30 ثانية</div></div>` : ""}
     </div></div>`;
   if(s==="sections") return `<div class="view">${topbarFJ("")}
-    <div class="fjtitle"><h2>اختيار الأقسام</h2><p>اختاروا القسم، وبعدها الفئات اللي تبون تلعبون فيها</p></div>
+    <div class="fjtitle"><img class="fjpagelogo" src="fj/logo-cats-s.webp" alt="لعبة الفئات"><h2>اختيار الأقسام</h2><p>اختاروا القسم، وبعدها الفئات اللي تبون تلعبون فيها</p></div>
     <div class="fjpanel"><div class="fjsec">${GROUPS.filter(g=>groupCats(g).length).map(g=>{
       const n = groupCats(g).filter(c=>ui.pickCats.includes(c.id)).length;
       return `<button class="fjcard ${n?"on":""}" data-fj="group:${g.k}"><img src="${FJ}g/${g.k}.webp" alt=""><span class="nm">${g.h}</span><span class="ct">${n?`اخترتوا ${n}`:`${groupCats(g).length} فئة`}</span></button>`; }).join("")}</div>
