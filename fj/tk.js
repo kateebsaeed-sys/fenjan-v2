@@ -47,6 +47,21 @@ function kindHint(qid){
   if(PERSON.has(qid)) return w === 2 ? "👤 الجواب اسم ثنائي" : w === 3 ? "👤 الجواب اسم ثلاثي" : w === 1 ? "👤 الجواب اسم شخص" : `👤 الجواب اسم من ${arNum(w)} كلمات`;
   return w === 1 ? "✍️ الجواب كلمة وحدة" : w === 2 ? "✍️ الجواب كلمتين" : `✍️ الجواب ${arNum(w)} كلمات`;
 }
+const CAT_COL = ["#e8792b","#2d5bb8","#178a48","#c0202d","#7b2c8f","#1aa39a","#b07a12","#e0528a","#3a6ea8","#8d1b2a","#4a8a2a","#a64c10","#5b3fb5","#0c6c66"];
+const catCol = id => CAT_COL[Math.max(0, CATS.findIndex(c => c.id === id)) % CAT_COL.length];
+const catTag = id => { const c = CAT[id] || {}; return `<div class="qcat" style="background:${catCol(id)}">${c.icon || ""} ${esc(c.name || "")}</div>`; };
+// شريط «الجولة» يطيح على الشاشة أول ما يبدأ السؤال، مثل «كلك»
+function roundBanner(){
+  const g = S.g; if(!g || g.ph !== "write" || !g.end) return "";
+  const start = g.end - g.wt * 1000, now = Date.now() - (S.engine ? 0 : S.offset);
+  return now - start < 1700 ? `<div class="rbanner"><span>الجولة ${arNum(g.r)}</span></div>` : "";
+}
+// صف اللاعبين وقت الكتابة والتصويت: ✓ على اللي جاوب
+function whoRow(){
+  const g = S.g, field = g.ph === "write" ? "fk" : "vk";
+  return `<div class="whorow">${order(g).filter(id => pdoc(id)).map(id => { const d = pdoc(id), ok = d && d[field] === g.key;
+    return `<span class="who ${ok ? "ok" : ""}">${avHTML(g.pl[id].a)}<i>${esc(g.pl[id].n)}</i>${d && d.w ? `<b class="away">👀</b>` : ""}</span>`; }).join("")}</div>`;
+}
 const hintHTML = h => h ? `<div class="qhint">${esc(h)}</div>` : "";
 const picHTML = img => (window.tkPicHTML && img) ? window.tkPicHTML(img) : "";
 
@@ -155,7 +170,7 @@ const PICK_S = 20, SCORE_S = 9;
 // مراحل الكشف (مثل «كلك»): 1 الأجوبة، 2 مين اختار كل جواب، 3 مين كتبه، 4 الجواب الصح
 const REVEAL_AT = [0], REVEAL_END = 14000;      // الكشف كله مرة وحدة مثل «كلك»
 function freshGame(code, keep){
-  return {v:1, code, ph:"lobby", r:0, R:10, wt:60, vt:30, cats:CATS.map(c => c.id), used: keep ? keep.used : [],
+  return {v:1, code, ph:"lobby", r:0, R:10, wt:30, vt:20, cats:CATS.map(c => c.id), used: keep ? keep.used : [],
     pl: keep ? Object.fromEntries(Object.entries(keep.pl).map(([k, p]) => [k, {...p, s:0, d:0}])) : {}, kick: keep ? keep.kick : [],
     ni: keep ? keep.ni : 0, key:"", now:0, end:0};
 }
@@ -546,7 +561,7 @@ function tvLobby(){
         <div class="pgrid">${n ? ids.map(id => `<div class="pp big">${avHTML(g.pl[id].a)}<span class="nm">${id === g.adm ? "👑 " : ""}${esc(g.pl[id].n)}</span><button class="kick" data-a="kick" data-v="${id}" title="طلّعه">✕</button></div>`).join("") : `<p class="muted">ننتظر أول لاعب…</p>`}</div>
         <div class="settings">
           <div class="set"><span>عدد الجولات</span>${[5,10,15,20].map(x => `<button data-a="rounds" data-v="${x}" class="${g.R === x ? "on" : ""}">${arNum(x)}</button>`).join("")}</div>
-          <div class="set"><span>وقت الكتابة</span>${[45,60,90].map(x => `<button data-a="wt" data-v="${x}" class="${g.wt === x ? "on" : ""}">${arNum(x)} ث</button>`).join("")}</div>
+          <div class="set"><span>وقت الكتابة</span>${[20,30,45,60].map(x => `<button data-a="wt" data-v="${x}" class="${g.wt === x ? "on" : ""}">${arNum(x)} ث</button>`).join("")}</div>
           <details class="catset" ${S.open.cats ? "open" : ""}><summary data-a="opencats">الفئات (${arNum(g.cats.length)} من ${arNum(CATS.length)})</summary>
             <div class="catchips"><button data-a="allcats" class="all">${g.cats.length === CATS.length ? "إلغاء الكل" : "اختيار الكل"}</button>${CATS.map(c => `<button data-a="cat" data-v="${c.id}" class="${g.cats.includes(c.id) ? "on" : ""}">${c.icon} ${esc(c.name)}</button>`).join("")}</div>
           </details>
@@ -565,12 +580,12 @@ function tvPick(){
     <div class="choices">${(g.ch || []).map(id => `<div class="cchip">${CAT[id].icon} ${esc(CAT[id].name)}</div>`).join("")}</div>
   </div>${strip()}</div>`;
 }
-function qBox(){ const g = S.g, c = CAT[g.cat] || {}; return `<div class="qbox"><div class="qcat">${c.icon || ""} ${esc(c.name || "")}</div>${picHTML(g.q.img)}<div class="qt">${esc(g.q.t)}</div>${hintHTML(g.q.h)}</div>`; }
+function qBox(){ const g = S.g; return `<div class="qbox" style="--cc:${catCol(g.cat)}">${catTag(g.cat)}${picHTML(g.q.img)}<div class="qt">${esc(g.q.t)}</div>${hintHTML(g.q.h)}</div>`; }
 function tvWrite(){
   const g = S.g, sub = new Set(S.sub || []);
-  return `<div class="tv">${tvTop()}<div class="stage">
+  return `<div class="tv">${roundBanner()}${tvTop()}<div class="stage">
     ${ring()}${qBox()}
-    <p class="hint">اكتبوا جواب مزيّف في جوالاتكم… خلّوه مقنع! 🎭</p>
+    <p class="hint">اكتبوا إجابة تخدعون بها باقي اللاعبين… 🎭</p>
   </div>${strip(id => sub.has(id) ? "done" : "wait")}</div>`;
 }
 function tvVote(){
@@ -598,6 +613,7 @@ function revealGrid(cls){
 function tvReveal(){
   const g = S.g;
   return `<div class="tv">${tvTop()}<div class="stage reveal">
+    <div class="ansbanner tvab"><small>الإجابة هي</small><b>${esc(g.a)}</b></div>
     <div class="qbox slim">${picHTML(g.q.img)}<div class="qt">${esc(g.q.t)}</div></div>
     ${revealGrid("tvg")}
     <div class="tkbar"><i></i></div>
@@ -662,7 +678,7 @@ function phLobby(){
   const g = S.g, n = order(g).filter(id => pdoc(id)).length, adm = g.pl[g.adm];
   const ctl = isAdm() ? `<div class="admbox"><h3>👑 أنت المضيف</h3>
       <div class="set"><span>الجولات</span>${[5,10,15,20].map(x => `<button data-a="adm" data-v="rounds" data-x="${x}" class="${g.R === x ? "on" : ""}">${arNum(x)}</button>`).join("")}</div>
-      <div class="set"><span>وقت الكتابة</span>${[45,60,90].map(x => `<button data-a="adm" data-v="wt" data-x="${x}" class="${g.wt === x ? "on" : ""}">${arNum(x)}</button>`).join("")}</div>
+      <div class="set"><span>وقت الكتابة</span>${[20,30,45,60].map(x => `<button data-a="adm" data-v="wt" data-x="${x}" class="${g.wt === x ? "on" : ""}">${arNum(x)}</button>`).join("")}</div>
       <p class="small">في الغرفة ${arNum(n)} ${n === 1 ? "لاعب" : "لاعبين"}</p>
       <button class="gbtn wide" data-a="adm" data-v="start" ${n < 2 ? "disabled" : ""}>${n < 2 ? "ننتظر لاعب ثاني…" : "ابدأ اللعب ▶"}</button></div>`
     : `<p>انتظر الباقين، و${adm ? `<b>${esc(adm.n)}</b> 👑` : "المضيف"} يبدأ اللعبة.</p>`;
@@ -688,20 +704,23 @@ function phWrite(){
   const badNow = bad && sent && norm(bad) === norm(p.f);
   const c = CAT[g.cat] || {};
   if(sent && !badNow && S.sentKey === g.key && !S.editing) return `<div class="phone">${phTop()}<div class="tkbar"><i></i></div>
-    <div class="pmid"><div class="sentbox">✓ وصل جوابك<b>${esc(p.f)}</b></div><p>ننتظر الباقين…</p><button class="lnk" data-a="reedit">عدّل جوابي</button></div></div>`;
-  return `<div class="phone">${phTop()}<div class="tkbar"><i></i></div>
-    <div class="pq"><div class="qcat">${c.icon || ""} ${esc(c.name || "")}</div>${picHTML(g.q.img)}<div class="qt">${esc(g.q.t)}</div>${hintHTML(g.q.h)}</div>
+    <div class="pmid"><div class="sentbox">✓ وصل جوابك<b>${esc(p.f)}</b></div><p>بانتظار باقي اللاعبين…</p>${whoRow()}<button class="lnk" data-a="reedit">عدّل جوابي</button></div></div>`;
+  void c;
+  return `<div class="phone">${roundBanner()}${phTop()}<div class="tkbar"><i></i></div>
+    <div class="pq" style="--cc:${catCol(g.cat)}">${catTag(g.cat)}${picHTML(g.q.img)}<div class="qt">${esc(g.q.t)}</div>${hintHTML(g.q.h)}</div>
+    ${whoRow()}
     ${badNow ? `<p class="err">😄 هذا هو الجواب الصح! اكتب جواب مزيّف ثاني</p>` : ""}
     <textarea id="fk" class="fakein" maxlength="60" rows="2" placeholder="اكتب جواب مزيّف يخدعهم…">${esc(S.draft)}</textarea>
     <button class="gbtn wide" data-a="sendf">أرسل 🎭</button></div>`;
 }
 function phVote(){
   const g = S.g, p = myP();
-  if(S.votedKey === g.key && p && p.vk === g.key) return phWait("✓ صوّتت", "ننتظر الباقين…");
+  if(S.votedKey === g.key && p && p.vk === g.key) return `<div class="phone">${phTop()}<div class="tkbar"><i></i></div><div class="pmid"><h2>✓ صوّتت</h2><p>بانتظار باقي اللاعبين…</p>${whoRow()}</div></div>`;
   const opts = (g.opts || []).map((t, i) => ({t, i}));
-  return `<div class="phone">${phTop()}<div class="tkbar"><i></i></div><div class="pq"><div class="qt">${esc(g.q.t)}</div></div>
-    <h2 class="ph2">وين الجواب الصح؟</h2>
-    <div class="votebtns">${opts.map(o => `<button data-a="vote" data-v="${o.i}">${esc(o.t)}</button>`).join("")}</div></div>`;
+  return `<div class="phone">${phTop()}<div class="tkbar"><i></i></div><div class="pq slim" style="--cc:${catCol(g.cat)}">${catTag(g.cat)}${picHTML(g.q.img)}<div class="qt">${esc(g.q.t)}</div></div>
+    <h2 class="ph2">اختر إجابة</h2>
+    <div class="votebtns grid2">${opts.map(o => `<button data-a="vote" data-v="${o.i}">${esc(o.t)}</button>`).join("")}</div>
+    ${whoRow()}</div>`;
 }
 function myResult(){
   const g = S.g, id = S.me.pid, items = g.rv.items;
@@ -713,7 +732,7 @@ function myResult(){
   else h += `<div class="res">ما صوّتت هالمرة</div>`;
   const fooled = mine ? mine.vs.filter(v => !mine.by.includes(v)).length : 0;
   if(mine) h += fooled ? `<div class="res good">🎭 خدعت ${arNum(fooled)} ${fooled > 2 ? "لاعبين" : fooled === 2 ? "لاعبَين" : "لاعب"} <b>${plus(fooled)}</b></div>` : `<div class="res">محد انخدع بجوابك «${esc(mine.t)}»</div>`;
-  return h + `<div class="ans small">الجواب الصح: <b>${esc(truth.t)}</b></div>`;
+  return `<div class="ansbanner"><small>الإجابة هي</small><b>${esc(truth.t)}</b></div>` + h;
 }
 function phReveal(){
   const g = S.g;

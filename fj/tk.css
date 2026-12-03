@@ -260,3 +260,21 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.25}
 .late>span:first-child{font-weight:700}.late .rv{animation:none}.late .rv .av{--s:34px;filter:grayscale(.6)}
 .stage.reveal .tkbar{margin-top:6px}
 .qbox.slim .pic.flag img{max-height:110px;max-width:180px}.pq.slim .pic.flag img{max-height:80px;max-width:130px}
+
+/* من فيديو «كلك» (3 ديسمبر) */
+.qbox{border-top:10px solid var(--cc,var(--gold))}.pq{border-top:8px solid var(--cc,var(--gold))}
+.qcat{color:#fff}
+.rbanner{position:fixed;inset:0;z-index:50;display:grid;place-items:center;pointer-events:none;overflow:hidden}
+.rbanner span{display:block;width:140vw;text-align:center;transform:rotate(-8deg);background:linear-gradient(90deg,transparent,var(--plum) 12%,#7b2c8f 50%,var(--plum) 88%,transparent);border-block:4px solid var(--gold);
+  font-family:var(--display);font-size:clamp(40px,9vw,110px);color:var(--gold2);padding:6px 0;text-shadow:0 4px 0 #7d4a05;animation:sweep 1.6s ease forwards}
+@keyframes sweep{0%{transform:translateX(100%) rotate(-8deg)}25%{transform:translateX(0) rotate(-8deg)}75%{transform:translateX(0) rotate(-8deg);opacity:1}100%{transform:translateX(-100%) rotate(-8deg);opacity:0}}
+.whorow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px}
+.who{position:relative;display:grid;justify-items:center;gap:2px;opacity:.45;filter:grayscale(.7);transition:.3s}
+.who.ok{opacity:1;filter:none}.who.ok::after{content:"✓";position:absolute;top:-4px;inset-inline-end:-4px;background:var(--green);border:2px solid #fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-size:12px;font-weight:700}
+.who .av{--s:40px}.who i{font-style:normal;font-size:11px;font-weight:700;max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who .away{position:absolute;top:-8px;inset-inline-start:-6px;font-size:16px}
+.votebtns.grid2{grid-template-columns:1fr 1fr}.votebtns.grid2 button{font-size:19px;padding:12px 8px}
+.ansbanner{display:grid;justify-items:center;gap:0;background:linear-gradient(180deg,#ffe089,#e9a92a);color:#4a1508;border:3px solid #fff2c4;border-radius:20px;padding:6px 16px 10px;box-shadow:0 5px 0 #8a5a10}
+.ansbanner small{background:#4a1508;color:#ffe089;border-radius:999px;padding:0 12px;font-weight:700;font-size:12px;margin-top:-16px}
+.ansbanner b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.3}
+.ansbanner.tvab b{font-size:clamp(30px,4vw,54px)}.ansbanner.tvab small{font-size:16px}
