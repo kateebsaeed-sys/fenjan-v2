@@ -241,3 +241,22 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.25}
 .qr.sm{width:min(200px,56vw)}
 .plist{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.plist .av{--s:52px}.plist .nm{font-size:12px}
 .homecards .card .coderow{flex-wrap:wrap}
+
+/* الكشف (3 ديسمبر): كل شي مرة وحدة مثل «كلك»، والشخصيات برا البطاقة على طرفها */
+.rgrid{gap:74px 16px;padding-bottom:56px}
+.rsub{opacity:1;transform:none}
+.rc.truth .rsub{display:block}
+.rc.truth{background:linear-gradient(180deg,#22a85e,#0a5233);border-color:#d6ffd9;box-shadow:0 0 34px rgba(80,255,150,.45),0 6px 0 rgba(0,0,0,.35)}
+.rpts{opacity:1}
+.rc{padding-bottom:16px;min-height:0}
+.rvs,.phg .rvs{position:absolute;top:100%;margin-top:-20px;bottom:auto;inset-inline:4px;display:flex;flex-wrap:wrap;gap:2px 6px;justify-content:flex-start;min-height:0}
+.rv{display:inline-grid;justify-items:center;position:relative;animation:drop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.25s + var(--k,0) * .1s + var(--j) * .12s)}
+.rv .av{--s:clamp(40px,3.8vw,56px)}
+.rv i{display:block;font-style:normal;font-size:12px;font-weight:700;background:rgba(0,0,0,.65);border-radius:999px;padding:0 7px;margin-top:-6px;max-width:80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+.rv em{display:block;margin-top:2px;white-space:nowrap;font-style:normal;font-size:11px;font-weight:700;background:#ffd877;color:#4a1508;border-radius:999px;padding:0 6px}
+.rv.self .av{outline:3px solid #ffd877;outline-offset:1px}
+.phg{gap:76px 12px}.phg .rc{padding:12px 8px 14px}.phg .rv .av{--s:34px}.phg .rv i{font-size:10px;max-width:58px}
+.late{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:rgba(0,0,0,.3);border-radius:16px;padding:8px 12px;margin-top:4px}
+.late>span:first-child{font-weight:700}.late .rv{animation:none}.late .rv .av{--s:34px;filter:grayscale(.6)}
+.stage.reveal .tkbar{margin-top:6px}
+.qbox.slim .pic.flag img{max-height:110px;max-width:180px}.pq.slim .pic.flag img{max-height:80px;max-width:130px}

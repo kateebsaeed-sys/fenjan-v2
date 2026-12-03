@@ -153,7 +153,7 @@ if(!S.me || !S.me.pid){ S.me = {pid: rid(10), n: "", a: avRandom()}; saveMe(); }
 const HOST_KEY = LOCAL ? "tk-host-" + (sessionStorage.getItem("tkTab") || (sessionStorage.setItem("tkTab", Math.random().toString(36).slice(2)), sessionStorage.getItem("tkTab"))) : "tk-host";
 const PICK_S = 20, SCORE_S = 9;
 // مراحل الكشف (مثل «كلك»): 1 الأجوبة، 2 مين اختار كل جواب، 3 مين كتبه، 4 الجواب الصح
-const REVEAL_AT = [0, 1800, 4300, 6800], REVEAL_END = 13000;
+const REVEAL_AT = [0], REVEAL_END = 14000;      // الكشف كله مرة وحدة مثل «كلك»
 function freshGame(code, keep){
   return {v:1, code, ph:"lobby", r:0, R:10, wt:60, vt:30, cats:CATS.map(c => c.id), used: keep ? keep.used : [],
     pl: keep ? Object.fromEntries(Object.entries(keep.pl).map(([k, p]) => [k, {...p, s:0, d:0}])) : {}, kick: keep ? keep.kick : [],
@@ -249,7 +249,8 @@ function hostSync(){
   if(ad && ad.m && ad.m !== S.lastCmd){
     S.lastCmd = ad.m; save();
     const [cmd, arg] = String(ad.m).split("|");
-    if(["start","rounds","wt","skip","end","again","kick","hide","allcats"].includes(cmd)){ if(ch) push(); hostAct(cmd, arg); return hostTick(); }
+    const ok = ["start","rounds","wt","again"].includes(cmd) || (cmd === "skip" && g.ph === "score");
+    if(ok){ if(ch) push(); hostAct(cmd, arg); return hostTick(); }
   }
   if(ch) push(); else render();
   hostTick();
@@ -320,17 +321,18 @@ function startReveal(){
   items.forEach(x => x.vs = []);
   for(const id of active(g)){
     const p = pdoc(id);
-    if(p && p.vk === g.key && Number.isInteger(p.v) && items[p.v] && !items[p.v].by.includes(id)) items[p.v].vs.push(id);
+    if(p && p.vk === g.key && Number.isInteger(p.v) && items[p.v]) items[p.v].vs.push(id);
   }
   const gain = {};
   const add = (id, n) => { if(g.pl[id]) gain[id] = (gain[id] || 0) + n; };
-  for(const it of items){ if(it.tr) it.vs.forEach(id => add(id, 2)); else it.by.forEach(a => add(a, it.vs.length)); }
+  for(const it of items){ if(it.tr) it.vs.forEach(id => add(id, 2)); else it.by.forEach(a => add(a, it.vs.filter(v => !it.by.includes(v)).length)); }
   for(const [id, n] of Object.entries(gain)){ g.pl[id].s += n; g.pl[id].d = n; }
   const truth = items.find(x => x.tr);
-  g.rv = {items: items.map(x => ({t:x.t, by:x.by, vs:x.vs, tr:x.tr ? 1 : 0}))};      // نفس ترتيب التصويت
+  g.rv = {items: items.map(x => ({t:x.t, by:x.by, vs:x.vs, tr:x.tr ? 1 : 0})), at: active(g)};      // نفس ترتيب التصويت
   g.a = truth.t;
   setPhase(g, "reveal", 0);
-  g.rv.t0 = Date.now() + 600;          // نبدأ الكشف بعد لحظة عشان يوصل للكل
+  g.rv.t0 = Date.now();
+  g.end = Date.now() + REVEAL_END;
   S.revealAt = g.rv.t0; S.lastStep = 0;
   push();
 }
@@ -356,8 +358,8 @@ function hostTick(){
   }
   else if(g.ph === "vote"){
     const items = S.sec.items || [];
-    const can = ids.filter(id => items.some(x => !x.by.includes(id)));
-    const vot = can.filter(id => { const p = pdoc(id); return p && p.vk === g.key && Number.isInteger(p.v) && items[p.v] && !items[p.v].by.includes(id); }).sort();
+    const can = ids;
+    const vot = can.filter(id => { const p = pdoc(id); return p && p.vk === g.key && Number.isInteger(p.v) && items[p.v]; }).sort();
     if(vot.join() !== (S.vot || []).join()){ S.vot = vot; render(); }
     if(left <= 0 || (can.length && can.every(id => vot.includes(id)))) return startReveal();
   }
@@ -365,6 +367,7 @@ function hostTick(){
     const step = revStep();
     if(step !== S.lastStep){ S.lastStep = step; render(); }
     if(now - g.rv.t0 > REVEAL_END) return toScores();
+    void step;
   }
   else if(g.ph === "score"){ if(left <= 0) return nextRound(); }
   tickTimers();
@@ -377,15 +380,15 @@ function hostAct(a, v){
   else if(a === "cat") { g.cats = g.cats.includes(v) ? g.cats.filter(x => x !== v) : [...g.cats, v]; push(); }
   else if(a === "allcats") { g.cats = g.cats.length === CATS.length ? [] : CATS.map(c => c.id); push(); }
   else if(a === "kick") { delete g.pl[v]; g.kick.push(v); DB.delPlayer(S.code, v).catch(() => {}); push(); }
-  else if(a === "skip") {
+  else if(a === "skip" && g.ph === "score") nextRound();
+  else if(a === "skip-any") {
     if(g.ph === "pick") startWrite(g.ch[0]);
     else if(g.ph === "write") startVote();
     else if(g.ph === "vote") startReveal();
     else if(g.ph === "reveal") toScores();
     else if(g.ph === "score") nextRound();
   }
-  else if(a === "hide") hideOpt(+v);
-  else if(a === "end") endGame();
+  else if(a === "end" && S.g.ph === "score") endGame();
   else if(a === "again") { S.g = freshGame(S.code, g); S.sec = {}; push(); }
   else if(a === "close") {
     lsSet(HOST_KEY, null); if(S.hostH && S.hostH.terminate) S.hostH.terminate(); else clearInterval(S.hostH);
@@ -435,6 +438,7 @@ async function playSend(field, val){
 }
 function adminCmd(cmd, arg){
   if(!S.g || S.g.adm !== S.me.pid) return;
+  if(cmd === "skip" && S.g.ph !== "score") return;
   if(S.engine) return hostAct(cmd, arg);
   DB.setPlayer(S.code, S.me.pid, {m: cmd + "|" + (arg ?? "") + "|" + rid(4)}).catch(() => { S.err = "ما وصل الأمر، حاول مرة ثانية"; render(); });
 }
@@ -443,11 +447,8 @@ function admBar(){
   const g = S.g; if(!isAdm()) return "";
   if(g.ph === "lobby") return "";
   if(g.ph === "end") return `<div class="admbar"><span>👑 أنت المضيف</span><button class="gbtn" data-a="adm" data-v="again">لعبة جديدة</button>${S.engine ? `<button data-a="adm" data-v="close">قفل الغرفة</button>` : ""}</div>`;
-  const hide = g.ph === "vote" && S.hideOpen ? `<div class="hidelist"><p>اضغط على أي جواب غير لائق عشان ينشال:</p>${(g.opts || []).map((t, i) => `<button data-a="adm" data-v="hide" data-x="${i}">🚫 ${esc(t)}</button>`).join("")}</div>` : "";
-  return `<div class="admbar"><span>👑 أنت المضيف</span>
-    <button data-a="adm" data-v="skip">⏭ التالي</button>
-    ${g.ph === "vote" ? `<button data-a="hidetoggle">🚫 شيل جواب</button>` : ""}
-    <button data-a="adm" data-v="end">🏁 إنهاء</button></div>${hide}`;
+  if(g.ph !== "score") return "";
+  return `<div class="admbar"><span>👑 أنت المضيف</span><button class="gbtn" data-a="adm" data-v="skip">${g.r >= g.R ? "النتيجة النهائية" : "الجولة التالية"} ◀</button></div>`;
 }
 // مثل «كلك»: لو اللاعب طلع من الصفحة وقت السؤال، شخصيته تتعلّم على الشاشة
 document.addEventListener("visibilitychange", () => {
@@ -464,7 +465,7 @@ const myP = () => pdoc(S.me.pid);
 function revStep(){ const g = S.g; if(!g || !g.rv || !g.rv.t0) return 0; const now = Date.now() - (S.engine ? 0 : S.offset);
   const t = now - g.rv.t0; let st = 0; REVEAL_AT.forEach((x, i) => { if(t >= x) st = i + 1; }); return st; }
 function leftMs(){ const g = S.g; if(!g || !g.end) return 0; return Math.max(0, g.end + (S.engine ? 0 : S.offset) - Date.now()); }
-function totalMs(){ const g = S.g; return g.ph === "pick" ? PICK_S*1000 : g.ph === "write" ? g.wt*1000 : g.ph === "vote" ? g.vt*1000 : g.ph === "score" ? SCORE_S*1000 : 1; }
+function totalMs(){ const g = S.g; return g.ph === "reveal" ? REVEAL_END : g.ph === "pick" ? PICK_S*1000 : g.ph === "write" ? g.wt*1000 : g.ph === "vote" ? g.vt*1000 : g.ph === "score" ? SCORE_S*1000 : 1; }
 function tickTimers(){
   if(!S.g) return;
   if(S.g.ph === "reveal"){ const st = revStep(); if(st !== S.shownStep){ S.shownStep = st; render(); return; } }
@@ -520,7 +521,6 @@ function tvTop(){
     <div class="roomchip">رمز الغرفة <b>${esc(S.code)}</b></div>
     ${g.r ? `<div class="roundchip">جولة ${arNum(g.r)} / ${arNum(g.R)}</div>` : ""}
     <div class="tools">
-      ${["pick","write","vote","reveal","score"].includes(g.ph) ? `<button data-a="skip" title="تخطّي">⏭</button><button data-a="end" title="إنهاء اللعبة">🏁</button>` : ""}
       <button data-a="full" title="ملء الشاشة">⛶</button>
       <button data-a="close" title="قفل الغرفة">✕</button>
     </div>
@@ -577,29 +577,31 @@ function tvVote(){
   const g = S.g, vot = new Set(S.vot || []);
   return `<div class="tv">${tvTop()}<div class="stage">
     ${ring()}${qBox()}
-    <div class="opts">${(g.opts || []).map((t, i) => `<div class="opt">${esc(t)}${S.sec && S.sec.items && !S.sec.items[i].tr ? `<button class="hideopt" data-a="hide" data-v="${i}" title="شيل هذا الجواب">🚫</button>` : ""}</div>`).join("")}</div>
+    <div class="opts">${(g.opts || []).map((t, i) => `<div class="opt">${esc(t)}</div>`).join("")}</div>
     <p class="hint">صوّتوا من جوالاتكم على الجواب الصح</p>
   </div>${strip(id => vot.has(id) ? "done" : "wait")}</div>`;
 }
 function revealGrid(cls){
-  const g = S.g, st = revStep();
-  const nm = id => esc((g.pl[id] || {}).n || "");
-  return `<div class="rgrid ${cls || ""} st${st}">${g.rv.items.map((it, k) => `
-    <div class="rc ${it.tr ? "truth" : "fake"}" style="--k:${k}">
+  const g = S.g, nm = id => esc((g.pl[id] || {}).n || "");
+  const voted = new Set(g.rv.items.flatMap(x => x.vs));
+  const late = order(g).filter(id => !voted.has(id) && g.rv.at && g.rv.at.includes(id));
+  return `<div class="rgrid ${cls || ""}">${g.rv.items.map((it, k) => {
+      const self = it.vs.filter(v => it.by.includes(v)), gain = it.tr ? (it.vs.length ? 2 : 0) : it.vs.filter(v => !it.by.includes(v)).length;
+      return `<div class="rc ${it.tr ? "truth" : "fake"}" style="--k:${k}">
       <div class="rt">${esc(it.t)}</div>
       <div class="rsub">${it.tr ? "✅ الإجابة الصح" : `إجابة ${it.by.map(nm).join(" و ")}`}</div>
-      <div class="rvs">${it.vs.map((id, j) => g.pl[id] ? `<span class="rv" style="--j:${j}" title="${nm(id)}">${avHTML(g.pl[id].a)}<i>${nm(id)}</i></span>` : "").join("")}</div>
-      ${!it.tr && it.vs.length ? `<b class="rpts">${plus(it.vs.length)}</b>` : ""}${it.tr && it.vs.length ? `<b class="rpts">${plus(2)}</b>` : ""}
-    </div>`).join("")}</div>`;
+      ${gain ? `<b class="rpts">${plus(gain)}</b>` : ""}
+      <div class="rvs">${it.vs.map((id, j) => g.pl[id] ? `<span class="rv ${self.includes(id) ? "self" : ""}" style="--j:${j}">${avHTML(g.pl[id].a)}<i>${nm(id)}</i>${self.includes(id) ? `<em>😂 جوابه!</em>` : ""}</span>` : "").join("")}</div>
+    </div>`; }).join("")}</div>
+    ${late.length ? `<div class="late"><span>⏰ ما لحقوا يصوّتون:</span>${late.map(id => `<span class="rv">${avHTML(g.pl[id].a)}<i>${nm(id)}</i></span>`).join("")}</div>` : ""}`;
 }
 function tvReveal(){
-  const g = S.g, st = revStep();
-  const cap = ["", "هذي كل الأجوبة…", "مين اختار إيش؟", "ومين كاتب كل جواب؟", "والجواب الصح هو…"][st] || "";
+  const g = S.g;
   return `<div class="tv">${tvTop()}<div class="stage reveal">
-    <div class="qbox slim"><div class="qt">${esc(g.q.t)}</div></div>
-    <p class="rcap">${cap}</p>
+    <div class="qbox slim">${picHTML(g.q.img)}<div class="qt">${esc(g.q.t)}</div></div>
     ${revealGrid("tvg")}
-  </div>${strip()}</div>`;
+    <div class="tkbar"><i></i></div>
+  </div></div>`;
 }
 function board(cls){
   const g = S.g, ids = order(g).sort((a, b) => g.pl[b].s - g.pl[a].s || g.pl[a].i - g.pl[b].i);
@@ -694,28 +696,30 @@ function phWrite(){
     <button class="gbtn wide" data-a="sendf">أرسل 🎭</button></div>`;
 }
 function phVote(){
-  const g = S.g, p = myP(), mine = p && p.fk ? norm(p.f) : "";
+  const g = S.g, p = myP();
   if(S.votedKey === g.key && p && p.vk === g.key) return phWait("✓ صوّتت", "ننتظر الباقين…");
-  const opts = (g.opts || []).map((t, i) => ({t, i, own: !!mine && norm(t) === mine}));
+  const opts = (g.opts || []).map((t, i) => ({t, i}));
   return `<div class="phone">${phTop()}<div class="tkbar"><i></i></div><div class="pq"><div class="qt">${esc(g.q.t)}</div></div>
     <h2 class="ph2">وين الجواب الصح؟</h2>
-    <div class="votebtns">${opts.map(o => o.own ? `<button class="own" disabled>${esc(o.t)}<small>✍️ جوابك</small></button>` : `<button data-a="vote" data-v="${o.i}">${esc(o.t)}</button>`).join("")}</div></div>`;
+    <div class="votebtns">${opts.map(o => `<button data-a="vote" data-v="${o.i}">${esc(o.t)}</button>`).join("")}</div></div>`;
 }
 function myResult(){
   const g = S.g, id = S.me.pid, items = g.rv.items;
   const truth = items.find(x => x.tr), picked = items.find(x => x.vs.includes(id)), mine = items.find(x => x.by.includes(id));
   let h = "";
   if(picked && picked.tr) h += `<div class="res good">✅ صح! <b>${plus(2)}</b></div>`;
+  else if(picked && picked.by.includes(id)) h += `<div class="res bad">😂 اخترت جوابك أنت!</div>`;
   else if(picked) h += `<div class="res bad">😅 انخدعت بجواب ${picked.by.map(x => esc((g.pl[x] || {}).n)).join(" و ")}</div>`;
   else h += `<div class="res">ما صوّتت هالمرة</div>`;
-  if(mine) h += mine.vs.length ? `<div class="res good">🎭 خدعت ${arNum(mine.vs.length)} ${mine.vs.length > 2 ? "لاعبين" : mine.vs.length === 2 ? "لاعبَين" : "لاعب"} <b>${plus(mine.vs.length)}</b></div>` : `<div class="res">محد انخدع بجوابك «${esc(mine.t)}»</div>`;
+  const fooled = mine ? mine.vs.filter(v => !mine.by.includes(v)).length : 0;
+  if(mine) h += fooled ? `<div class="res good">🎭 خدعت ${arNum(fooled)} ${fooled > 2 ? "لاعبين" : fooled === 2 ? "لاعبَين" : "لاعب"} <b>${plus(fooled)}</b></div>` : `<div class="res">محد انخدع بجوابك «${esc(mine.t)}»</div>`;
   return h + `<div class="ans small">الجواب الصح: <b>${esc(truth.t)}</b></div>`;
 }
 function phReveal(){
-  const g = S.g, st = revStep(), done = st >= 4;
-  return `<div class="phone">${phTop()}
-    ${done ? myResult() : `<div class="pmid tight"><h2>شوفوا الشاشة! 👀</h2></div>`}
-    <div class="pq"><div class="qt">${esc(g.q.t)}</div></div>
+  const g = S.g;
+  return `<div class="phone">${phTop()}<div class="tkbar"><i></i></div>
+    ${myResult()}
+    <div class="pq slim">${picHTML(g.q.img)}<div class="qt">${esc(g.q.t)}</div></div>
     ${revealGrid("phg")}
   </div>`;
 }
