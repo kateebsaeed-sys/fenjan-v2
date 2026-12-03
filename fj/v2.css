@@ -457,3 +457,19 @@ body:not(.fj-side) .fjh.fjhide{transform:translateY(105%)}
 .pvfile input{position:absolute;inset:0;opacity:0;cursor:pointer}
 /* بدون فنجان: no character, bubble, voice controls or scenes anywhere */
 body.fj-off .fjh, body.fj-off .fjsc, body.fj-off .fjmini{display:none!important}
+/* باقات الأسئلة (3 Dec): optional fixed packs per category on the teams screen */
+.fjpacks{margin-top:16px;display:grid;gap:8px}
+.fjpkh{justify-self:center;display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#8d1b2a,#5e1019);color:#ffe7b0;border:2px solid var(--goldline);border-radius:999px;padding:6px 20px;font-weight:700;font-size:16px;box-shadow:0 4px 0 var(--bur3)}
+.fjpkh small{background:#0f7a4a;color:#fff;border-radius:999px;padding:1px 10px;font-size:12px}
+.fjpkhint{margin:0;text-align:center;font-size:13px;color:#ffe7b0;line-height:1.7}
+.fjpk{background:rgba(74,12,21,.92);border:2px solid var(--goldline);border-radius:16px;padding:8px 10px;display:grid;gap:6px}
+.fjpkn{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fjpkn b{font-family:var(--display);font-size:18px;color:#fff4dc}
+.fjpkn small{font-size:12px;color:#ffd877}
+.fjpkr{margin-inline-start:auto;background:transparent;color:#ffe7b0;border:1.5px solid var(--goldline);border-radius:999px;padding:1px 10px;font-size:12px}
+.fjpkc{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.fjpkc button{flex:0 0 auto;min-width:40px;padding:4px 10px;border-radius:12px;border:2px solid var(--goldline);background:#5e1019;color:#ffe7b0;font-family:var(--display);font-size:17px;line-height:1.2;position:relative}
+.fjpkc button.done{opacity:.6}
+.fjpkc button i{font-style:normal;font-size:11px;color:#7be09f;margin-inline-start:3px}
+.fjpkc button[aria-pressed=true]{background:linear-gradient(180deg,#ffe089,#e9a92a);color:#4a1508;opacity:1}
+.fjpkc button[aria-pressed=true] i{color:#0a5230}
