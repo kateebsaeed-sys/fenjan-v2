@@ -149,7 +149,8 @@ const saveMe = () => LOCAL ? sessionStorage.setItem("tk-me", JSON.stringify(S.me
 if(!S.me || !S.me.pid){ S.me = {pid: rid(10), n: "", a: avRandom()}; saveMe(); }
 
 /* ---------- التلفاز: الحكم ---------- */
-const HOST_KEY = "tk-host";
+// في وضع التجربة المحلي كل تبويب له مفتاحه، عشان تبويبات اللاعبين ما تحسب نفسها المضيف
+const HOST_KEY = LOCAL ? "tk-host-" + (sessionStorage.getItem("tkTab") || (sessionStorage.setItem("tkTab", Math.random().toString(36).slice(2)), sessionStorage.getItem("tkTab"))) : "tk-host";
 const PICK_S = 20, SCORE_S = 9;
 // مراحل الكشف (مثل «كلك»): 1 الأجوبة، 2 مين اختار كل جواب، 3 مين كتبه، 4 الجواب الصح
 const REVEAL_AT = [0, 1800, 4300, 6800], REVEAL_END = 13000;
@@ -158,16 +159,18 @@ function freshGame(code, keep){
     pl: keep ? Object.fromEntries(Object.entries(keep.pl).map(([k, p]) => [k, {...p, s:0, d:0}])) : {}, kick: keep ? keep.kick : [],
     ni: keep ? keep.ni : 0, key:"", now:0, end:0};
 }
-async function hostCreate(){
+// وضعين مثل «كلك»: tv = شاشة كبيرة تعرض بس، phone = المضيف يفتح من جواله ويلعب، والكل على الجوالات
+async function hostCreate(mode){
   S.busy = true; S.err = ""; render();
   try{
     await DB.init();
     let code = "";
     for(let i=0;i<6;i++){ const c = newCode(); if(!(await DB.getRoom(c))){ code = c; break; } }
     if(!code) throw new Error("no code");
-    S.g = freshGame(code); S.sec = {};
+    S.g = freshGame(code); S.g.mode = mode === "phone" ? "phone" : "tv"; S.sec = {};
     await DB.setRoom(code, stamp(S.g));
     hostAttach(code);
+    if(S.g.mode === "phone") S.edit = {n:S.me.n, ...avParse(S.me.a)};
   }catch(e){ console.error(e); S.err = "ما قدرنا ننشئ الغرفة. تأكد من النت وحاول مرة ثانية."; }
   S.busy = false; render();
 }
@@ -179,12 +182,15 @@ async function hostResume(saved){
     if(!g){ lsSet(HOST_KEY, null); S.err = "هذي الغرفة انقفلت. افتح غرفة جديدة."; S.busy = false; history.replaceState(null, "", location.pathname + location.search); return render(); }
     S.g = g; S.sec = saved.sec || {}; S.lastCmd = saved.lc || "";
     hostAttach(saved.code);
+    if(g.mode === "phone" && !g.pl[S.me.pid]) S.edit = {n:S.me.n, ...avParse(S.me.a)};
   }catch(e){ S.err = "ما قدرنا نرجّع الغرفة."; }
   S.busy = false; render();
 }
 function hostAttach(code){
-  S.role = "host"; S.code = code;
-  if(location.hash !== "#host") history.replaceState(null, "", location.pathname + location.search + "#host");
+  S.engine = true; S.code = code;
+  S.role = S.g.mode === "phone" ? "play" : "host";
+  const want = S.role === "host" ? "#host" : "#" + code;
+  if(location.hash !== want) history.replaceState(null, "", location.pathname + location.search + want);
   S.unsubs.push(DB.watchPlayers(code, list => { S.players = list; hostSync(); }));
   startTicker();
   keepAwake();
@@ -200,7 +206,7 @@ function startTicker(){
 }
 let wake = null;
 async function keepAwake(){ try{ if("wakeLock" in navigator && !wake && document.visibilityState === "visible"){ wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => wake = null); } }catch(e){} }
-document.addEventListener("visibilitychange", () => { if(S.role === "host") keepAwake(); });
+document.addEventListener("visibilitychange", () => { if(S.engine) keepAwake(); });
 function save(){ lsSet(HOST_KEY, {code:S.code, g:S.g, sec:S.sec, lc:S.lastCmd, at:Date.now()}); }
 function stamp(g){ g.now = Date.now(); return g; }
 // Firestore يتحمّل تقريباً كتابة وحدة في الثانية لنفس الوثيقة، فنجمع التغييرات ونكتب مرة كل 700ms كحد أقصى
@@ -335,7 +341,7 @@ function endGame(){
   push();
 }
 function hostTick(){
-  const g = S.g; if(!g || S.role !== "host") return;
+  const g = S.g; if(!g || !S.engine) return;
   const now = Date.now(), left = g.end ? g.end - now : Infinity, ids = active(g);
   if(g.ph === "pick"){
     const p = pdoc(g.pk);
@@ -386,7 +392,7 @@ function hostAct(a, v){
     S.closing = true; clearTimeout(pushT); S.unsubs.forEach(u => { try{ u(); }catch(e){} }); S.unsubs = [];
     const code = S.code, ids = S.players.map(p => p.id);
     Promise.allSettled([...ids.map(id => DB.delPlayer(code, id)), code ? DB.delRoom(code) : null])
-      .finally(() => { location.hash = ""; location.reload(); });
+      .finally(() => { history.replaceState(null, "", location.pathname + location.search); location.reload(); });
   }
   else if(a === "full") { const d = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : d.requestFullscreen && d.requestFullscreen()).catch?.(() => {}); }
 }
@@ -429,13 +435,14 @@ async function playSend(field, val){
 }
 function adminCmd(cmd, arg){
   if(!S.g || S.g.adm !== S.me.pid) return;
+  if(S.engine) return hostAct(cmd, arg);
   DB.setPlayer(S.code, S.me.pid, {m: cmd + "|" + (arg ?? "") + "|" + rid(4)}).catch(() => { S.err = "ما وصل الأمر، حاول مرة ثانية"; render(); });
 }
 const isAdm = () => S.g && S.g.adm === S.me.pid;
 function admBar(){
   const g = S.g; if(!isAdm()) return "";
   if(g.ph === "lobby") return "";
-  if(g.ph === "end") return `<div class="admbar"><span>👑 أنت المضيف</span><button class="gbtn" data-a="adm" data-v="again">لعبة جديدة</button></div>`;
+  if(g.ph === "end") return `<div class="admbar"><span>👑 أنت المضيف</span><button class="gbtn" data-a="adm" data-v="again">لعبة جديدة</button>${S.engine ? `<button data-a="adm" data-v="close">قفل الغرفة</button>` : ""}</div>`;
   const hide = g.ph === "vote" && S.hideOpen ? `<div class="hidelist"><p>اضغط على أي جواب غير لائق عشان ينشال:</p>${(g.opts || []).map((t, i) => `<button data-a="adm" data-v="hide" data-x="${i}">🚫 ${esc(t)}</button>`).join("")}</div>` : "";
   return `<div class="admbar"><span>👑 أنت المضيف</span>
     <button data-a="adm" data-v="skip">⏭ التالي</button>
@@ -454,9 +461,9 @@ const myP = () => pdoc(S.me.pid);
 
 /* ---------- العدّاد ---------- */
 // خطوة الكشف تنحسب من الوقت في كل جهاز، بدون ما التلفاز يكتب كل خطوة
-function revStep(){ const g = S.g; if(!g || !g.rv || !g.rv.t0) return 0; const now = Date.now() - (S.role === "host" ? 0 : S.offset);
+function revStep(){ const g = S.g; if(!g || !g.rv || !g.rv.t0) return 0; const now = Date.now() - (S.engine ? 0 : S.offset);
   const t = now - g.rv.t0; let st = 0; REVEAL_AT.forEach((x, i) => { if(t >= x) st = i + 1; }); return st; }
-function leftMs(){ const g = S.g; if(!g || !g.end) return 0; return Math.max(0, g.end + (S.role === "host" ? 0 : S.offset) - Date.now()); }
+function leftMs(){ const g = S.g; if(!g || !g.end) return 0; return Math.max(0, g.end + (S.engine ? 0 : S.offset) - Date.now()); }
 function totalMs(){ const g = S.g; return g.ph === "pick" ? PICK_S*1000 : g.ph === "write" ? g.wt*1000 : g.ph === "vote" ? g.vt*1000 : g.ph === "score" ? SCORE_S*1000 : 1; }
 function tickTimers(){
   if(!S.g) return;
@@ -482,17 +489,22 @@ function vHome(){
     <p class="lead">كل واحد يكتب جواب مزيّف يخدع فيه الباقين، وبعدين الكل يدوّر على الجواب الصح!</p>
     <div class="homecards">
       <div class="card">
-        <h2>📺 هذي الشاشة الكبيرة</h2>
-        <p>افتحوا الغرفة على التلفاز أو اللابتوب، والكل يدخل من جواله بالباركود.</p>
-        <button class="gbtn" data-a="create" ${S.busy ? "disabled" : ""}>افتح غرفة</button>
-        ${canBack ? `<button class="lnk" data-a="resume">رجّع الغرفة ${esc(saved.code)}</button>` : ""}
+        <h2>📱 العب بالجوالات</h2>
+        <p>افتح الغرفة من جوالك وتصير أنت المضيف، والكل يلعب من جواله. ما تحتاجون شاشة.</p>
+        <button class="gbtn" data-a="create" data-v="phone" ${S.busy ? "disabled" : ""}>افتح غرفة</button>
       </div>
       <div class="card">
-        <h2>📱 أنا لاعب</h2>
-        <p>اكتب رمز الغرفة اللي على الشاشة.</p>
+        <h2>📺 العب على شاشة كبيرة</h2>
+        <p>افتحوا الغرفة على التلفاز أو اللابتوب، والكل يدخل من جواله بالباركود.</p>
+        <button class="gbtn" data-a="create" data-v="tv" ${S.busy ? "disabled" : ""}>افتح غرفة</button>
+      </div>
+      <div class="card">
+        <h2>🔑 عندي رمز غرفة</h2>
+        <p>اكتب الرمز اللي عند المضيف أو على الشاشة.</p>
         <div class="coderow"><input id="jc" class="codein" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD" value="${esc(S.joinCode)}"><button class="gbtn" data-a="join" ${S.busy ? "disabled" : ""}>ادخل</button></div>
       </div>
     </div>
+    ${canBack ? `<button class="lnk" data-a="resume">رجّع غرفتك ${esc(saved.code)}</button>` : ""}
     ${S.err ? `<p class="err">${esc(S.err)}</p>` : ""}
     <details class="how"><summary>طريقة اللعب</summary>
       <ol><li>كل جولة واحد منكم يختار الفئة من خمس فئات.</li><li>يطلع سؤال، وكل واحد يكتب جواب مزيّف يقنع فيه الباقين.</li><li>تطلع كل الأجوبة مع الجواب الصح، وكل واحد يختار اللي يظنه صح.</li><li><b>نقطتين</b> لمن يختار الصح، و<b>نقطة</b> لك عن كل واحد ينخدع بجوابك.</li></ol>
@@ -652,8 +664,14 @@ function phLobby(){
       <p class="small">في الغرفة ${arNum(n)} ${n === 1 ? "لاعب" : "لاعبين"}</p>
       <button class="gbtn wide" data-a="adm" data-v="start" ${n < 2 ? "disabled" : ""}>${n < 2 ? "ننتظر لاعب ثاني…" : "ابدأ اللعب ▶"}</button></div>`
     : `<p>انتظر الباقين، و${adm ? `<b>${esc(adm.n)}</b> 👑` : "المضيف"} يبدأ اللعبة.</p>`;
-  return `<div class="phone">${phTop()}<div class="pmid">${avHTML(g.pl[S.me.pid].a, "huge")}
-    <h2>دخلت يا ${esc(g.pl[S.me.pid].n)}! 🎉</h2>${ctl}
+  void n;
+  const room = g.mode === "phone" ? `<div class="roombox">
+      <div class="rcode">رمز الغرفة <b>${esc(S.code)}</b></div>
+      ${isAdm() ? `<div class="qr sm">${qrSVG(link(S.code))}</div><button class="gbtn" data-a="share">📤 شارك رابط الغرفة</button>` : ""}
+      <div class="plist">${order(g).filter(id => pdoc(id)).map(id => `<div class="pp">${avHTML(g.pl[id].a)}<span class="nm">${id === g.adm ? "👑 " : ""}${esc(g.pl[id].n)}</span></div>`).join("")}</div>
+    </div>` : "";
+  return `<div class="phone">${phTop()}<div class="pmid">${g.mode === "phone" ? "" : avHTML(g.pl[S.me.pid].a, "huge")}
+    <h2>دخلت يا ${esc(g.pl[S.me.pid].n)}! 🎉</h2>${room}${ctl}
     <button class="lnk" data-a="eopen">غيّر شخصيتك</button></div></div>`;
 }
 function phPick(){
@@ -745,7 +763,8 @@ app.addEventListener("click", e => {
   const b = e.target.closest("[data-a]"); if(!b) return;
   const a = b.dataset.a, v = b.dataset.v;
   if(a === "opencats"){ e.preventDefault(); S.open.cats = !S.open.cats; return render(); }
-  if(a === "create") return hostCreate();
+  if(a === "create") return hostCreate(v);
+  if(a === "share"){ const url = link(S.code); if(navigator.share) navigator.share({title:"لعبة الخدعة · فنجان", text:"ادخل غرفتي في لعبة الخدعة: " + S.code, url}).catch(() => {}); else navigator.clipboard?.writeText(url).then(() => { S.err = "انسخ الرابط ✓"; render(); setTimeout(() => { S.err = ""; render(); }, 1500); }); return; }
   if(a === "resume") return hostResume(lsGet(HOST_KEY));
   if(a === "join"){ S.joinCode = (document.getElementById("jc") || {}).value || ""; return playJoin(S.joinCode); }
   if(S.role === "host") return hostAct(a, v);
@@ -770,7 +789,9 @@ app.addEventListener("keydown", e => {
 
 /* ---------- البداية ---------- */
 const h = location.hash.slice(1);
-if(/^[A-Za-z]{4}$/.test(h)) playJoin(h);
+const savedHost = lsGet(HOST_KEY);
+if(/^[A-Za-z]{4}$/.test(h) && savedHost && savedHost.code === h.toUpperCase() && savedHost.g && savedHost.g.mode === "phone") hostResume(savedHost);
+else if(/^[A-Za-z]{4}$/.test(h)) playJoin(h);
 else if(h === "host" && lsGet(HOST_KEY)) hostResume(lsGet(HOST_KEY));
 else render();
 window.TK = {S, avHTML, FACES, ACC, COLORS};

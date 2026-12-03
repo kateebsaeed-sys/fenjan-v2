@@ -94,9 +94,8 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.25}
 .qbox.slim{padding:10px 22px;box-shadow:0 5px 0 var(--goldd)}.qbox.slim .qt{font-size:clamp(18px,2.2vw,28px)}
 .qcat{background:var(--plum);color:var(--gold2);border-radius:999px;padding:2px 16px;font-weight:700;font-size:clamp(14px,1.5vw,18px)}
 .qt{font-family:var(--display);font-size:clamp(26px,3.6vw,52px);line-height:1.45}
-.pic.flag{width:min(300px,40vw);aspect-ratio:3/2;border-radius:10px;overflow:hidden;border:3px solid var(--ink)}
-.pic.flag svg{width:100%;height:100%;display:block}
-.pic.emo{font-size:clamp(44px,6vw,84px);line-height:1.2}
+.pic.flag{display:grid;place-items:center}
+.pic.flag img{display:block;max-width:min(340px,44vw);max-height:min(230px,30vh);width:auto;height:auto;border-radius:4px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
 .hint{margin:0;font-size:clamp(16px,1.8vw,22px);opacity:.9}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,40vw),1fr));gap:12px;width:min(1100px,94vw)}
 .opt{background:linear-gradient(180deg,#8d1b2a,#5e1019);border:3px solid var(--gold);border-radius:18px;padding:14px 16px;font-family:var(--display);font-size:clamp(20px,2.4vw,32px);position:relative;animation:pop .3s ease both}
@@ -179,7 +178,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.25}
 .catbtns button,.votebtns button{background:linear-gradient(180deg,#8d1b2a,#5e1019);border:3px solid var(--gold);border-radius:18px;padding:14px;font-family:var(--display);font-size:22px;box-shadow:0 4px 0 var(--bur3)}
 .catbtns button:active,.votebtns button:active{transform:translateY(3px);box-shadow:none;background:var(--gold);color:var(--ink)}
 .pq{background:linear-gradient(180deg,#fff8e8,#f7e3b8);color:var(--ink);border:3px solid var(--gold);border-radius:20px;padding:12px;display:grid;gap:8px;justify-items:center}
-.pq .qt{font-size:22px}.pq .pic.flag{width:180px}.pq .pic.emo{font-size:46px}
+.pq .qt{font-size:22px}.pq .pic.flag img{max-width:220px;max-height:150px}
 .fakein{font:600 20px var(--body);border-radius:16px;border:3px solid var(--gold);background:var(--cream);color:var(--ink);padding:12px;width:100%;resize:none;text-align:center}
 .sentbox{display:grid;gap:6px;background:var(--green);border:3px solid #d6ffd9;border-radius:18px;padding:14px 20px;font-weight:700}
 .sentbox b{font-family:var(--display);font-size:26px;font-weight:400}
@@ -235,3 +234,10 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.25}
 .phg{grid-template-columns:1fr 1fr;gap:16px 10px;width:100%}
 .phg .rc{padding:12px 8px 10px;min-height:90px;border-radius:16px}.phg .rc .rt{font-size:18px}.phg .rsub{font-size:12px}
 .phg .rv .av{--s:30px;border-width:2px}.phg .rvs{position:static;margin-top:2px;min-height:30px}.phg .rpts{font-size:15px;top:-10px}
+
+/* وضع الجوالات */
+.roombox{width:100%;display:grid;gap:10px;justify-items:center;background:rgba(0,0,0,.28);border:2px solid rgba(242,182,50,.6);border-radius:18px;padding:12px}
+.rcode{font-weight:700}.rcode b{font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.2em;color:var(--gold2);direction:ltr;display:inline-block;margin-inline-start:6px}
+.qr.sm{width:min(200px,56vw)}
+.plist{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.plist .av{--s:52px}.plist .nm{font-size:12px}
+.homecards .card .coderow{flex-wrap:wrap}
