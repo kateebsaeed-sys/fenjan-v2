@@ -29,11 +29,14 @@ def save_jpg(im, path, size=640):
     im.save(path, 'JPEG', quality=84, optimize=True, progressive=True)
 
 cats = []   # (cid, name, rows)
+# الأمثال جمل طويلة، والقاعدة كلمة أو كلمتين: الفئة موقّفة (الرسومات محفوظة في الصور الجماعية)
+OFF = {'wk-proverbs'}
 def entry(cid, q, lvl, name):
     k = h8(cid, name)
     return k, f'  [{lvl},{json.dumps(q, ensure_ascii=False)},{json.dumps(name, ensure_ascii=False)},"",{{"type": "charade", "img": "wk/{k}.jpg", "qrLink": "{BASE}{k}-{b64u(name)}"}}],'
 
 for cid, name, q, items in DRAWN:
+    if cid in OFF: continue
     tiles = []
     for part in (1, 2):
         p = os.path.join(SHEETS, f'sheet_{cid}-{part}.png')
@@ -54,14 +57,18 @@ for cid, name, q, items in REAL:
     if len(rows) >= 6: cats.append((cid, name, rows))
     else: print('real images not ready:', cid, len(rows))
 
-# الأغلفة
+# الأغلفة: القناع الذهبي (نفس غلاف كرة القدم والأنمي) + رمز الفئة
 cov = []
-for part, names in ((1, [c for c, _ in COVERS[:9]]), (2, [c for c, _ in COVERS[9:]])):
-    p = os.path.join(SHEETS, f'sheet_covers-{part}.png')
-    if not os.path.exists(p): print('missing covers', part); continue
-    for cid, t in zip(names, cut(p)):
-        if cid in ('wk-football', 'wk-anime'): continue   # غلافهم القديم (القناع الذهبي) باقي؛ البديل في alt/
+ORDER = ["wk-heritage","wk-jobs","wk-daily","wk-animals","wk-sports","wk-ramadan","wk-proverbs","wk-spacetoon","wk-shows"]
+p = os.path.join(SHEETS, 'sheet_covers3-1.png')
+if os.path.exists(p):
+    for cid, t in zip(ORDER, cut(p)):
         t.convert('RGB').resize((402, 402), Image.LANCZOS).save(f'{ROOT}/fj/c/{cid}.webp', 'WEBP', quality=86, method=6); cov.append(cid)
+p = os.path.join(SHEETS, 'sheet_covers3-3.png')
+if os.path.exists(p):
+    im = Image.open(p).convert('RGB'); w, h = im.size; s2 = min(w, h)
+    im.crop(((w-s2)//2, (h-s2)//2, (w-s2)//2+s2, (h-s2)//2+s2)).resize((402, 402), Image.LANCZOS).save(f'{ROOT}/fj/c/wk-celebs.webp', 'WEBP', quality=86, method=6); cov.append('wk-celebs')
+cov = [c for c in cov if c not in OFF]
 
 # index.html
 ix = open(f'{ROOT}/index.html', encoding='utf-8').read()
@@ -87,3 +94,9 @@ for c in cov:
 art = art[:m.start(1)] + json.dumps(arr, ensure_ascii=False) + art[m.end(1):]
 open(f'{ROOT}/fj/art.js', 'w', encoding='utf-8').write(art)
 print('categories:', [(c, len(r)) for c, _, r in cats]); print('covers:', cov)
+
+# تنظيف: صور wk/ اللي ما عاد لها سؤال (بعد تغيير الأسماء)
+ix = open(f'{ROOT}/index.html', encoding='utf-8').read()
+gone = [f for f in os.listdir(f'{ROOT}/wk') if f.endswith('.jpg') and f'wk/{f}' not in ix]
+for f in gone: os.remove(f'{ROOT}/wk/{f}')
+print('removed unused:', len(gone))
