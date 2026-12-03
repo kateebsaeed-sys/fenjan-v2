@@ -479,3 +479,14 @@ body.hurry::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
 .r-host .pickbtn b{font-size:clamp(22px,2.4vw,34px)}
 .r-host .pickbtn .cover.mini{width:clamp(64px,7vw,96px)}
 .r-host .picklist{gap:16px}
+/* ملاحظات ٣ ديسمبر: شريط «الفئات» ما يغطي البحث، وصفحة «الجولة» لحالها */
+.panel.cats{padding-top:36px}.cattools{margin-top:18px}
+.intro{min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:22px;overflow:hidden;position:relative;padding:20px}
+.iband{width:140vw;transform:rotate(-8deg);background:linear-gradient(90deg,#5b1670,#9a2bb0 40%,var(--cc) 100%);border-block:5px solid #ffd877;box-shadow:0 12px 30px rgba(0,0,0,.45);text-align:center;padding:10px 0;animation:swoop .6s cubic-bezier(.2,1.3,.4,1) both}
+.iband span{font-family:var(--display);font-size:clamp(54px,12vw,130px);color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.3);display:inline-block}
+.icat{width:clamp(150px,34vw,260px);animation:pop .5s .45s both}
+.intro small{font-weight:700;color:var(--gold2);font-size:18px;animation:pop .4s .7s both}
+@keyframes swoop{from{transform:translateX(70%) rotate(-8deg)}to{transform:rotate(-8deg)}}
+[dir=rtl] .intro .iband{animation-name:swoop}
+.phone .admbar .gbtn.wide{flex:1}
+.phone .waitbar{margin-top:4px}

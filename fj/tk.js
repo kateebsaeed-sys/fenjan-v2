@@ -51,10 +51,15 @@ const CAT_COL = ["#e8792b","#2d5bb8","#178a48","#c0202d","#7b2c8f","#1aa39a","#b
 const catCol = id => CAT_COL[Math.max(0, CATS.findIndex(c => c.id === id)) % CAT_COL.length];
 const catTag = id => { const c = CAT[id] || {}; return `<div class="qcat" style="background:${catCol(id)}">${c.icon || ""} ${esc(c.name || "")}</div>`; };
 // شريط «الجولة» يطيح على الشاشة أول ما يبدأ السؤال، مثل «كلك»
-function roundBanner(){
-  const g = S.g; if(!g || g.ph !== "write" || !g.end) return "";
-  const start = g.end - g.wt * 1000, now = Date.now() - (S.engine ? 0 : S.offset);
-  return now - start < 1700 ? `<div class="rbanner"><span>الجولة ${arNum(g.r)}</span></div>` : "";
+function inIntro(){
+  const g = S.g; if(!g || g.ph !== "write" || !g.end) return false;
+  return g.end - (Date.now() - (S.engine ? 0 : S.offset)) > g.wt * 1000;
+}
+function roundBanner(){ return ""; }
+function introPage(){
+  const g = S.g, c = CAT[g.cat] || {};
+  return `<div class="intro" style="--cc:${catCol(g.cat)}"><div class="iband"><span>الجولة ${arNum(g.r)}</span></div>
+    <div class="icat">${cover(g.cat)}</div><small>${arNum(g.r)} من ${arNum(g.R)}</small></div>`;
 }
 // صف اللاعبين وقت الكتابة والتصويت: ✓ على اللي جاوب
 function whoRow(){
@@ -166,9 +171,9 @@ if(!S.me || !S.me.pid){ S.me = {pid: rid(10), n: "", a: avRandom()}; saveMe(); }
 /* ---------- التلفاز: الحكم ---------- */
 // في وضع التجربة المحلي كل تبويب له مفتاحه، عشان تبويبات اللاعبين ما تحسب نفسها المضيف
 const HOST_KEY = LOCAL ? "tk-host-" + (sessionStorage.getItem("tkTab") || (sessionStorage.setItem("tkTab", Math.random().toString(36).slice(2)), sessionStorage.getItem("tkTab"))) : "tk-host";
-const PICK_S = 20, SCORE_S = 9;
+const PICK_S = 20, SCORE_S = 90, INTRO = 2200;      // النتائج والكشف بزر «المتابعة» (٩٠ ثانية احتياط لو المضيف غاب)
 // مراحل الكشف (مثل «كلك»): 1 الأجوبة، 2 مين اختار كل جواب، 3 مين كتبه، 4 الجواب الصح
-const REVEAL_AT = [0], REVEAL_END = 14000;      // الكشف كله مرة وحدة مثل «كلك»
+const REVEAL_AT = [0], REVEAL_END = 90000;      // الكشف كله مرة وحدة مثل «كلك»
 function freshGame(code, keep){
   return {v:1, st:{}, code, ph:"lobby", r:0, R:10, wt:20, vt:20, cats:CATS.map(c => c.id), used: keep ? keep.used : [],
     pl: keep ? Object.fromEntries(Object.entries(keep.pl).map(([k, p]) => [k, {...p, s:0, d:0}])) : {}, kick: keep ? keep.kick : [],
@@ -264,7 +269,7 @@ function hostSync(){
   if(ad && ad.m && ad.m !== S.lastCmd){
     S.lastCmd = ad.m; save();
     const [cmd, arg] = String(ad.m).split("|");
-    const ok = ["start","rounds","wt","again","cat","allcats","rand"].includes(cmd) || (cmd === "skip" && g.ph === "score");
+    const ok = ["start","rounds","wt","again","cat","allcats","rand"].includes(cmd) || (cmd === "skip" && (g.ph === "score" || g.ph === "reveal"));
     if(ok){ if(ch) push(); hostAct(cmd, arg); return hostTick(); }
   }
   if(ch) push(); else render();
@@ -298,7 +303,7 @@ function startWrite(catId){
   g.q = {t:Q[qid].q, img:Q[qid].img, h:kindHint(qid)};
   S.sec = {qid};
   S.sub = []; g.bad = {};
-  setPhase(g, "write", g.wt * 1000);
+  setPhase(g, "write", g.wt * 1000 + INTRO);      // صفحة «الجولة N» لحالها أول، وبعدها السؤال بوقته كامل
   push();
 }
 function fakesNow(){
@@ -409,6 +414,7 @@ function hostAct(a, v){
   else if(a === "rand") { g.cats = shuffle(CATS.map(c => c.id)).slice(0, 6); push(); }
   else if(a === "kick") { delete g.pl[v]; g.kick.push(v); DB.delPlayer(S.code, v).catch(() => {}); push(); }
   else if(a === "skip" && g.ph === "score") nextRound();
+  else if(a === "skip" && g.ph === "reveal") toScores();
   else if(a === "skip-any") {
     if(g.ph === "pick") startWrite(g.ch[0]);
     else if(g.ph === "write") startVote();
@@ -466,14 +472,15 @@ async function playSend(field, val){
 }
 function adminCmd(cmd, arg){
   if(!S.g || S.g.adm !== S.me.pid) return;
-  if(cmd === "skip" && S.g.ph !== "score") return;
+  if(cmd === "skip" && S.g.ph !== "score" && S.g.ph !== "reveal") return;
   if(S.engine) return hostAct(cmd, arg);
   DB.setPlayer(S.code, S.me.pid, {m: cmd + "|" + (arg ?? "") + "|" + rid(4)}).catch(() => { S.err = "ما وصل الأمر، حاول مرة ثانية"; render(); });
 }
 const isAdm = () => S.g && S.g.adm === S.me.pid;
 function admBar(){
   const g = S.g; if(!isAdm()) return "";
-  if(g.ph === "lobby" || g.ph === "pick" || g.ph === "write" || g.ph === "vote" || g.ph === "reveal") return "";
+  if(g.ph === "lobby" || g.ph === "pick" || g.ph === "write" || g.ph === "vote") return "";
+  if(g.ph === "reveal") return `<div class="admbar"><button class="gbtn wide" data-a="adm" data-v="skip">المتابعة ◀</button></div>`;
   if(g.ph === "end") return `<div class="admbar"><span>👑 أنت المضيف</span><button class="gbtn" data-a="adm" data-v="again">لعبة جديدة</button>${S.engine ? `<button data-a="adm" data-v="close">قفل الغرفة</button>` : ""}</div>`;
   if(g.ph !== "score") return "";
   return `<div class="admbar"><span>👑 أنت المضيف</span><button class="gbtn" data-a="adm" data-v="skip">${g.r >= g.R ? "النتيجة النهائية" : "المتابعة"} ◀</button></div>`;
@@ -497,6 +504,7 @@ function totalMs(){ const g = S.g; return g.ph === "reveal" ? REVEAL_END : g.ph 
 function tickTimers(){
   if(!S.g) return;
   if(S.g.ph === "reveal"){ const st = revStep(); if(st !== S.shownStep){ S.shownStep = st; render(); return; } }
+  if(S.g.ph === "write"){ const ii = inIntro(); if(ii !== S.wasIntro){ S.wasIntro = ii; render(); return; } }
   const l = leftMs(), t = totalMs(), s = Math.ceil(l / 1000);
   const timed = ["pick","write","vote"].includes(S.g.ph);
   document.querySelectorAll(".tktime").forEach(el => { el.textContent = arNum(Math.floor(s / 60)) + ":" + arNum(String(s % 60).padStart(2, "0")); });
@@ -517,14 +525,14 @@ function qrSVG(text){
 const SECS = [
   {id:"oman", n:"عُمان والأمثال", ic:"🇴🇲", c:"#c0202d", cats:["tom","tprov"]},
   {id:"mix", n:"منوعات", ic:"❓", c:"#e0528a", cats:["tgk","twrd","tword"]},
-  {id:"geo", n:"دول وجغرافيا", ic:"🗺️", c:"#e8792b", cats:["tgeo","tflagimg","tflag"]},
+  {id:"geo", n:"دول وجغرافيا", ic:"🗺️", c:"#e8792b", cats:["tflagimg","tgeo"]},
   {id:"hist", n:"تاريخ وإسلاميات", ic:"📜", c:"#178a48", cats:["tisl","thist"]},
   {id:"sci", n:"علوم وطبيعة", ic:"🔬", c:"#7b2c8f", cats:["tani","tbody","tspace"]},
   {id:"fun", n:"رياضة وترفيه", ic:"⚽", c:"#2d5bb8", cats:["tfoot","tsp","tfood"]}
 ];
 CATS.forEach(c => { if(!SECS.some(s => s.cats.includes(c.id))) SECS[1].cats.push(c.id); });
 const secOf = id => SECS.find(s => s.cats.includes(id)) || SECS[1];
-const COVERS = Object.fromEntries("tgeo tflag tflagimg tisl tani tgk tsp twrd thist tfood tbody tfoot tword tspace tom tprov".split(" ").map(k => [k, 1]));   // أغلفة مرسومة (بالتعاون مع ChatGPT) في fj/cv/<id>.webp
+const COVERS = Object.fromEntries("tgeo tflagimg tisl tani tgk tsp twrd thist tfood tbody tfoot tword tspace tom tprov".split(" ").map(k => [k, 1]));   // أغلفة مرسومة (بالتعاون مع ChatGPT) في fj/cv/<id>.webp
 function cover(id, cls){
   const c = CAT[id] || {}, col = catCol(id);
   const art = COVERS[id] ? `<img src="fj/cv/${id}.webp" alt="" draggable="false">` : `<span class="cvemo">${c.icon || "❓"}</span>`;
@@ -700,7 +708,7 @@ function revealView(tv){
         ${gain ? `<span class="fpts">${plus(gain)}</span>` : ""}<div class="fvs">${it.vs.map((id, j) => voterAv(id, j, self.includes(id))).join("")}</div></div>`; }).join("")}</div>`;
   const lateRow = late.length ? `<div class="late"><span>⏰ ما لحقوا يصوّتون:</span>${late.map(id => `<span class="vav">${avHTML(g.pl[id].a)}<i>${nm(id)}</i></span>`).join("")}</div>` : "";
   const legb = rv.leg ? `<div class="legend"><span>👑</span>${rv.leg.map(id => g.pl[id] ? avHTML(g.pl[id].a, "huge") : "").join("")}<b>خدعة أسطورية!</b><small>${rv.leg.map(nm).join(" و ")} خدع الجميع</small></div>` : "";
-  return `<div class="reveal2 ${rv.leg ? "gold" : ""}">${legb}${tv ? `<div class="qmini">${esc(g.q.t)}</div>` : ""}${ban}${list}${lateRow}${quip()}</div>`;
+  return `<div class="reveal2 ${rv.leg ? "gold" : ""}">${legb}${tv ? `<div class="qmini">${esc(g.q.t)}</div>` : ""}${ban}${list}${lateRow}${tv ? quip() : ""}</div>`;
 }
 /* --- فنجان/فنجانة مقدّمين: تعليق مكتوب حسب اللي صار (بدون صوت) --- */
 function quip(){
@@ -713,8 +721,7 @@ function quip(){
   else if(selfs.length) t = `${nm(selfs[0])} صوّت لجوابه هو 🤦‍♂️😂`;
   else if(voters && !truth.vs.length) { t = "ولا واحد عرف الصح! 😂"; img = "fn/burnt"; }
   else if(voters && truth.vs.length === voters) { t = "ما انخدع أحد… الأجوبة مكشوفة يا جماعة 😏"; img = "fa/thinking"; }
-  else if(top && top.n >= 2) t = `${arNum(top.n)} صدّقوا ${top.x.by.map(nm).join(" و ")}! 🎭`;
-  else if(top && top.n === 1) { t = `${nm(top.x.vs.find(v => !top.x.by.includes(v)))} وقع في فخ ${top.x.by.map(nm).join(" و ")} 😅`; img = "fa/talk"; }
+  else if(top && top.n >= 3) t = `${arNum(top.n)} صدّقوا ${top.x.by.map(nm).join(" و ")}! 🎭`;
   else return "";
   return `<div class="quip"><img src="fj/${img}.webp" alt=""><span>${t}</span></div>`;
 }
@@ -732,7 +739,7 @@ function awards(){
   if(!list.length && !card) return "";
   return `<div class="awards">${list.map(([ic, n, id, sub], k) => `<div class="award" style="--k:${k}"><span class="aic">${ic}</span>${avHTML(g.pl[id].a)}<b>${n}</b><span class="anm">${esc(g.pl[id].n)}</span><small>${sub}</small></div>`).join("")}</div>${card}`;
 }
-function tvReveal(){ return `<div class="tv">${tvTop()}<div class="stage">${revealView(true)}<div class="tkbar"><i></i></div></div></div>`; }
+function tvReveal(){ return `<div class="tv">${tvTop()}<div class="stage">${revealView(true)}<div class="row"><button class="gbtn" data-a="skip">المتابعة ◀</button></div></div></div>`; }
 
 /* --- النتائج: أشرطة تقدّم و+النقاط (مثل «كلك») --- */
 function results(cls){
@@ -747,7 +754,7 @@ function tvScore(){
   const g = S.g;
   return `<div class="tv">${tvTop()}<div class="stage">
     ${results("tvr")}
-    <div class="row"><div class="tkbar"><i></i></div><button class="gbtn" data-a="skip">${g.r >= g.R ? "النتيجة النهائية" : "المتابعة"} ◀</button></div>
+    <div class="row"><button class="gbtn" data-a="skip">${g.r >= g.R ? "النتيجة النهائية" : "المتابعة"} ◀</button></div>
   </div></div>`;
 }
 function podium(){
@@ -828,10 +835,10 @@ function myResult(){
   if(mine) h += fooled ? `<div class="res good">🎭 خدعت ${arNum(fooled)} ${fooled > 2 ? "لاعبين" : fooled === 2 ? "لاعبَين" : "لاعب"} <b>${plus(fooled)}</b></div>` : `<div class="res">محد انخدع بجوابك «${esc(mine.t)}»</div>`;
   return `<div class="myres">${h}</div>`;
 }
-function phReveal(){ return `<div class="phone">${phTop()}${revealView(false)}${myResult()}</div>`; }
+function phReveal(){ const g = S.g; return `<div class="phone">${phTop()}${revealView(false)}${myResult()}${!isAdm() && g.pl[g.adm] ? `<div class="waitbar">بانتظار ${esc(g.pl[g.adm].n)} 👑 يكمل</div>` : ""}</div>`; }
 function phScore(){
   const g = S.g;
-  return `<div class="phone">${phTop()}${g.ph === "end" ? podium() + awards() : ""}${results()}${g.ph === "score" ? `<div class="tkbar"><i></i></div>` : ""}</div>`;
+  return `<div class="phone">${phTop()}${g.ph === "end" ? podium() + awards() : ""}${results()}${(g.ph === "score" || g.ph === "reveal") && !isAdm() && g.pl[g.adm] ? `<div class="waitbar">بانتظار ${esc(g.pl[g.adm].n)} 👑 يكمل</div>` : ""}</div>`;
 }
 function vPlay(){ const h = vPlay0(); return S.g && !S.edit && S.g.pl && S.g.pl[S.me.pid] ? h.replace(/<\/div>$/, admBar() + "</div>") : h; }
 function vPlay0(){
@@ -842,7 +849,7 @@ function vPlay0(){
   if(!g.pl[S.me.pid]) return phWait("لحظة…", "ندخلك الغرفة");
   if(g.ph === "lobby") return phLobby();
   if(g.ph === "pick") return phPick();
-  if(g.ph === "write") return phWrite();
+  if(g.ph === "write") return inIntro() ? introPage() : phWrite();
   if(g.ph === "vote") return phVote();
   if(g.ph === "reveal") return phReveal();
   return phScore();
@@ -850,16 +857,18 @@ function vPlay0(){
 function vHost(){
   const g = S.g;
   if(!g) return `<div class="tv">${logo("big")}</div>`;
+  if(g.ph === "write" && inIntro()) return `<div class="tv">${introPage()}</div>`;
   return ({lobby:tvLobby, pick:tvPick, write:tvWrite, vote:tvVote, reveal:tvReveal, score:tvScore, end:tvEnd})[g.ph]();
 }
 
 /* ---------- الرسم ---------- */
 let lastHTML = "";
 function render(){
+  if(S.g && S.g.ph === "write" && S.draftKey !== S.g.key){ S.draft = ""; S.draftKey = S.g.key; S.editing = false; }
   const html = S.role === "host" ? vHost() : S.role === "play" ? vPlay() : vHome();
   document.body.className = "r-" + S.role + (S.g ? " ph-" + S.g.ph : "");
   if(html === lastHTML){ tickTimers(); return; }
-  const ae = document.activeElement, keep = ae && ae.id ? {id:ae.id, v:ae.value, s:ae.selectionStart, e:ae.selectionEnd} : null;
+  const ae = document.activeElement, keep = ae && ae.id ? {id:ae.id, v:ae.id === "fk" ? S.draft : ae.value, s:ae.selectionStart, e:ae.selectionEnd} : null;
   const sc = window.scrollY;
   app.innerHTML = html; lastHTML = html;
   if(keep){ const el = document.getElementById(keep.id); if(el){ if(typeof keep.v === "string") el.value = keep.v; el.focus({preventScroll:true}); try{ el.setSelectionRange(keep.s, keep.e); }catch(e){} } }
