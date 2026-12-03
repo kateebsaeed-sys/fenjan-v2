@@ -184,6 +184,7 @@ vHome = function(){
       <div class="fjmodes">
         <button class="fjmode cat" data-fj="sections"><img class="fjmodelogo" src="fj/logo-cats-s.webp" alt="لعبة الفئات"><p>٦ فئات، ٣٦ سؤال، ومعاهم ٣ وسائل مساعدة</p><span class="gbtn">العب الآن ▶</span></button>
         <button class="fjmode let" data-act="lettersmenu"><img class="fjmodelogo" src="fj/logo-letters-s.webp" alt="لعبة الحروف"><p>تحدي سرعة وذكاء وربط الحروف</p><span class="gbtn">العب الآن ▶</span></button>
+        <a class="fjmode trk" href="trick.html"><img class="fjmodelogo" src="fj/logo-trick-s.webp" alt="لعبة الخدعة"><p>كل واحد من جواله: اكتب جواب مزيّف واخدع الباقين</p><span class="gbtn">العب الآن ▶</span></a>
       </div>
       <div class="fjsmall">
         ${canResume ? `<button data-act="resume"><span>↺</span>كمّل اللعبة</button>` : ""}
