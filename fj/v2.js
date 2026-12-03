@@ -56,7 +56,7 @@ const LN = {
 };
 
 /* ---------- groups (same lists as the original home page) ---------- */
-const OMAN = ["history","geo","places","heritage","people","omecon","ompolitics","omproverbs","omfood","omsports","omnumbers"], ISL = ["surah","reciters","qcomplete","qsaid","qwords","prophets","sahaba","seerah","qwomen","qnums"], FOOT = ["whoami","transfers","guessclub","wc","fbrules","fbnick","fbnums","stadiums","gulfball"], GEOG = ["anthem","flags"], MIND = ["mind-riddles","mind-logic","mind-math","mind-seq","mind-words","mind-emoji","mind-trick","mind-odd"], PICS = ["pics","pics-anime","pics-oman","pics-tribes"], WK = ["wk-football","wk-anime"], LANG = ["lang-fr","lang-es","lang-tr","lang-ja","lang-hi"], ENG = ["en-jobs","en-fruits","en-veg","en-animals","en-birds","en-food","en-clothes","en-vehicles","en-objects","en-tech","en-body","en-nature","en-sports","en-places","en-feelings","en-actions","en-colors","en-family","en-opposites","en-phrases","en-idioms","en-grammar","en-vocab"], FAME = ["fm-leaders","fm-genius","fm-legends","fm-actors","fm-singers","fm-sports","fm-social"];
+const OMAN = ["history","geo","places","heritage","people","omecon","ompolitics","omproverbs","omfood","omsports","omnumbers"], ISL = ["surah","reciters","qcomplete","qsaid","qwords","prophets","sahaba","seerah","qwomen","qnums"], FOOT = ["whoami","transfers","guessclub","wc","fbrules","fbnick","fbnums","stadiums","gulfball"], GEOG = ["dg-passport", "dg-landmark", "dg-wonders", "flags", "dg-world", "dg-maps", "dg-ksa", "dg-kw", "dg-sy", "dg-jo", "dg-capcur", "dg-bh", "dg-us", "dg-currency", "dg-eg", "dg-airport", "dg-ly", "dg-levant", "dg-leaders", "dg-om", "dg-europe", "dg-iq", "dg-dress", "dg-oldflags", "dg-lb", "dg-city", "dg-kwareas", "dg-qa", "dg-ps", "dg-flagdesc", "dg-ae", "anthem"], MIND = ["mind-riddles","mind-logic","mind-math","mind-seq","mind-words","mind-emoji","mind-trick","mind-odd"], PICS = ["pics","pics-anime","pics-oman","pics-tribes"], WK = ["wk-football","wk-anime"], LANG = ["lang-fr","lang-es","lang-tr","lang-ja","lang-hi"], ENG = ["en-jobs","en-fruits","en-veg","en-animals","en-birds","en-food","en-clothes","en-vehicles","en-objects","en-tech","en-body","en-nature","en-sports","en-places","en-feelings","en-actions","en-colors","en-family","en-opposites","en-phrases","en-idioms","en-grammar","en-vocab"], FAME = ["fm-leaders","fm-genius","fm-legends","fm-actors","fm-singers","fm-sports","fm-social"];
 const isGen = c => ["gk","econ","politics"].includes(c.id) || (!ENG.includes(c.id) && /شاعر/.test(c.name));
 const GROUPS = [
   {k:"private", h:"برايفت 🔒", f:c=>!!c.priv},
@@ -64,7 +64,7 @@ const GROUPS = [
   {k:"general", h:"ثقافة عامة", f:isGen},
   {k:"islamic", h:"إسلاميات", f:c=>ISL.includes(c.id)},
   {k:"football", h:"كرة القدم", f:c=>FOOT.includes(c.id)},
-  {k:"geo", h:"جغرافيا", f:c=>GEOG.includes(c.id)},
+  {k:"geo", h:"دول وجغرافيا", f:c=>GEOG.includes(c.id), sort:(a,b)=>GEOG.indexOf(a.id)-GEOG.indexOf(b.id)},
   {k:"langs", h:"اللغات", f:c=>LANG.includes(c.id)},
   {k:"english", h:"الإنجليزي", f:c=>ENG.includes(c.id), sort:(a,b)=>ENG.indexOf(a.id)-ENG.indexOf(b.id)},
   {k:"fame", h:"مشاهير", f:c=>FAME.includes(c.id)},
