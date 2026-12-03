@@ -38,6 +38,7 @@ function packsOf(catId){
   return packs;
 }
 const played = (pack, used) => pack.filter(s => isUsed(s.q, used)).length >= 3;
+window.FJPACKS = {packsOf, played};
 
 /* a chosen pack replaces the normal pick for that category */
 const _pq = pickQuestions;

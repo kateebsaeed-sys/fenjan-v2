@@ -74,6 +74,7 @@ const GROUPS = [
   {k:"group", h:"فئات القروب", f:c=>![...OMAN,...ISL,...FOOT,...GEOG,...MIND,...PICS,...WK,...LANG,...ENG,...FAME].includes(c.id) && !isGen(c) && !c.priv}
 ];
 const groupCats = g => { const l = allCats().filter(g.f); return g.sort ? l.sort(g.sort) : l; };
+window.FJ_GROUPS = GROUPS; window.FJ_groupCats = groupCats;
 
 /* ---------- background + host elements ---------- */
 const bg = document.createElement("div"); bg.className = "fjbg"; bg.style.backgroundImage = ""; document.body.prepend(bg);

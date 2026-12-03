@@ -114,5 +114,5 @@ render = function(){
   if(ui.view==="letters" && lg && lg.winner===null) glow(document.querySelector(".view.game > .hexwrap"), lg.turn);
   document.querySelectorAll('.who [data-t="0"],.who [data-t="1"]').forEach(btn=>{ if(!btn.querySelector(".tlogo")) btn.insertAdjacentHTML("afterbegin", img(ks[+btn.dataset.t])); });
 };
-window.FJ_TEAMS = TEAMS;
+window.FJ_TEAMS = TEAMS; window.FJ_paint = paint;
 }
