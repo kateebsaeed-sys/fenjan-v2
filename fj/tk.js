@@ -53,7 +53,7 @@ const catTag = id => { const c = CAT[id] || {}; return `<div class="qcat" style=
 // شريط «الجولة» يطيح على الشاشة أول ما يبدأ السؤال، مثل «كلك»
 function inIntro(){
   const g = S.g; if(!g || g.ph !== "write" || !g.end) return false;
-  return g.end - (Date.now() - (S.engine ? 0 : S.offset)) > g.wt * 1000;
+  return g.end - syncNow() > g.wt * 1000;
 }
 function roundBanner(){ return ""; }
 function introPage(){
@@ -130,7 +130,9 @@ const DB = LOCAL ? (() => {
     async getRoom(c){ return lsGet(K(c)); },
     async setRoom(c, g){ lsSet(K(c), g); changed(); },
     async delRoom(c){ lsSet(K(c), null); changed(); },
-    watchRoom(c, cb){ let last = ""; const f = () => { const v = localStorage.getItem(K(c)) || ""; if(v !== last){ last = v; cb(v ? JSON.parse(v) : null); } }; subs.add(f); f(); return () => subs.delete(f); },
+    // ?lag=1 في الاختبار المحلي: كل تبويب تتأخر عليه الحالة بشكل عشوائي (١٠٠–١٢٠٠ms) مثل الشبكة الحقيقية
+    watchRoom(c, cb){ let last = ""; const lag = /[?&]lag=1/.test(location.search) && sessionStorage.getItem("tk-me");
+      const f = () => { const v = localStorage.getItem(K(c)) || ""; if(v !== last){ last = v; const g = v ? JSON.parse(v) : null; if(lag) setTimeout(() => cb(g), 100 + Math.random() * 1100); else cb(g); } }; subs.add(f); f(); return () => subs.delete(f); },
     async setPlayer(c, p, d){ lsSet(K(c, p), {...(lsGet(K(c, p)) || {}), ...d}); changed(); },
     async delPlayer(c, p){ lsSet(K(c, p), null); changed(); },
     watchPlayers(c, cb){ let last = ""; const f = () => {
@@ -142,12 +144,12 @@ const DB = LOCAL ? (() => {
   async init(){
     if(fs) return; FB = await loadFB();
     const ap = FB.initializeApp(CFG);
-    fs = FB.initializeFirestore(ap, {localCache: FB.memoryLocalCache()});
+    fs = FB.initializeFirestore(ap, {localCache: FB.memoryLocalCache(), experimentalAutoDetectLongPolling: true});
   },
   async getRoom(c){ const s = await FB.getDoc(FB.doc(fs, "tk", c)); return s.exists() ? JSON.parse(s.data().s) : null; },
   async setRoom(c, g){ await FB.setDoc(FB.doc(fs, "tk", c), {s: JSON.stringify(g), t: Date.now()}); },
   async delRoom(c){ await FB.deleteDoc(FB.doc(fs, "tk", c)); },
-  watchRoom(c, cb){ return FB.onSnapshot(FB.doc(fs, "tk", c), s => cb(s.exists() ? JSON.parse(s.data().s) : null), e => { console.warn(e); netErr(); }); },
+  watchRoom(c, cb){ return FB.onSnapshot(FB.doc(fs, "tk", c), s => cb(s.exists() ? JSON.parse(s.data().s) : null, s.metadata.fromCache || s.metadata.hasPendingWrites), e => { console.warn(e); netErr(); }); },
   async setPlayer(c, p, d){ await FB.setDoc(FB.doc(fs, "tk", c, "p", p), {...d, t: Date.now()}, {merge: true}); },
   async delPlayer(c, p){ await FB.deleteDoc(FB.doc(fs, "tk", c, "p", p)); },
   watchPlayers(c, cb){ return FB.onSnapshot(FB.collection(fs, "tk", c, "p"), s => cb(s.docs.map(d => ({id: d.id, ...d.data()}))), e => { console.warn(e); netErr(); }); }
@@ -220,35 +222,68 @@ function hostAttach(code){
 function startTicker(){
   if(S.hostH) return;
   try{
-    const w = new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessage(0),400)"], {type:"text/javascript"})));
+    const w = new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessage(0),200)"], {type:"text/javascript"})));
     w.onmessage = hostTick; S.hostH = w;
-  }catch(e){ S.hostH = setInterval(hostTick, 400); }
+  }catch(e){ S.hostH = setInterval(hostTick, 200); }
 }
 let wake = null;
 async function keepAwake(){ try{ if("wakeLock" in navigator && !wake && document.visibilityState === "visible"){ wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => wake = null); } }catch(e){} }
-document.addEventListener("visibilitychange", () => { if(S.engine) keepAwake(); });
+document.addEventListener("visibilitychange", () => {
+  if(S.engine) keepAwake();
+  if(document.visibilityState === "visible" && S.role === "play" && S.code && !LOCAL){
+    S.clk = [];        // الساعة ممكن تكون اتغيّرت وهو مقفل
+    DB.getRoom(S.code).then(g2 => { if(g2 && (!S.g || !S.g.now || g2.now >= S.g.now)){ S.g = g2; render(); } }).catch(() => {});
+  }
+});
 function save(){ lsSet(HOST_KEY, {code:S.code, g:S.g, sec:S.sec, lc:S.lastCmd, at:Date.now()}); }
-function stamp(g){ g.now = Date.now(); return g; }
-// Firestore يتحمّل تقريباً كتابة وحدة في الثانية لنفس الوثيقة، فنجمع التغييرات ونكتب مرة كل 700ms كحد أقصى
-// وما ننتظر الكتابة اللي قبلها (الـSDK يرسلهم بالترتيب).
-let pushT = null, lastPush = 0;
-const PUSH_GAP = 700;
+function stamp(g){
+  const now = Date.now();
+  // لو الكتابة تأخرت (شبكة بطيئة)، نأجّل بداية المرحلة شوي عشان توصل الكل قبل لحظة القلب
+  if(g.t0 && g.key !== S.pushedKey){
+    const need = now + LEAD * 0.7;
+    if(g.t0 < need){ const d = need - g.t0; g.t0 += d; if(g.end) g.end += d; if(g.rv && g.rv.t0) g.rv.t0 += d; }
+    S.pushedKey = g.key;
+  }
+  g.now = now; return g;
+}
+/* ---------- المزامنة ----------
+   - كتابة وحدة بس في الطريق: لو الشبكة بطيئة ما تتكدّس كتابات قديمة، وأول ما توصل نرسل أحدث حالة.
+   - كل مرحلة جديدة لها وقت بداية مشترك (g.t0) بعد LEAD من الآن، فكل الأجهزة (التلفاز والجوالات)
+     تقلب الشاشة بنفس اللحظة بدل ما كل جهاز يقلب أول ما توصله الحالة.
+   - ساعة كل جوال تتصحّح على ساعة المضيف بأقل فرق شفناه (اللي وصلت فيه الحالة أسرع شي). */
+let pushT = null, lastPush = 0, inFlight = false, dirty = false;
+const PUSH_GAP = 300, LEAD = 1100, BEAT = 2500;
 function push(){
   if(S.closing) return;
   save(); render();
+  if(inFlight){ dirty = true; return; }
   if(pushT) return;
   const wait = Math.max(0, lastPush + PUSH_GAP - Date.now());
-  pushT = setTimeout(() => {
-    pushT = null; lastPush = Date.now();
-    DB.setRoom(S.code, stamp(S.g)).then(() => { if(netBad){ netBad = false; render(); } }).catch(e => { console.warn(e); netBad = true; render(); });
-  }, wait);
+  pushT = setTimeout(flush, wait);
 }
+function flush(){
+  pushT = null; if(S.closing || !S.g) return;
+  inFlight = true; dirty = false; lastPush = Date.now();
+  DB.setRoom(S.code, stamp(S.g)).then(() => { if(netBad){ netBad = false; render(); } })
+    .catch(e => { console.warn(e); netBad = true; render(); dirty = true; })
+    .finally(() => { inFlight = false; if(dirty && !pushT) pushT = setTimeout(flush, Math.max(0, lastPush + PUSH_GAP - Date.now())); });
+}
+// نبضة كل ثانيتين ونص عشان الجوالات تصحّح ساعتها حتى لو ما تغيّر شي
+setInterval(() => { if(S.engine && S.g && !S.closing && !inFlight && !pushT && Date.now() - lastPush > BEAT - 200) flush(); }, 1000);
+function clockSample(g, stale){
+  if(!g || !g.now || stale) return;
+  const t = Date.now(), o = t - g.now;
+  S.clk = (S.clk || []).filter(x => t - x.at < 90000); S.clk.push({o, at:t});
+  S.offset = Math.min(...S.clk.map(x => x.o));
+}
+const syncNow = () => Date.now() - (S.engine ? 0 : S.offset);
 const order = g => Object.keys(g.pl).sort((a, b) => g.pl[a].i - g.pl[b].i);
 const pdoc = id => S.players.find(p => p.id === id);
 function active(g){ return order(g).filter(id => pdoc(id)); }      // اللاعبين اللي وثيقتهم موجودة
 function setPhase(g, ph, ms){
   g.ph = ph; g.key = g.r + "-" + ph + "-" + rid(3);
-  g.end = ms ? Date.now() + ms : 0;
+  g.t0 = Date.now() + LEAD;                       // الكل يقلب الشاشة بهاللحظة
+  g.end = ms ? g.t0 + ms : 0;
   S.said5 = false;
 }
 function hostSync(){
@@ -332,7 +367,7 @@ function startVote(){
 function hideOpt(i){
   const g = S.g; if(g.ph !== "vote" || !S.sec.items || S.sec.items[i].tr) return;
   S.sec.items.splice(i, 1); g.opts = S.sec.items.map(x => x.t);
-  const k = g.key; setPhase(g, "vote", Math.max(8000, g.end - Date.now()));     // مفتاح جديد عشان الكل يعيد التصويت
+  const k = g.key; setPhase(g, "vote", Math.max(8000, g.end - Date.now() - LEAD));     // مفتاح جديد عشان الكل يعيد التصويت
   S.vot = []; void k;
   push();
 }
@@ -363,8 +398,8 @@ function startReveal(){
   g.rv = {items: items.map(x => ({t:x.t, by:x.by, vs:x.vs, tr:x.tr ? 1 : 0})), at: active(g), leg};      // نفس ترتيب التصويت
   g.a = truth.t;
   setPhase(g, "reveal", 0);
-  g.rv.t0 = Date.now();
-  g.end = Date.now() + REVEAL_END;
+  g.rv.t0 = g.t0;
+  g.end = g.t0 + REVEAL_END;
   S.revealAt = g.rv.t0; S.lastStep = 0;
   push();
 }
@@ -445,10 +480,12 @@ async function playJoin(code){
     if(!g){ S.err = "ما لقينا غرفة بهذا الرمز"; S.busy = false; return render(); }
     S.role = "play"; S.code = code; S.g = g;
     if(location.hash.slice(1) !== code) history.replaceState(null, "", location.pathname + location.search + "#" + code);
-    S.unsubs.push(DB.watchRoom(code, g2 => { if(g2 && S.g && g2.key !== S.g.key) onNewKey(g2); if(g2) S.offset = Date.now() - g2.now; S.g = g2; render(); }));
+    S.unsubs.push(DB.watchRoom(code, (g2, stale) => {
+      if(g2 && S.g && g2.now && S.g.now && g2.now < S.g.now) return;      // حالة أقدم من اللي عندنا (من الكاش)
+      if(g2 && S.g && g2.key !== S.g.key) onNewKey(g2); clockSample(g2, stale); S.g = g2; render(); }));
     S.unsubs.push(DB.watchPlayers(code, list => { S.players = list; render(); }));
-    S.offset = Date.now() - g.now;
-    clearInterval(S.timerH); S.timerH = setInterval(tickTimers, 250);
+    S.clk = []; S.offset = Date.now() - g.now;
+    clearInterval(S.timerH); S.timerH = setInterval(tickTimers, 200);
     if(g.pl[S.me.pid] && !(g.kick || []).includes(S.me.pid)) await DB.setPlayer(code, S.me.pid, {n:S.me.n, a:S.me.a});
     else S.edit = {n:S.me.n, ...avParse(S.me.a)};
   }catch(e){ console.error(e); S.err = "صار خطأ في الاتصال. حاول مرة ثانية."; }
@@ -497,9 +534,9 @@ const myP = () => pdoc(S.me.pid);
 
 /* ---------- العدّاد ---------- */
 // خطوة الكشف تنحسب من الوقت في كل جهاز، بدون ما التلفاز يكتب كل خطوة
-function revStep(){ const g = S.g; if(!g || !g.rv || !g.rv.t0) return 0; const now = Date.now() - (S.engine ? 0 : S.offset);
+function revStep(){ const g = S.g; if(!g || !g.rv || !g.rv.t0) return 0; const now = syncNow();
   const t = now - g.rv.t0; let st = 0; REVEAL_AT.forEach((x, i) => { if(t >= x) st = i + 1; }); return st; }
-function leftMs(){ const g = S.g; if(!g || !g.end) return 0; return Math.max(0, g.end + (S.engine ? 0 : S.offset) - Date.now()); }
+function leftMs(){ const g = S.g; if(!g || !g.end) return 0; return Math.max(0, g.end - syncNow()); }
 function totalMs(){ const g = S.g; return g.ph === "reveal" ? REVEAL_END : g.ph === "pick" ? PICK_S*1000 : g.ph === "write" ? g.wt*1000 : g.ph === "vote" ? g.vt*1000 : g.ph === "score" ? SCORE_S*1000 : 1; }
 function tickTimers(){
   if(!S.g) return;
@@ -863,22 +900,48 @@ function vHost(){
 
 /* ---------- الرسم ---------- */
 let lastHTML = "";
+// نحدّث الصفحة بأقل تغيير (بدل ما نمسحها ونرسمها من جديد): الكتابة ما تنقطع، والحركات ما تعيد، والتلفاز ما يثقل
+function morph(from, to){
+  const a = [...from.childNodes], b = [...to.childNodes];
+  for(let i = 0; i < b.length; i++){
+    const n = b[i], o = a[i];
+    if(!o){ from.appendChild(n.cloneNode(true)); continue; }
+    if(o.nodeType !== n.nodeType || o.nodeName !== n.nodeName || (o.nodeType === 1 && o.getAttribute("data-k") !== n.getAttribute("data-k"))){ from.replaceChild(n.cloneNode(true), o); continue; }
+    if(o.nodeType !== 1){ if(o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; continue; }
+    for(const at of [...o.attributes]) if(!n.hasAttribute(at.name)) o.removeAttribute(at.name);
+    for(const at of [...n.attributes]) if(o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value);
+    if(o.nodeName === "INPUT" || o.nodeName === "TEXTAREA"){ const v = n.getAttribute("value") || ""; if(o !== document.activeElement && o.value !== v) o.value = v; continue; }
+    morph(o, n);
+  }
+  for(let i = a.length - 1; i >= b.length; i--) from.removeChild(a[i]);
+}
+const tpl = document.createElement("template");
 function render(){
-  if(S.g && S.g.ph === "write" && S.draftKey !== S.g.key){ S.draft = ""; S.draftKey = S.g.key; S.editing = false; }
-  const html = S.role === "host" ? vHost() : S.role === "play" ? vPlay() : vHome();
-  document.body.className = "r-" + S.role + (S.g ? " ph-" + S.g.ph : "");
+  const g = S.g;
+  // مرحلة جديدة؟ نخلي الشاشة القديمة لين لحظة البداية المشتركة، عشان الكل يشوفها بنفس الوقت
+  if(g && g.t0 && S.role !== "home" && !S.edit && S.shownKey && g.key !== S.shownKey){
+    const w = Math.min(g.t0 - syncNow(), LEAD + 400);
+    if(w > 30){ S.holding = true; clearTimeout(S.holdT); S.holdT = setTimeout(render, w); return; }
+  }
+  S.holding = false;
+  if(g && g.ph === "write" && S.draftKey !== g.key){ S.draft = ""; S.draftKey = g.key; S.editing = false; }
+  let html = S.role === "host" ? vHost() : S.role === "play" ? vPlay() : vHome();
+  const k = S.role + "-" + (g ? g.key : "") + (S.edit ? "-e" : "") + (g && g.ph === "write" && inIntro() ? "-i" : "");
+  html = html.replace(/^\s*<div /, `<div data-k="${k}" `);
+  document.body.className = "r-" + S.role + (g ? " ph-" + g.ph : "");
+  S.shownKey = g ? g.key : null;
   if(html === lastHTML){ tickTimers(); return; }
-  const ae = document.activeElement, keep = ae && ae.id ? {id:ae.id, v:ae.id === "fk" ? S.draft : ae.value, s:ae.selectionStart, e:ae.selectionEnd} : null;
-  const sc = window.scrollY;
-  app.innerHTML = html; lastHTML = html;
-  if(keep){ const el = document.getElementById(keep.id); if(el){ if(typeof keep.v === "string") el.value = keep.v; el.focus({preventScroll:true}); try{ el.setSelectionRange(keep.s, keep.e); }catch(e){} } }
-  if(S.role === "play") window.scrollTo(0, sc);
+  const sc = window.scrollY, same = app.firstElementChild && app.firstElementChild.getAttribute("data-k") === k;
+  tpl.innerHTML = html; morph(app, tpl.content); lastHTML = html;
+  if(S.role === "play" && same) window.scrollTo(0, sc);
+  else if(!same) window.scrollTo(0, 0);
   tickTimers();
 }
 
 /* ---------- الضغطات ---------- */
 app.addEventListener("click", e => {
   const b = e.target.closest("[data-a]"); if(!b) return;
+  if(S.holding) return;
   const a = b.dataset.a, v = b.dataset.v;
   if(a === "tog"){ const ch = b.querySelector(".chev"); S.open[v] = !(ch && ch.textContent === "▲"); return render(); }
   if(a === "cfg"){ if(S.role === "host") return hostAct(v, b.dataset.x); return adminCmd(v, b.dataset.x); }
