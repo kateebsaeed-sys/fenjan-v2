@@ -1964,5 +1964,185 @@
   "lic": "",
   "page": "",
   "mods": "صورة اختارها صاحب المشروع من بحث Google، تصغير فقط"
+ },
+ "map-TUR-q": {
+  "file": "dg/mp7.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: إسقاط Equal Earth، اليابسة رمادية والدولة برتقالية مع دائرة"
+ },
+ "map-TUR-a": {
+  "file": "dg/mp7a.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: تكبير على الدولة"
+ },
+ "map-IRN-q": {
+  "file": "dg/mp8.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: إسقاط Equal Earth، اليابسة رمادية والدولة برتقالية مع دائرة"
+ },
+ "map-IRN-a": {
+  "file": "dg/mp8a.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: تكبير على الدولة"
+ },
+ "map-UKR-q": {
+  "file": "dg/mp9.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: إسقاط Equal Earth، اليابسة رمادية والدولة برتقالية مع دائرة"
+ },
+ "map-UKR-a": {
+  "file": "dg/mp9a.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: تكبير على الدولة"
+ },
+ "map-COL-q": {
+  "file": "dg/mp10.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: إسقاط Equal Earth، اليابسة رمادية والدولة برتقالية مع دائرة"
+ },
+ "map-COL-a": {
+  "file": "dg/mp10a.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: تكبير على الدولة"
+ },
+ "map-PRY-q": {
+  "file": "dg/mp11.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: إسقاط Equal Earth، اليابسة رمادية والدولة برتقالية مع دائرة"
+ },
+ "map-PRY-a": {
+  "file": "dg/mp11a.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: تكبير على الدولة"
+ },
+ "map-LAO-q": {
+  "file": "dg/mp12.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: إسقاط Equal Earth، اليابسة رمادية والدولة برتقالية مع دائرة"
+ },
+ "map-LAO-a": {
+  "file": "dg/mp12a.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: تكبير على الدولة"
+ },
+ "map-PER-q": {
+  "file": "dg/mp13.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: إسقاط Equal Earth، اليابسة رمادية والدولة برتقالية مع دائرة"
+ },
+ "map-PER-a": {
+  "file": "dg/mp13a.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: تكبير على الدولة"
+ },
+ "map-PAK-q": {
+  "file": "dg/mp14.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: إسقاط Equal Earth، اليابسة رمادية والدولة برتقالية مع دائرة"
+ },
+ "map-PAK-a": {
+  "file": "dg/mp14a.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: تكبير على الدولة"
+ },
+ "map-AFG-q": {
+  "file": "dg/mp15.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: إسقاط Equal Earth، اليابسة رمادية والدولة برتقالية مع دائرة"
+ },
+ "map-AFG-a": {
+  "file": "dg/mp15a.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: تكبير على الدولة"
+ },
+ "map-TZA-q": {
+  "file": "dg/mp16.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: إسقاط Equal Earth، اليابسة رمادية والدولة برتقالية مع دائرة"
+ },
+ "map-TZA-a": {
+  "file": "dg/mp16a.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: تكبير على الدولة"
+ },
+ "map-UZB-q": {
+  "file": "dg/mp17.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: إسقاط Equal Earth، اليابسة رمادية والدولة برتقالية مع دائرة"
+ },
+ "map-UZB-a": {
+  "file": "dg/mp17a.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: تكبير على الدولة"
+ },
+ "map-NAM-q": {
+  "file": "dg/mp18.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: إسقاط Equal Earth، اليابسة رمادية والدولة برتقالية مع دائرة"
+ },
+ "map-NAM-a": {
+  "file": "dg/mp18a.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: تكبير على الدولة"
+ },
+ "map-SWE-q": {
+  "file": "dg/mp19.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: إسقاط Equal Earth، اليابسة رمادية والدولة برتقالية مع دائرة"
+ },
+ "map-SWE-a": {
+  "file": "dg/mp19a.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: تكبير على الدولة"
+ },
+ "map-THA-q": {
+  "file": "dg/mp20.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: إسقاط Equal Earth، اليابسة رمادية والدولة برتقالية مع دائرة"
+ },
+ "map-THA-a": {
+  "file": "dg/mp20a.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: تكبير على الدولة"
+ },
+ "map-MMR-q": {
+  "file": "dg/mp21.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: إسقاط Equal Earth، اليابسة رمادية والدولة برتقالية مع دائرة"
+ },
+ "map-MMR-a": {
+  "file": "dg/mp21a.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: تكبير على الدولة"
+ },
+ "map-BOL-q": {
+  "file": "dg/mp22.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: إسقاط Equal Earth، اليابسة رمادية والدولة برتقالية مع دائرة"
+ },
+ "map-BOL-a": {
+  "file": "dg/mp22a.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: تكبير على الدولة"
+ },
+ "map-KGZ-q": {
+  "file": "dg/mp23.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: إسقاط Equal Earth، اليابسة رمادية والدولة برتقالية مع دائرة"
+ },
+ "map-KGZ-a": {
+  "file": "dg/mp23a.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: تكبير على الدولة"
+ },
+ "map-MOZ-q": {
+  "file": "dg/mp24.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: إسقاط Equal Earth، اليابسة رمادية والدولة برتقالية مع دائرة"
+ },
+ "map-MOZ-a": {
+  "file": "dg/mp24a.jpg",
+  "generated": true,
+  "mods": "رسم بالكود: تكبير على الدولة"
  }
 }
