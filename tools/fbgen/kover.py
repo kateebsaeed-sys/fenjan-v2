@@ -4,6 +4,7 @@ def L(key, t, sub=None): return dict(club=dict(n=t, c=['#fff', '#fff'], s='solid
 def W(path, t, sub=None): return dict(wphoto=path, credit=CR, t=t, sub=sub, tt=300, st=398)
 def A(path, t, sub=None): return dict(art=path, t=t, sub=sub, tt=305, st=400)
 OV = {
+ ('fbk-missing',5): L('ahlisa',"الأهلي السعودي"),
  ('fbk-general',1): W('real/uclcup.jpg',"ذات الأذنين"),
  ('fbk-general',4): L('fifa',"1904","تأسيس فيفا"),
  ('fbk-general',5): W('real/homefifa.jpg',"زيورخ","مقر فيفا"),

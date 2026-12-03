@@ -8,7 +8,15 @@ jobs = []; js = {}
 for cid in D.ORDER:
     cat = D.CATS[cid]; qs = []
     for i, (lv, text, ans, spec) in enumerate(cat['qs']):
-        qs.append([lv, text, ans, ""])
+        if cid == 'fbk-missing':
+            Q = '?'
+            path = [dict(club=(CL[c] if c else dict(n='؟', c=['#fff', '#fff'], s='solid', img='crests/k-qmark.png')), y='') for c in D.MISSING_PATH[i]]
+            for it in path:
+                if it['club'].get('n') == 'الأهلي': pass
+            jobs.append(dict(type='trq', seed=950 + i, path=path, out=REPO + f'fj/q/{cid}-m{i}.webp'))
+            qs.append([lv, text, ans, "", {"media": {"id": f"fj/q/{cid}-m{i}.webp", "kind": "image"}, "ansMedia": {"id": f"fj/q/{cid}-a{i}.webp", "kind": "image"}}])
+        else:
+            qs.append([lv, text, ans, ""])
         s = dict(type='sq', seed=900 + i + sum(map(ord, cid)) % 50, out=REPO + f'fj/q/{cid}-a{i}.webp')
         spec = OV.get((cid, i), spec)
         s.update({k: v for k, v in spec.items() if v is not None})
