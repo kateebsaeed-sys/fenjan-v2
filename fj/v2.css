@@ -270,7 +270,10 @@ body:not(.fj-side) .fjmini{display:block;width:clamp(120px,34vw,180px);margin:0 
 .fjaimg{animation:fjpop .4s ease}
 .catpick .vis img.fjcov,.cover img.fjcov{object-fit:cover}
 @media (orientation:landscape) and (max-height:520px){.fjqimg,.fjaimg{max-height:30vh;width:auto;border-width:2px}}
-.board .cover h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(11px,calc(var(--u)*1.7),26px)!important}
+.board .cover h3{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.15;overflow-wrap:normal;word-break:keep-all;font-size:clamp(10px,calc(var(--u)*1.5),24px)!important}
+/* تأكيد إنهاء اللعبة: نافذة عائمة بدل شريط يدفع اللوحة */
+.view.game > .confirm{position:fixed;z-index:60;top:50%;left:50%;transform:translate(-50%,-50%);margin:0!important;width:min(92vw,520px);justify-content:center;text-align:center;font-size:clamp(16px,calc(var(--u)*2),24px);padding:22px 20px;gap:12px;border-radius:20px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45),0 12px 30px rgba(0,0,0,.4)}
+.view.game > .confirm .btn{font-size:inherit}
 .fjqimg{max-height:22vh;width:auto}
 .fjaimg{max-height:28vh;width:auto}
 @media (orientation:landscape) and (max-height:520px){.fjqimg{max-height:20vh}.fjaimg{max-height:24vh}}
