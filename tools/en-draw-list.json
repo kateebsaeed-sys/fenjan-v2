@@ -1,0 +1,9047 @@
+[
+ {
+  "cat": "en-jobs",
+  "i": 15,
+  "kind": "q",
+  "file": "en-jobs-15",
+  "subject": "Barber",
+  "ar": "Barber (حلاق)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 16,
+  "kind": "q",
+  "file": "en-jobs-16",
+  "subject": "Plumber",
+  "ar": "Plumber (سبّاك)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 20,
+  "kind": "q",
+  "file": "en-jobs-20",
+  "subject": "Lawyer",
+  "ar": "Lawyer (محامي)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 22,
+  "kind": "q",
+  "file": "en-jobs-22",
+  "subject": "Electrician",
+  "ar": "Electrician (كهربائي)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 23,
+  "kind": "q",
+  "file": "en-jobs-23",
+  "subject": "Carpenter",
+  "ar": "Carpenter (نجّار)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 24,
+  "kind": "q",
+  "file": "en-jobs-24",
+  "subject": "Baker",
+  "ar": "Baker (خبّاز)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 25,
+  "kind": "q",
+  "file": "en-jobs-25",
+  "subject": "Butcher",
+  "ar": "Butcher (جزّار)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 26,
+  "kind": "q",
+  "file": "en-jobs-26",
+  "subject": "Fisherman",
+  "ar": "Fisherman (صيّاد سمك)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 29,
+  "kind": "q",
+  "file": "en-jobs-29",
+  "subject": "Mailman",
+  "ar": "Mailman (Postman) (ساعي بريد)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 30,
+  "kind": "q",
+  "file": "en-jobs-30",
+  "subject": "Cashier",
+  "ar": "Cashier (أمين صندوق)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 31,
+  "kind": "q",
+  "file": "en-jobs-31",
+  "subject": "Waiter",
+  "ar": "Waiter (نادل)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 32,
+  "kind": "q",
+  "file": "en-jobs-32",
+  "subject": "Photographer",
+  "ar": "Photographer (مصوّر)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 33,
+  "kind": "q",
+  "file": "en-jobs-33",
+  "subject": "Journalist",
+  "ar": "Journalist (Reporter) (صحفي)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 34,
+  "kind": "q",
+  "file": "en-jobs-34",
+  "subject": "Veterinarian",
+  "ar": "Veterinarian (Vet) (طبيب بيطري)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 35,
+  "kind": "q",
+  "file": "en-jobs-35",
+  "subject": "Pharmacist",
+  "ar": "Pharmacist (صيدلي)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 36,
+  "kind": "q",
+  "file": "en-jobs-36",
+  "subject": "Dentist",
+  "ar": "Dentist (طبيب أسنان)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 37,
+  "kind": "q",
+  "file": "en-jobs-37",
+  "subject": "Accountant",
+  "ar": "Accountant (محاسب)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 38,
+  "kind": "q",
+  "file": "en-jobs-38",
+  "subject": "Engineer",
+  "ar": "Engineer (مهندس)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 39,
+  "kind": "q",
+  "file": "en-jobs-39",
+  "subject": "Tailor",
+  "ar": "Tailor (خيّاط)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 40,
+  "kind": "q",
+  "file": "en-jobs-40",
+  "subject": "Gardener",
+  "ar": "Gardener (بستاني)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 41,
+  "kind": "q",
+  "file": "en-jobs-41",
+  "subject": "Cleaner",
+  "ar": "Cleaner (Janitor) (عامل نظافة)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 42,
+  "kind": "q",
+  "file": "en-jobs-42",
+  "subject": "Diver",
+  "ar": "Diver (غوّاص)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 43,
+  "kind": "q",
+  "file": "en-jobs-43",
+  "subject": "Sailor",
+  "ar": "Sailor (بحّار)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 44,
+  "kind": "q",
+  "file": "en-jobs-44",
+  "subject": "DJ",
+  "ar": "DJ (دي جي / منسّق موسيقى)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 45,
+  "kind": "q",
+  "file": "en-jobs-45",
+  "subject": "Magician",
+  "ar": "Magician (ساحر / مشعوذ)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 47,
+  "kind": "q",
+  "file": "en-jobs-47",
+  "subject": "Boxer",
+  "ar": "Boxer (ملاكم)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 48,
+  "kind": "q",
+  "file": "en-jobs-48",
+  "subject": "Athlete",
+  "ar": "Athlete (Runner) (رياضي / عدّاء)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 49,
+  "kind": "q",
+  "file": "en-jobs-49",
+  "subject": "Referee",
+  "ar": "Referee (حكم مباراة)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 50,
+  "kind": "q",
+  "file": "en-jobs-50",
+  "subject": "Goldsmith",
+  "ar": "Goldsmith (Jeweler) (صائغ ذهب)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 51,
+  "kind": "q",
+  "file": "en-jobs-51",
+  "subject": "Cobbler",
+  "ar": "Cobbler (Shoemaker) (إسكافي / صانع أحذية)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 52,
+  "kind": "q",
+  "file": "en-jobs-52",
+  "subject": "Librarian",
+  "ar": "Librarian (أمين مكتبة)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 53,
+  "kind": "q",
+  "file": "en-jobs-53",
+  "subject": "Architect",
+  "ar": "Architect (مهندس معماري)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 54,
+  "kind": "q",
+  "file": "en-jobs-54",
+  "subject": "Optician",
+  "ar": "Optician (أخصائي نظارات)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 55,
+  "kind": "q",
+  "file": "en-jobs-55",
+  "subject": "Surgeon",
+  "ar": "Surgeon (جرّاح)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 56,
+  "kind": "q",
+  "file": "en-jobs-56",
+  "subject": "Psychologist",
+  "ar": "Psychologist (أخصائي نفسي)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 57,
+  "kind": "q",
+  "file": "en-jobs-57",
+  "subject": "Bodyguard",
+  "ar": "Bodyguard (حارس شخصي)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 58,
+  "kind": "q",
+  "file": "en-jobs-58",
+  "subject": "Spy",
+  "ar": "Spy (جاسوس)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 59,
+  "kind": "q",
+  "file": "en-jobs-59",
+  "subject": "Interpreter",
+  "ar": "Interpreter (Translator) (مترجم فوري)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 60,
+  "kind": "q",
+  "file": "en-jobs-60",
+  "subject": "Jockey",
+  "ar": "Jockey (فارس سباق خيل)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 61,
+  "kind": "q",
+  "file": "en-jobs-61",
+  "subject": "Shepherd",
+  "ar": "Shepherd (Herder) (راعي)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 62,
+  "kind": "q",
+  "file": "en-jobs-62",
+  "subject": "Lumberjack",
+  "ar": "Lumberjack (Woodcutter) (حطّاب)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 63,
+  "kind": "q",
+  "file": "en-jobs-63",
+  "subject": "Miner",
+  "ar": "Miner (عامل منجم)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 64,
+  "kind": "q",
+  "file": "en-jobs-64",
+  "subject": "Lab technician",
+  "ar": "Lab technician (فني مختبر)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 65,
+  "kind": "q",
+  "file": "en-jobs-65",
+  "subject": "Site foreman",
+  "ar": "Site foreman (مشرف موقع بناء)",
+  "q": "ما اسم هذه المهنة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 66,
+  "kind": "a",
+  "file": "en-jobs-a66",
+  "subject": "Nurse",
+  "ar": "ممرض / ممرضة",
+  "q": "ما معنى كلمة «Nurse» بالعربي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 67,
+  "kind": "a",
+  "file": "en-jobs-a67",
+  "subject": "Driver",
+  "ar": "سائق",
+  "q": "ما معنى كلمة «Driver» بالعربي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 68,
+  "kind": "a",
+  "file": "en-jobs-a68",
+  "subject": "Manager",
+  "ar": "مدير",
+  "q": "ما معنى كلمة «Manager» بالعربي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 69,
+  "kind": "a",
+  "file": "en-jobs-a69",
+  "subject": "Secretary",
+  "ar": "سكرتير / سكرتيرة",
+  "q": "ما معنى كلمة «Secretary» بالعربي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 70,
+  "kind": "a",
+  "file": "en-jobs-a70",
+  "subject": "Receptionist",
+  "ar": "موظف استقبال",
+  "q": "ما معنى كلمة «Receptionist» بالعربي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 71,
+  "kind": "a",
+  "file": "en-jobs-a71",
+  "subject": "Lifeguard",
+  "ar": "منقذ سباحة",
+  "q": "ما معنى كلمة «Lifeguard» بالعربي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 72,
+  "kind": "a",
+  "file": "en-jobs-a72",
+  "subject": "Plasterer",
+  "ar": "مبيّض / جصّاص",
+  "q": "ما معنى كلمة «Plasterer» بالعربي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 73,
+  "kind": "a",
+  "file": "en-jobs-a73",
+  "subject": "Bricklayer",
+  "ar": "بنّاء طوب",
+  "q": "ما معنى كلمة «Bricklayer» بالعربي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 74,
+  "kind": "a",
+  "file": "en-jobs-a74",
+  "subject": "Welder",
+  "ar": "لحّام",
+  "q": "ما معنى كلمة «Welder» بالعربي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 75,
+  "kind": "a",
+  "file": "en-jobs-a75",
+  "subject": "Locksmith",
+  "ar": "صانع أقفال / مفتاحي",
+  "q": "ما معنى كلمة «Locksmith» بالعربي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 76,
+  "kind": "a",
+  "file": "en-jobs-a76",
+  "subject": "Paramedic",
+  "ar": "مسعف",
+  "q": "ما معنى كلمة «Paramedic» بالعربي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 77,
+  "kind": "a",
+  "file": "en-jobs-a77",
+  "subject": "Auditor",
+  "ar": "مدقق حسابات",
+  "q": "ما معنى كلمة «Auditor» بالعربي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 78,
+  "kind": "a",
+  "file": "en-jobs-a78",
+  "subject": "Blacksmith",
+  "ar": "حدّاد",
+  "q": "ما معنى كلمة «Blacksmith» بالعربي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 79,
+  "kind": "a",
+  "file": "en-jobs-a79",
+  "subject": "Surveyor",
+  "ar": "مساح",
+  "q": "ما معنى كلمة «Surveyor» بالعربي؟"
+ },
+ {
+  "cat": "en-jobs",
+  "i": 80,
+  "kind": "a",
+  "file": "en-jobs-a80",
+  "subject": "Chauffeur",
+  "ar": "سائق خاص",
+  "q": "ما معنى كلمة «Chauffeur» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 18,
+  "kind": "a",
+  "file": "en-fruits-a18",
+  "subject": "Lime",
+  "ar": "ليمون أخضر صغير (ليم)",
+  "q": "ما معنى كلمة «Lime» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 19,
+  "kind": "a",
+  "file": "en-fruits-a19",
+  "subject": "Tamarind",
+  "ar": "تمر هندي",
+  "q": "ما معنى كلمة «Tamarind» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 20,
+  "kind": "a",
+  "file": "en-fruits-a20",
+  "subject": "Fruit salad",
+  "ar": "سلطة فواكه",
+  "q": "ما معنى كلمة «Fruit salad» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 23,
+  "kind": "a",
+  "file": "en-fruits-a23",
+  "subject": "Pomegranate",
+  "ar": "رمان",
+  "q": "ما معنى كلمة «Pomegranate» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 24,
+  "kind": "a",
+  "file": "en-fruits-a24",
+  "subject": "Dates",
+  "ar": "تمر",
+  "q": "ما معنى كلمة «Dates» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 25,
+  "kind": "a",
+  "file": "en-fruits-a25",
+  "subject": "Fig",
+  "ar": "تين",
+  "q": "ما معنى كلمة «Fig» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 26,
+  "kind": "a",
+  "file": "en-fruits-a26",
+  "subject": "Guava",
+  "ar": "جوافة",
+  "q": "ما معنى كلمة «Guava» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 27,
+  "kind": "a",
+  "file": "en-fruits-a27",
+  "subject": "Papaya",
+  "ar": "بابايا",
+  "q": "ما معنى كلمة «Papaya» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 28,
+  "kind": "a",
+  "file": "en-fruits-a28",
+  "subject": "Grapefruit",
+  "ar": "جريب فروت",
+  "q": "ما معنى كلمة «Grapefruit» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 29,
+  "kind": "a",
+  "file": "en-fruits-a29",
+  "subject": "Apricot",
+  "ar": "مشمش",
+  "q": "ما معنى كلمة «Apricot» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 30,
+  "kind": "a",
+  "file": "en-fruits-a30",
+  "subject": "Plum",
+  "ar": "برقوق",
+  "q": "ما معنى كلمة «Plum» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 31,
+  "kind": "a",
+  "file": "en-fruits-a31",
+  "subject": "Raspberry",
+  "ar": "توت العليق",
+  "q": "ما معنى كلمة «Raspberry» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 32,
+  "kind": "a",
+  "file": "en-fruits-a32",
+  "subject": "Blackberry",
+  "ar": "توت أسود",
+  "q": "ما معنى كلمة «Blackberry» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 33,
+  "kind": "a",
+  "file": "en-fruits-a33",
+  "subject": "Cranberry",
+  "ar": "توت بري أحمر",
+  "q": "ما معنى كلمة «Cranberry» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 34,
+  "kind": "a",
+  "file": "en-fruits-a34",
+  "subject": "Passion fruit",
+  "ar": "فاكهة العاطفة (باشن فروت)",
+  "q": "ما معنى كلمة «Passion fruit» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 35,
+  "kind": "a",
+  "file": "en-fruits-a35",
+  "subject": "Dragon fruit",
+  "ar": "فاكهة التنين",
+  "q": "ما معنى كلمة «Dragon fruit» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 36,
+  "kind": "a",
+  "file": "en-fruits-a36",
+  "subject": "Lychee",
+  "ar": "ليتشي",
+  "q": "ما معنى كلمة «Lychee» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 37,
+  "kind": "a",
+  "file": "en-fruits-a37",
+  "subject": "Tangerine",
+  "ar": "يوسفي",
+  "q": "ما معنى كلمة «Tangerine» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 38,
+  "kind": "a",
+  "file": "en-fruits-a38",
+  "subject": "Nectarine",
+  "ar": "نكتارين",
+  "q": "ما معنى كلمة «Nectarine» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 39,
+  "kind": "a",
+  "file": "en-fruits-a39",
+  "subject": "Quince",
+  "ar": "سفرجل",
+  "q": "ما معنى كلمة «Quince» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 40,
+  "kind": "a",
+  "file": "en-fruits-a40",
+  "subject": "Persimmon",
+  "ar": "كاكا (خرمة)",
+  "q": "ما معنى كلمة «Persimmon» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 41,
+  "kind": "a",
+  "file": "en-fruits-a41",
+  "subject": "Mulberry",
+  "ar": "توت شامي",
+  "q": "ما معنى كلمة «Mulberry» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 42,
+  "kind": "a",
+  "file": "en-fruits-a42",
+  "subject": "Olive",
+  "ar": "زيتون",
+  "q": "ما معنى كلمة «Olive» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 43,
+  "kind": "a",
+  "file": "en-fruits-a43",
+  "subject": "Almond",
+  "ar": "لوز",
+  "q": "ما معنى كلمة «Almond» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 44,
+  "kind": "a",
+  "file": "en-fruits-a44",
+  "subject": "Cashew",
+  "ar": "كاجو",
+  "q": "ما معنى كلمة «Cashew» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 45,
+  "kind": "a",
+  "file": "en-fruits-a45",
+  "subject": "Walnut",
+  "ar": "جوز",
+  "q": "ما معنى كلمة «Walnut» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 46,
+  "kind": "a",
+  "file": "en-fruits-a46",
+  "subject": "Pistachio",
+  "ar": "فستق حلبي",
+  "q": "ما معنى كلمة «Pistachio» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 47,
+  "kind": "a",
+  "file": "en-fruits-a47",
+  "subject": "Hazelnut",
+  "ar": "بندق",
+  "q": "ما معنى كلمة «Hazelnut» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 48,
+  "kind": "a",
+  "file": "en-fruits-a48",
+  "subject": "Raisin",
+  "ar": "زبيب",
+  "q": "ما معنى كلمة «Raisin» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 49,
+  "kind": "a",
+  "file": "en-fruits-a49",
+  "subject": "Prune",
+  "ar": "برقوق مجفف",
+  "q": "ما معنى كلمة «Prune» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 50,
+  "kind": "a",
+  "file": "en-fruits-a50",
+  "subject": "Pit",
+  "ar": "نواة",
+  "q": "ما معنى كلمة «Pit (Stone)» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 51,
+  "kind": "a",
+  "file": "en-fruits-a51",
+  "subject": "Peel",
+  "ar": "قشر",
+  "q": "ما معنى كلمة «Peel» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 52,
+  "kind": "a",
+  "file": "en-fruits-a52",
+  "subject": "Seed",
+  "ar": "بذرة",
+  "q": "ما معنى كلمة «Seed» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 53,
+  "kind": "a",
+  "file": "en-fruits-a53",
+  "subject": "Ripe",
+  "ar": "ناضج",
+  "q": "ما معنى كلمة «Ripe» بالعربي؟"
+ },
+ {
+  "cat": "en-fruits",
+  "i": 54,
+  "kind": "a",
+  "file": "en-fruits-a54",
+  "subject": "Rotten",
+  "ar": "فاسد / متعفن",
+  "q": "ما معنى كلمة «Rotten» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 13,
+  "kind": "a",
+  "file": "en-veg-a13",
+  "subject": "Jute mallow (Molokhia)",
+  "ar": "ملوخية",
+  "q": "ما معنى كلمة «Jute mallow (Molokhia)» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 17,
+  "kind": "a",
+  "file": "en-veg-a17",
+  "subject": "Green beans",
+  "ar": "فاصوليا خضراء",
+  "q": "ما معنى كلمة «Green beans» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 18,
+  "kind": "a",
+  "file": "en-veg-a18",
+  "subject": "Spring onion",
+  "ar": "بصل أخضر",
+  "q": "ما معنى كلمة «Spring onion» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 19,
+  "kind": "q",
+  "file": "en-veg-19",
+  "subject": "Pumpkin",
+  "ar": "Pumpkin (يقطين / قرع)",
+  "q": "ما اسم هذه الخضرة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 22,
+  "kind": "a",
+  "file": "en-veg-a22",
+  "subject": "Vegetables",
+  "ar": "خضروات",
+  "q": "ما معنى كلمة «Vegetables» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 24,
+  "kind": "a",
+  "file": "en-veg-a24",
+  "subject": "Cabbage",
+  "ar": "ملفوف / كرنب",
+  "q": "ما معنى كلمة «Cabbage» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 25,
+  "kind": "a",
+  "file": "en-veg-a25",
+  "subject": "Cauliflower",
+  "ar": "قرنبيط",
+  "q": "ما معنى كلمة «Cauliflower» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 26,
+  "kind": "a",
+  "file": "en-veg-a26",
+  "subject": "Spinach",
+  "ar": "سبانخ",
+  "q": "ما معنى كلمة «Spinach» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 27,
+  "kind": "a",
+  "file": "en-veg-a27",
+  "subject": "Zucchini",
+  "ar": "كوسا",
+  "q": "ما معنى كلمة «Zucchini (Courgette)» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 28,
+  "kind": "a",
+  "file": "en-veg-a28",
+  "subject": "Okra",
+  "ar": "بامية",
+  "q": "ما معنى كلمة «Okra» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 29,
+  "kind": "a",
+  "file": "en-veg-a29",
+  "subject": "Radish",
+  "ar": "فجل",
+  "q": "ما معنى كلمة «Radish» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 30,
+  "kind": "a",
+  "file": "en-veg-a30",
+  "subject": "Beetroot",
+  "ar": "شمندر",
+  "q": "ما معنى كلمة «Beetroot» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 31,
+  "kind": "a",
+  "file": "en-veg-a31",
+  "subject": "Celery",
+  "ar": "كرفس",
+  "q": "ما معنى كلمة «Celery» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 32,
+  "kind": "a",
+  "file": "en-veg-a32",
+  "subject": "Parsley",
+  "ar": "بقدونس",
+  "q": "ما معنى كلمة «Parsley» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 33,
+  "kind": "a",
+  "file": "en-veg-a33",
+  "subject": "Coriander",
+  "ar": "كزبرة",
+  "q": "ما معنى كلمة «Coriander (Cilantro)» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 34,
+  "kind": "a",
+  "file": "en-veg-a34",
+  "subject": "Mint",
+  "ar": "نعناع",
+  "q": "ما معنى كلمة «Mint» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 35,
+  "kind": "a",
+  "file": "en-veg-a35",
+  "subject": "Leek",
+  "ar": "كراث",
+  "q": "ما معنى كلمة «Leek» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 36,
+  "kind": "a",
+  "file": "en-veg-a36",
+  "subject": "Turnip",
+  "ar": "لفت",
+  "q": "ما معنى كلمة «Turnip» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 37,
+  "kind": "a",
+  "file": "en-veg-a37",
+  "subject": "Artichoke",
+  "ar": "خرشوف",
+  "q": "ما معنى كلمة «Artichoke» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 38,
+  "kind": "a",
+  "file": "en-veg-a38",
+  "subject": "Asparagus",
+  "ar": "هليون",
+  "q": "ما معنى كلمة «Asparagus» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 39,
+  "kind": "a",
+  "file": "en-veg-a39",
+  "subject": "Lentils",
+  "ar": "عدس",
+  "q": "ما معنى كلمة «Lentils» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 40,
+  "kind": "a",
+  "file": "en-veg-a40",
+  "subject": "Chickpeas",
+  "ar": "حمص",
+  "q": "ما معنى كلمة «Chickpeas» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 41,
+  "kind": "a",
+  "file": "en-veg-a41",
+  "subject": "Rocket",
+  "ar": "جرجير",
+  "q": "ما معنى كلمة «Rocket (Arugula)» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 42,
+  "kind": "a",
+  "file": "en-veg-a42",
+  "subject": "Cardamom",
+  "ar": "هيل",
+  "q": "ما معنى كلمة «Cardamom» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 43,
+  "kind": "a",
+  "file": "en-veg-a43",
+  "subject": "Cinnamon",
+  "ar": "قرفة",
+  "q": "ما معنى كلمة «Cinnamon» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 44,
+  "kind": "a",
+  "file": "en-veg-a44",
+  "subject": "Turmeric",
+  "ar": "كركم",
+  "q": "ما معنى كلمة «Turmeric» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 45,
+  "kind": "a",
+  "file": "en-veg-a45",
+  "subject": "Saffron",
+  "ar": "زعفران",
+  "q": "ما معنى كلمة «Saffron» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 46,
+  "kind": "a",
+  "file": "en-veg-a46",
+  "subject": "Cumin",
+  "ar": "كمون",
+  "q": "ما معنى كلمة «Cumin» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 47,
+  "kind": "a",
+  "file": "en-veg-a47",
+  "subject": "Clove",
+  "ar": "قرنفل",
+  "q": "ما معنى كلمة «Clove» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 48,
+  "kind": "a",
+  "file": "en-veg-a48",
+  "subject": "Sesame",
+  "ar": "سمسم",
+  "q": "ما معنى كلمة «Sesame» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 49,
+  "kind": "a",
+  "file": "en-veg-a49",
+  "subject": "Fennel",
+  "ar": "شمر",
+  "q": "ما معنى كلمة «Fennel» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 50,
+  "kind": "a",
+  "file": "en-veg-a50",
+  "subject": "Squash",
+  "ar": "قرع",
+  "q": "ما معنى كلمة «Squash» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 51,
+  "kind": "a",
+  "file": "en-veg-a51",
+  "subject": "Pea pod",
+  "ar": "قرن بازلاء",
+  "q": "ما معنى كلمة «Pea pod» بالعربي؟"
+ },
+ {
+  "cat": "en-veg",
+  "i": 52,
+  "kind": "a",
+  "file": "en-veg-a52",
+  "subject": "Shallot",
+  "ar": "بصل صغير (شالوت)",
+  "q": "ما معنى كلمة «Shallot» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 60,
+  "kind": "a",
+  "file": "en-animals-a60",
+  "subject": "Donkey",
+  "ar": "حمار",
+  "q": "ما معنى كلمة «Donkey» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 61,
+  "kind": "a",
+  "file": "en-animals-a61",
+  "subject": "Hyena",
+  "ar": "ضبع",
+  "q": "ما معنى كلمة «Hyena» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 62,
+  "kind": "a",
+  "file": "en-animals-a62",
+  "subject": "Cheetah",
+  "ar": "فهد صياد",
+  "q": "ما معنى كلمة «Cheetah» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 63,
+  "kind": "a",
+  "file": "en-animals-a63",
+  "subject": "Jackal",
+  "ar": "ابن آوى",
+  "q": "ما معنى كلمة «Jackal» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 64,
+  "kind": "a",
+  "file": "en-animals-a64",
+  "subject": "Gazelle",
+  "ar": "غزال",
+  "q": "ما معنى كلمة «Gazelle» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 65,
+  "kind": "a",
+  "file": "en-animals-a65",
+  "subject": "Oryx",
+  "ar": "مها",
+  "q": "ما معنى كلمة «Oryx» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 66,
+  "kind": "a",
+  "file": "en-animals-a66",
+  "subject": "Ibex",
+  "ar": "وعل",
+  "q": "ما معنى كلمة «Ibex» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 67,
+  "kind": "a",
+  "file": "en-animals-a67",
+  "subject": "Mule",
+  "ar": "بغل",
+  "q": "ما معنى كلمة «Mule» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 68,
+  "kind": "a",
+  "file": "en-animals-a68",
+  "subject": "Lamb",
+  "ar": "حَمَل (خروف صغير)",
+  "q": "ما معنى كلمة «Lamb» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 69,
+  "kind": "a",
+  "file": "en-animals-a69",
+  "subject": "Calf",
+  "ar": "عجل",
+  "q": "ما معنى كلمة «Calf» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 70,
+  "kind": "a",
+  "file": "en-animals-a70",
+  "subject": "Foal",
+  "ar": "مهر",
+  "q": "ما معنى كلمة «Foal» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 71,
+  "kind": "a",
+  "file": "en-animals-a71",
+  "subject": "Cub",
+  "ar": "شبل",
+  "q": "ما معنى كلمة «Cub» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 72,
+  "kind": "a",
+  "file": "en-animals-a72",
+  "subject": "Puppy",
+  "ar": "جرو",
+  "q": "ما معنى كلمة «Puppy» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 73,
+  "kind": "a",
+  "file": "en-animals-a73",
+  "subject": "Kitten",
+  "ar": "قطة صغيرة (هُريرة)",
+  "q": "ما معنى كلمة «Kitten» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 74,
+  "kind": "a",
+  "file": "en-animals-a74",
+  "subject": "Fawn",
+  "ar": "صغير الغزال (خِشف)",
+  "q": "ما معنى كلمة «Fawn» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 75,
+  "kind": "a",
+  "file": "en-animals-a75",
+  "subject": "Herd",
+  "ar": "قطيع",
+  "q": "ما معنى كلمة «Herd» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 76,
+  "kind": "a",
+  "file": "en-animals-a76",
+  "subject": "Pack",
+  "ar": "قطيع (ذئاب أو كلاب)",
+  "q": "ما معنى كلمة «Pack» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 77,
+  "kind": "a",
+  "file": "en-animals-a77",
+  "subject": "Mongoose",
+  "ar": "نمس",
+  "q": "ما معنى كلمة «Mongoose» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 78,
+  "kind": "a",
+  "file": "en-animals-a78",
+  "subject": "Armadillo",
+  "ar": "مدرّع (أرمادلو)",
+  "q": "ما معنى كلمة «Armadillo» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 79,
+  "kind": "a",
+  "file": "en-animals-a79",
+  "subject": "Chimpanzee",
+  "ar": "شمبانزي",
+  "q": "ما معنى كلمة «Chimpanzee» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 80,
+  "kind": "a",
+  "file": "en-animals-a80",
+  "subject": "Baboon",
+  "ar": "قرد البابون",
+  "q": "ما معنى كلمة «Baboon» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 81,
+  "kind": "a",
+  "file": "en-animals-a81",
+  "subject": "Lynx",
+  "ar": "وشق",
+  "q": "ما معنى كلمة «Lynx» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 82,
+  "kind": "a",
+  "file": "en-animals-a82",
+  "subject": "Panther",
+  "ar": "نمر أسود (بانثر)",
+  "q": "ما معنى كلمة «Panther» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 83,
+  "kind": "a",
+  "file": "en-animals-a83",
+  "subject": "Polar bear",
+  "ar": "دب قطبي",
+  "q": "ما معنى كلمة «Polar bear» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 84,
+  "kind": "a",
+  "file": "en-animals-a84",
+  "subject": "Reindeer",
+  "ar": "رنة",
+  "q": "ما معنى كلمة «Reindeer» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 85,
+  "kind": "a",
+  "file": "en-animals-a85",
+  "subject": "Moose",
+  "ar": "موظ",
+  "q": "ما معنى كلمة «Moose» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 86,
+  "kind": "a",
+  "file": "en-animals-a86",
+  "subject": "Beaver",
+  "ar": "قندس",
+  "q": "ما معنى كلمة «Beaver» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 87,
+  "kind": "a",
+  "file": "en-animals-a87",
+  "subject": "Walrus",
+  "ar": "فظ",
+  "q": "ما معنى كلمة «Walrus» بالعربي؟"
+ },
+ {
+  "cat": "en-animals",
+  "i": 88,
+  "kind": "a",
+  "file": "en-animals-a88",
+  "subject": "Arabian leopard",
+  "ar": "النمر العربي",
+  "q": "ما معنى كلمة «Arabian leopard» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 14,
+  "kind": "a",
+  "file": "en-birds-a14",
+  "subject": "Hoopoe",
+  "ar": "هدهد",
+  "q": "ما معنى كلمة «Hoopoe» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 44,
+  "kind": "a",
+  "file": "en-birds-a44",
+  "subject": "Firefly",
+  "ar": "يراعة (حشرة مضيئة)",
+  "q": "ما معنى كلمة «Firefly» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 46,
+  "kind": "a",
+  "file": "en-birds-a46",
+  "subject": "Kingfish",
+  "ar": "كنعد",
+  "q": "ما معنى كلمة «Kingfish» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 47,
+  "kind": "a",
+  "file": "en-birds-a47",
+  "subject": "Grouper",
+  "ar": "هامور",
+  "q": "ما معنى كلمة «Grouper» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 48,
+  "kind": "a",
+  "file": "en-birds-a48",
+  "subject": "Seagull",
+  "ar": "نورس",
+  "q": "ما معنى كلمة «Seagull» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 49,
+  "kind": "a",
+  "file": "en-birds-a49",
+  "subject": "Falcon",
+  "ar": "صقر",
+  "q": "ما معنى كلمة «Falcon» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 50,
+  "kind": "a",
+  "file": "en-birds-a50",
+  "subject": "Hawk",
+  "ar": "باشق",
+  "q": "ما معنى كلمة «Hawk» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 51,
+  "kind": "a",
+  "file": "en-birds-a51",
+  "subject": "Pigeon",
+  "ar": "حمام",
+  "q": "ما معنى كلمة «Pigeon» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 52,
+  "kind": "a",
+  "file": "en-birds-a52",
+  "subject": "Sparrow",
+  "ar": "عصفور دوري",
+  "q": "ما معنى كلمة «Sparrow» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 53,
+  "kind": "a",
+  "file": "en-birds-a53",
+  "subject": "Ostrich",
+  "ar": "نعامة",
+  "q": "ما معنى كلمة «Ostrich» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 54,
+  "kind": "a",
+  "file": "en-birds-a54",
+  "subject": "Woodpecker",
+  "ar": "نقار الخشب",
+  "q": "ما معنى كلمة «Woodpecker» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 55,
+  "kind": "a",
+  "file": "en-birds-a55",
+  "subject": "Pelican",
+  "ar": "بجع (بيليكان)",
+  "q": "ما معنى كلمة «Pelican» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 56,
+  "kind": "a",
+  "file": "en-birds-a56",
+  "subject": "Vulture",
+  "ar": "نسر آكل الجيف (رخمة)",
+  "q": "ما معنى كلمة «Vulture» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 57,
+  "kind": "a",
+  "file": "en-birds-a57",
+  "subject": "Stork",
+  "ar": "لقلق",
+  "q": "ما معنى كلمة «Stork» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 58,
+  "kind": "a",
+  "file": "en-birds-a58",
+  "subject": "Hummingbird",
+  "ar": "طائر الطنان",
+  "q": "ما معنى كلمة «Hummingbird» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 59,
+  "kind": "a",
+  "file": "en-birds-a59",
+  "subject": "Canary",
+  "ar": "كناري",
+  "q": "ما معنى كلمة «Canary» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 60,
+  "kind": "a",
+  "file": "en-birds-a60",
+  "subject": "Nightingale",
+  "ar": "عندليب (هَزار)",
+  "q": "ما معنى كلمة «Nightingale» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 61,
+  "kind": "a",
+  "file": "en-birds-a61",
+  "subject": "Locust",
+  "ar": "جراد",
+  "q": "ما معنى كلمة «Locust» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 62,
+  "kind": "a",
+  "file": "en-birds-a62",
+  "subject": "Dragonfly",
+  "ar": "يعسوب / سنّارة",
+  "q": "ما معنى كلمة «Dragonfly» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 63,
+  "kind": "a",
+  "file": "en-birds-a63",
+  "subject": "Wasp",
+  "ar": "دبور",
+  "q": "ما معنى كلمة «Wasp» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 64,
+  "kind": "a",
+  "file": "en-birds-a64",
+  "subject": "Termite",
+  "ar": "نمل أبيض",
+  "q": "ما معنى كلمة «Termite» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 65,
+  "kind": "a",
+  "file": "en-birds-a65",
+  "subject": "Tick",
+  "ar": "قرادة",
+  "q": "ما معنى كلمة «Tick» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 66,
+  "kind": "a",
+  "file": "en-birds-a66",
+  "subject": "Flea",
+  "ar": "برغوث",
+  "q": "ما معنى كلمة «Flea» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 67,
+  "kind": "a",
+  "file": "en-birds-a67",
+  "subject": "Moth",
+  "ar": "عثة",
+  "q": "ما معنى كلمة «Moth» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 68,
+  "kind": "a",
+  "file": "en-birds-a68",
+  "subject": "Starfish",
+  "ar": "نجم البحر",
+  "q": "ما معنى كلمة «Starfish» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 69,
+  "kind": "a",
+  "file": "en-birds-a69",
+  "subject": "Seahorse",
+  "ar": "حصان البحر",
+  "q": "ما معنى كلمة «Seahorse» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 70,
+  "kind": "a",
+  "file": "en-birds-a70",
+  "subject": "Eel",
+  "ar": "ثعبان البحر / أنقليس",
+  "q": "ما معنى كلمة «Eel» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 71,
+  "kind": "a",
+  "file": "en-birds-a71",
+  "subject": "Stingray",
+  "ar": "لُخمة (سمكة الراي)",
+  "q": "ما معنى كلمة «Stingray» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 72,
+  "kind": "a",
+  "file": "en-birds-a72",
+  "subject": "Sardine",
+  "ar": "سردين",
+  "q": "ما معنى كلمة «Sardine» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 73,
+  "kind": "a",
+  "file": "en-birds-a73",
+  "subject": "Tuna",
+  "ar": "تونة",
+  "q": "ما معنى كلمة «Tuna» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 74,
+  "kind": "a",
+  "file": "en-birds-a74",
+  "subject": "Salmon",
+  "ar": "سلمون",
+  "q": "ما معنى كلمة «Salmon» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 75,
+  "kind": "a",
+  "file": "en-birds-a75",
+  "subject": "Clam",
+  "ar": "بطلينوس (نوع من المحار)",
+  "q": "ما معنى كلمة «Clam» بالعربي؟"
+ },
+ {
+  "cat": "en-birds",
+  "i": 76,
+  "kind": "a",
+  "file": "en-birds-a76",
+  "subject": "Oyster",
+  "ar": "محار اللؤلؤ (أويستر)",
+  "q": "ما معنى كلمة «Oyster» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 36,
+  "kind": "q",
+  "file": "en-food-36",
+  "subject": "Water",
+  "ar": "Water (ماء)",
+  "q": "ما اسم هذا الأكل أو المشروب بالإنجليزي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 55,
+  "kind": "q",
+  "file": "en-food-55",
+  "subject": "Skewer",
+  "ar": "Skewer (Kebab) (سيخ / كباب)",
+  "q": "ما اسم هذا الأكل أو المشروب بالإنجليزي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 57,
+  "kind": "a",
+  "file": "en-food-a57",
+  "subject": "Breakfast",
+  "ar": "فطور",
+  "q": "ما معنى كلمة «Breakfast» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 58,
+  "kind": "a",
+  "file": "en-food-a58",
+  "subject": "Lunch",
+  "ar": "غداء",
+  "q": "ما معنى كلمة «Lunch» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 59,
+  "kind": "a",
+  "file": "en-food-a59",
+  "subject": "Dinner",
+  "ar": "عشاء",
+  "q": "ما معنى كلمة «Dinner» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 60,
+  "kind": "a",
+  "file": "en-food-a60",
+  "subject": "Snack",
+  "ar": "وجبة خفيفة",
+  "q": "ما معنى كلمة «Snack» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 61,
+  "kind": "a",
+  "file": "en-food-a61",
+  "subject": "Dessert",
+  "ar": "حلويات (تحلية)",
+  "q": "ما معنى كلمة «Dessert» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 62,
+  "kind": "a",
+  "file": "en-food-a62",
+  "subject": "Sugar",
+  "ar": "سكر",
+  "q": "ما معنى كلمة «Sugar» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 63,
+  "kind": "a",
+  "file": "en-food-a63",
+  "subject": "Flour",
+  "ar": "طحين",
+  "q": "ما معنى كلمة «Flour» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 64,
+  "kind": "a",
+  "file": "en-food-a64",
+  "subject": "Oil",
+  "ar": "زيت",
+  "q": "ما معنى كلمة «Oil» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 65,
+  "kind": "a",
+  "file": "en-food-a65",
+  "subject": "Vinegar",
+  "ar": "خل",
+  "q": "ما معنى كلمة «Vinegar» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 66,
+  "kind": "a",
+  "file": "en-food-a66",
+  "subject": "Pepper",
+  "ar": "فلفل أسود",
+  "q": "ما معنى كلمة «Pepper» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 67,
+  "kind": "a",
+  "file": "en-food-a67",
+  "subject": "Yogurt",
+  "ar": "زبادي (روب)",
+  "q": "ما معنى كلمة «Yogurt» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 68,
+  "kind": "a",
+  "file": "en-food-a68",
+  "subject": "Jam",
+  "ar": "مربى",
+  "q": "ما معنى كلمة «Jam» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 69,
+  "kind": "a",
+  "file": "en-food-a69",
+  "subject": "Sauce",
+  "ar": "صلصة",
+  "q": "ما معنى كلمة «Sauce» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 70,
+  "kind": "a",
+  "file": "en-food-a70",
+  "subject": "Soup",
+  "ar": "شوربة",
+  "q": "ما معنى كلمة «Soup» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 71,
+  "kind": "a",
+  "file": "en-food-a71",
+  "subject": "Roast",
+  "ar": "مشوي في الفرن",
+  "q": "ما معنى كلمة «Roast» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 72,
+  "kind": "a",
+  "file": "en-food-a72",
+  "subject": "Grilled",
+  "ar": "مشوي على الفحم",
+  "q": "ما معنى كلمة «Grilled» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 73,
+  "kind": "a",
+  "file": "en-food-a73",
+  "subject": "Boiled",
+  "ar": "مسلوق",
+  "q": "ما معنى كلمة «Boiled» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 74,
+  "kind": "a",
+  "file": "en-food-a74",
+  "subject": "Raw",
+  "ar": "نيء",
+  "q": "ما معنى كلمة «Raw» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 75,
+  "kind": "a",
+  "file": "en-food-a75",
+  "subject": "Spicy",
+  "ar": "حار (متبّل)",
+  "q": "ما معنى كلمة «Spicy» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 76,
+  "kind": "a",
+  "file": "en-food-a76",
+  "subject": "Sour",
+  "ar": "حامض",
+  "q": "ما معنى كلمة «Sour» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 77,
+  "kind": "a",
+  "file": "en-food-a77",
+  "subject": "Bitter",
+  "ar": "مرّ",
+  "q": "ما معنى كلمة «Bitter» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 78,
+  "kind": "a",
+  "file": "en-food-a78",
+  "subject": "Salty",
+  "ar": "مالح",
+  "q": "ما معنى كلمة «Salty» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 79,
+  "kind": "a",
+  "file": "en-food-a79",
+  "subject": "Delicious",
+  "ar": "لذيذ",
+  "q": "ما معنى كلمة «Delicious» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 80,
+  "kind": "a",
+  "file": "en-food-a80",
+  "subject": "Tasty",
+  "ar": "طيّب المذاق",
+  "q": "ما معنى كلمة «Tasty» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 81,
+  "kind": "a",
+  "file": "en-food-a81",
+  "subject": "Leftovers",
+  "ar": "بقايا الطعام",
+  "q": "ما معنى كلمة «Leftovers» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 82,
+  "kind": "a",
+  "file": "en-food-a82",
+  "subject": "Appetizer",
+  "ar": "مقبّلات",
+  "q": "ما معنى كلمة «Appetizer (Starter)» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 83,
+  "kind": "a",
+  "file": "en-food-a83",
+  "subject": "Main course",
+  "ar": "الطبق الرئيسي",
+  "q": "ما معنى كلمة «Main course» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 84,
+  "kind": "a",
+  "file": "en-food-a84",
+  "subject": "Recipe",
+  "ar": "وصفة طعام",
+  "q": "ما معنى كلمة «Recipe» بالعربي؟"
+ },
+ {
+  "cat": "en-food",
+  "i": 85,
+  "kind": "a",
+  "file": "en-food-a85",
+  "subject": "Ingredients",
+  "ar": "مكوّنات",
+  "q": "ما معنى كلمة «Ingredients» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 39,
+  "kind": "a",
+  "file": "en-clothes-a39",
+  "subject": "Thobe",
+  "ar": "ثوب (دشداشة)",
+  "q": "ما معنى كلمة «Thobe» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 40,
+  "kind": "a",
+  "file": "en-clothes-a40",
+  "subject": "Belt",
+  "ar": "حزام",
+  "q": "ما معنى كلمة «Belt» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 41,
+  "kind": "a",
+  "file": "en-clothes-a41",
+  "subject": "Sleeve",
+  "ar": "كُمّ",
+  "q": "ما معنى كلمة «Sleeve» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 42,
+  "kind": "a",
+  "file": "en-clothes-a42",
+  "subject": "Collar",
+  "ar": "ياقة",
+  "q": "ما معنى كلمة «Collar» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 43,
+  "kind": "a",
+  "file": "en-clothes-a43",
+  "subject": "Pocket",
+  "ar": "جيب",
+  "q": "ما معنى كلمة «Pocket» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 44,
+  "kind": "a",
+  "file": "en-clothes-a44",
+  "subject": "Button",
+  "ar": "زر",
+  "q": "ما معنى كلمة «Button» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 45,
+  "kind": "a",
+  "file": "en-clothes-a45",
+  "subject": "Zipper",
+  "ar": "سحّاب",
+  "q": "ما معنى كلمة «Zipper» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 46,
+  "kind": "a",
+  "file": "en-clothes-a46",
+  "subject": "Hanger",
+  "ar": "علّاقة ملابس",
+  "q": "ما معنى كلمة «Hanger» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 47,
+  "kind": "a",
+  "file": "en-clothes-a47",
+  "subject": "Wardrobe",
+  "ar": "دولاب ملابس",
+  "q": "ما معنى كلمة «Wardrobe» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 48,
+  "kind": "a",
+  "file": "en-clothes-a48",
+  "subject": "Uniform",
+  "ar": "زي موحّد",
+  "q": "ما معنى كلمة «Uniform» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 49,
+  "kind": "a",
+  "file": "en-clothes-a49",
+  "subject": "Pajamas",
+  "ar": "بيجامة",
+  "q": "ما معنى كلمة «Pajamas» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 50,
+  "kind": "a",
+  "file": "en-clothes-a50",
+  "subject": "Earrings",
+  "ar": "أقراط",
+  "q": "ما معنى كلمة «Earrings» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 51,
+  "kind": "a",
+  "file": "en-clothes-a51",
+  "subject": "Necklace",
+  "ar": "عقد",
+  "q": "ما معنى كلمة «Necklace» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 52,
+  "kind": "a",
+  "file": "en-clothes-a52",
+  "subject": "Bracelet",
+  "ar": "سوار",
+  "q": "ما معنى كلمة «Bracelet» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 53,
+  "kind": "a",
+  "file": "en-clothes-a53",
+  "subject": "Cufflinks",
+  "ar": "أزرار أكمام",
+  "q": "ما معنى كلمة «Cufflinks» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 54,
+  "kind": "a",
+  "file": "en-clothes-a54",
+  "subject": "Hoodie",
+  "ar": "هودي",
+  "q": "ما معنى كلمة «Hoodie» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 55,
+  "kind": "a",
+  "file": "en-clothes-a55",
+  "subject": "Sweater",
+  "ar": "كنزة صوف",
+  "q": "ما معنى كلمة «Sweater» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 56,
+  "kind": "a",
+  "file": "en-clothes-a56",
+  "subject": "Tracksuit",
+  "ar": "بدلة رياضية",
+  "q": "ما معنى كلمة «Tracksuit» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 57,
+  "kind": "a",
+  "file": "en-clothes-a57",
+  "subject": "Overalls",
+  "ar": "بدلة عمل (أفرول)",
+  "q": "ما معنى كلمة «Overalls» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 58,
+  "kind": "a",
+  "file": "en-clothes-a58",
+  "subject": "Apron",
+  "ar": "مريلة مطبخ",
+  "q": "ما معنى كلمة «Apron» بالعربي؟"
+ },
+ {
+  "cat": "en-clothes",
+  "i": 59,
+  "kind": "a",
+  "file": "en-clothes-a59",
+  "subject": "Bow tie",
+  "ar": "ربطة عنق فراشة",
+  "q": "ما معنى كلمة «Bow tie» بالعربي؟"
+ },
+ {
+  "cat": "en-vehicles",
+  "i": 44,
+  "kind": "q",
+  "file": "en-vehicles-44",
+  "subject": "Crane",
+  "ar": "Crane (Construction) (رافعة بناء)",
+  "q": "ما اسم هذه المركبة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-vehicles",
+  "i": 48,
+  "kind": "a",
+  "file": "en-vehicles-a48",
+  "subject": "Tire",
+  "ar": "إطار سيارة",
+  "q": "ما معنى كلمة «Tire» بالعربي؟"
+ },
+ {
+  "cat": "en-vehicles",
+  "i": 49,
+  "kind": "a",
+  "file": "en-vehicles-a49",
+  "subject": "Steering wheel",
+  "ar": "مقود",
+  "q": "ما معنى كلمة «Steering wheel» بالعربي؟"
+ },
+ {
+  "cat": "en-vehicles",
+  "i": 50,
+  "kind": "a",
+  "file": "en-vehicles-a50",
+  "subject": "Engine",
+  "ar": "محرك",
+  "q": "ما معنى كلمة «Engine» بالعربي؟"
+ },
+ {
+  "cat": "en-vehicles",
+  "i": 51,
+  "kind": "a",
+  "file": "en-vehicles-a51",
+  "subject": "Brake",
+  "ar": "فرامل",
+  "q": "ما معنى كلمة «Brake» بالعربي؟"
+ },
+ {
+  "cat": "en-vehicles",
+  "i": 52,
+  "kind": "a",
+  "file": "en-vehicles-a52",
+  "subject": "Horn",
+  "ar": "بوق / منبّه",
+  "q": "ما معنى كلمة «Horn» بالعربي؟"
+ },
+ {
+  "cat": "en-vehicles",
+  "i": 53,
+  "kind": "a",
+  "file": "en-vehicles-a53",
+  "subject": "Seatbelt",
+  "ar": "حزام أمان",
+  "q": "ما معنى كلمة «Seatbelt» بالعربي؟"
+ },
+ {
+  "cat": "en-vehicles",
+  "i": 54,
+  "kind": "a",
+  "file": "en-vehicles-a54",
+  "subject": "Gearbox",
+  "ar": "ناقل الحركة",
+  "q": "ما معنى كلمة «Gearbox» بالعربي؟"
+ },
+ {
+  "cat": "en-vehicles",
+  "i": 55,
+  "kind": "a",
+  "file": "en-vehicles-a55",
+  "subject": "Windshield",
+  "ar": "زجاج أمامي",
+  "q": "ما معنى كلمة «Windshield» بالعربي؟"
+ },
+ {
+  "cat": "en-vehicles",
+  "i": 56,
+  "kind": "a",
+  "file": "en-vehicles-a56",
+  "subject": "Dashboard",
+  "ar": "لوحة القيادة",
+  "q": "ما معنى كلمة «Dashboard» بالعربي؟"
+ },
+ {
+  "cat": "en-vehicles",
+  "i": 57,
+  "kind": "a",
+  "file": "en-vehicles-a57",
+  "subject": "Trunk",
+  "ar": "صندوق السيارة",
+  "q": "ما معنى كلمة «Trunk (Boot)» بالعربي؟"
+ },
+ {
+  "cat": "en-vehicles",
+  "i": 58,
+  "kind": "a",
+  "file": "en-vehicles-a58",
+  "subject": "Exhaust",
+  "ar": "عادم",
+  "q": "ما معنى كلمة «Exhaust» بالعربي؟"
+ },
+ {
+  "cat": "en-vehicles",
+  "i": 59,
+  "kind": "a",
+  "file": "en-vehicles-a59",
+  "subject": "License plate",
+  "ar": "لوحة أرقام السيارة",
+  "q": "ما معنى كلمة «License plate» بالعربي؟"
+ },
+ {
+  "cat": "en-vehicles",
+  "i": 60,
+  "kind": "a",
+  "file": "en-vehicles-a60",
+  "subject": "Driver's license",
+  "ar": "رخصة قيادة",
+  "q": "ما معنى كلمة «Driver's license» بالعربي؟"
+ },
+ {
+  "cat": "en-vehicles",
+  "i": 61,
+  "kind": "a",
+  "file": "en-vehicles-a61",
+  "subject": "Passenger",
+  "ar": "راكب",
+  "q": "ما معنى كلمة «Passenger» بالعربي؟"
+ },
+ {
+  "cat": "en-vehicles",
+  "i": 62,
+  "kind": "a",
+  "file": "en-vehicles-a62",
+  "subject": "Ticket",
+  "ar": "تذكرة",
+  "q": "ما معنى كلمة «Ticket» بالعربي؟"
+ },
+ {
+  "cat": "en-vehicles",
+  "i": 63,
+  "kind": "a",
+  "file": "en-vehicles-a63",
+  "subject": "Runway",
+  "ar": "مدرج طيران",
+  "q": "ما معنى كلمة «Runway» بالعربي؟"
+ },
+ {
+  "cat": "en-vehicles",
+  "i": 64,
+  "kind": "a",
+  "file": "en-vehicles-a64",
+  "subject": "Harbor",
+  "ar": "ميناء",
+  "q": "ما معنى كلمة «Harbor (Port)» بالعربي؟"
+ },
+ {
+  "cat": "en-vehicles",
+  "i": 65,
+  "kind": "a",
+  "file": "en-vehicles-a65",
+  "subject": "Fare",
+  "ar": "أجرة النقل",
+  "q": "ما معنى كلمة «Fare» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 58,
+  "kind": "q",
+  "file": "en-objects-58",
+  "subject": "Cup",
+  "ar": "Cup (فنجان)",
+  "q": "ما اسم هذا الشيء بالإنجليزي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 59,
+  "kind": "q",
+  "file": "en-objects-59",
+  "subject": "Glass",
+  "ar": "Glass (كأس)",
+  "q": "ما اسم هذا الشيء بالإنجليزي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 91,
+  "kind": "a",
+  "file": "en-objects-a91",
+  "subject": "Curtain",
+  "ar": "ستارة",
+  "q": "ما معنى كلمة «Curtain» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 92,
+  "kind": "a",
+  "file": "en-objects-a92",
+  "subject": "Carpet",
+  "ar": "سجّاد",
+  "q": "ما معنى كلمة «Carpet» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 93,
+  "kind": "a",
+  "file": "en-objects-a93",
+  "subject": "Pillow",
+  "ar": "وسادة",
+  "q": "ما معنى كلمة «Pillow» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 94,
+  "kind": "a",
+  "file": "en-objects-a94",
+  "subject": "Blanket",
+  "ar": "بطانية",
+  "q": "ما معنى كلمة «Blanket» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 95,
+  "kind": "a",
+  "file": "en-objects-a95",
+  "subject": "Towel",
+  "ar": "منشفة",
+  "q": "ما معنى كلمة «Towel» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 96,
+  "kind": "a",
+  "file": "en-objects-a96",
+  "subject": "Doormat",
+  "ar": "دعّاسة (ممسحة أرجل)",
+  "q": "ما معنى كلمة «Doormat» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 97,
+  "kind": "a",
+  "file": "en-objects-a97",
+  "subject": "Drawer",
+  "ar": "درج",
+  "q": "ما معنى كلمة «Drawer» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 98,
+  "kind": "a",
+  "file": "en-objects-a98",
+  "subject": "Shelf",
+  "ar": "رف",
+  "q": "ما معنى كلمة «Shelf» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 99,
+  "kind": "a",
+  "file": "en-objects-a99",
+  "subject": "Mattress",
+  "ar": "مرتبة (فرشة سرير)",
+  "q": "ما معنى كلمة «Mattress» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 100,
+  "kind": "a",
+  "file": "en-objects-a100",
+  "subject": "Fridge",
+  "ar": "ثلاجة",
+  "q": "ما معنى كلمة «Fridge (Refrigerator)» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 101,
+  "kind": "a",
+  "file": "en-objects-a101",
+  "subject": "Oven",
+  "ar": "فرن",
+  "q": "ما معنى كلمة «Oven» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 102,
+  "kind": "a",
+  "file": "en-objects-a102",
+  "subject": "Stove",
+  "ar": "موقد",
+  "q": "ما معنى كلمة «Stove» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 103,
+  "kind": "a",
+  "file": "en-objects-a103",
+  "subject": "Kettle",
+  "ar": "غلاية ماء",
+  "q": "ما معنى كلمة «Kettle» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 104,
+  "kind": "a",
+  "file": "en-objects-a104",
+  "subject": "Toaster",
+  "ar": "محمصة خبز",
+  "q": "ما معنى كلمة «Toaster» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 105,
+  "kind": "a",
+  "file": "en-objects-a105",
+  "subject": "Blender",
+  "ar": "خلّاط",
+  "q": "ما معنى كلمة «Blender» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 106,
+  "kind": "a",
+  "file": "en-objects-a106",
+  "subject": "Pan",
+  "ar": "مقلاة",
+  "q": "ما معنى كلمة «Pan (Frying pan)» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 107,
+  "kind": "a",
+  "file": "en-objects-a107",
+  "subject": "Pot",
+  "ar": "قدر",
+  "q": "ما معنى كلمة «Pot» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 108,
+  "kind": "a",
+  "file": "en-objects-a108",
+  "subject": "Ladle",
+  "ar": "مغرفة",
+  "q": "ما معنى كلمة «Ladle» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 109,
+  "kind": "a",
+  "file": "en-objects-a109",
+  "subject": "Tray",
+  "ar": "صينية",
+  "q": "ما معنى كلمة «Tray» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 110,
+  "kind": "a",
+  "file": "en-objects-a110",
+  "subject": "Tongs",
+  "ar": "ملقط",
+  "q": "ما معنى كلمة «Tongs» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 111,
+  "kind": "a",
+  "file": "en-objects-a111",
+  "subject": "Nail",
+  "ar": "مسمار",
+  "q": "ما معنى كلمة «Nail» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 112,
+  "kind": "a",
+  "file": "en-objects-a112",
+  "subject": "Screw",
+  "ar": "برغي",
+  "q": "ما معنى كلمة «Screw» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 113,
+  "kind": "a",
+  "file": "en-objects-a113",
+  "subject": "Pliers",
+  "ar": "كمّاشة",
+  "q": "ما معنى كلمة «Pliers» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 114,
+  "kind": "a",
+  "file": "en-objects-a114",
+  "subject": "Drill",
+  "ar": "مثقاب",
+  "q": "ما معنى كلمة «Drill» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 115,
+  "kind": "a",
+  "file": "en-objects-a115",
+  "subject": "Glue",
+  "ar": "صمغ",
+  "q": "ما معنى كلمة «Glue» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 116,
+  "kind": "a",
+  "file": "en-objects-a116",
+  "subject": "Tape",
+  "ar": "شريط لاصق",
+  "q": "ما معنى كلمة «Tape» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 117,
+  "kind": "a",
+  "file": "en-objects-a117",
+  "subject": "Rope",
+  "ar": "حبل",
+  "q": "ما معنى كلمة «Rope» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 118,
+  "kind": "a",
+  "file": "en-objects-a118",
+  "subject": "Stapler",
+  "ar": "دباسة",
+  "q": "ما معنى كلمة «Stapler» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 119,
+  "kind": "a",
+  "file": "en-objects-a119",
+  "subject": "Eraser",
+  "ar": "ممحاة",
+  "q": "ما معنى كلمة «Eraser» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 120,
+  "kind": "a",
+  "file": "en-objects-a120",
+  "subject": "Sharpener",
+  "ar": "براية",
+  "q": "ما معنى كلمة «Sharpener» بالعربي؟"
+ },
+ {
+  "cat": "en-objects",
+  "i": 121,
+  "kind": "a",
+  "file": "en-objects-a121",
+  "subject": "Calculator",
+  "ar": "آلة حاسبة",
+  "q": "ما معنى كلمة «Calculator» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 23,
+  "kind": "q",
+  "file": "en-tech-23",
+  "subject": "Power bank",
+  "ar": "Power bank (شاحن متنقل / باور بانك)",
+  "q": "ما اسم هذا الجهاز بالإنجليزي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 24,
+  "kind": "q",
+  "file": "en-tech-24",
+  "subject": "Router",
+  "ar": "Router (راوتر / موزّع إنترنت)",
+  "q": "ما اسم هذا الجهاز بالإنجليزي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 27,
+  "kind": "q",
+  "file": "en-tech-27",
+  "subject": "Smartwatch",
+  "ar": "Smartwatch (Watch) (ساعة ذكية)",
+  "q": "ما اسم هذا الجهاز بالإنجليزي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 29,
+  "kind": "q",
+  "file": "en-tech-29",
+  "subject": "Drone",
+  "ar": "Drone (طائرة بدون طيار / درون)",
+  "q": "ما اسم هذا الجهاز بالإنجليزي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 34,
+  "kind": "a",
+  "file": "en-tech-a34",
+  "subject": "Screen",
+  "ar": "شاشة",
+  "q": "ما معنى كلمة «Screen» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 35,
+  "kind": "a",
+  "file": "en-tech-a35",
+  "subject": "Charger",
+  "ar": "شاحن",
+  "q": "ما معنى كلمة «Charger» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 36,
+  "kind": "a",
+  "file": "en-tech-a36",
+  "subject": "Cable",
+  "ar": "كابل",
+  "q": "ما معنى كلمة «Cable» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 37,
+  "kind": "a",
+  "file": "en-tech-a37",
+  "subject": "Wi-Fi",
+  "ar": "واي فاي",
+  "q": "ما معنى كلمة «Wi-Fi» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 38,
+  "kind": "a",
+  "file": "en-tech-a38",
+  "subject": "Password",
+  "ar": "كلمة مرور",
+  "q": "ما معنى كلمة «Password» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 39,
+  "kind": "a",
+  "file": "en-tech-a39",
+  "subject": "Download",
+  "ar": "تنزيل",
+  "q": "ما معنى كلمة «Download» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 40,
+  "kind": "a",
+  "file": "en-tech-a40",
+  "subject": "Upload",
+  "ar": "رفع ملف",
+  "q": "ما معنى كلمة «Upload» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 41,
+  "kind": "a",
+  "file": "en-tech-a41",
+  "subject": "Website",
+  "ar": "موقع إلكتروني",
+  "q": "ما معنى كلمة «Website» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 42,
+  "kind": "a",
+  "file": "en-tech-a42",
+  "subject": "Application",
+  "ar": "تطبيق",
+  "q": "ما معنى كلمة «Application (App)» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 43,
+  "kind": "a",
+  "file": "en-tech-a43",
+  "subject": "Software",
+  "ar": "برنامج (برمجيات)",
+  "q": "ما معنى كلمة «Software» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 44,
+  "kind": "a",
+  "file": "en-tech-a44",
+  "subject": "Hardware",
+  "ar": "عتاد الحاسوب",
+  "q": "ما معنى كلمة «Hardware» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 45,
+  "kind": "a",
+  "file": "en-tech-a45",
+  "subject": "Memory",
+  "ar": "ذاكرة",
+  "q": "ما معنى كلمة «Memory» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 46,
+  "kind": "a",
+  "file": "en-tech-a46",
+  "subject": "Storage",
+  "ar": "مساحة تخزين",
+  "q": "ما معنى كلمة «Storage» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 47,
+  "kind": "a",
+  "file": "en-tech-a47",
+  "subject": "Update",
+  "ar": "تحديث",
+  "q": "ما معنى كلمة «Update» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 48,
+  "kind": "a",
+  "file": "en-tech-a48",
+  "subject": "Delete",
+  "ar": "حذف",
+  "q": "ما معنى كلمة «Delete» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 49,
+  "kind": "a",
+  "file": "en-tech-a49",
+  "subject": "Save",
+  "ar": "حفظ",
+  "q": "ما معنى كلمة «Save» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 50,
+  "kind": "a",
+  "file": "en-tech-a50",
+  "subject": "Share",
+  "ar": "مشاركة",
+  "q": "ما معنى كلمة «Share» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 51,
+  "kind": "a",
+  "file": "en-tech-a51",
+  "subject": "Link",
+  "ar": "رابط",
+  "q": "ما معنى كلمة «Link» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 52,
+  "kind": "a",
+  "file": "en-tech-a52",
+  "subject": "Browser",
+  "ar": "متصفح",
+  "q": "ما معنى كلمة «Browser» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 53,
+  "kind": "a",
+  "file": "en-tech-a53",
+  "subject": "Server",
+  "ar": "خادم",
+  "q": "ما معنى كلمة «Server» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 54,
+  "kind": "a",
+  "file": "en-tech-a54",
+  "subject": "Network",
+  "ar": "شبكة",
+  "q": "ما معنى كلمة «Network» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 55,
+  "kind": "a",
+  "file": "en-tech-a55",
+  "subject": "Camera lens",
+  "ar": "عدسة الكاميرا",
+  "q": "ما معنى كلمة «Camera lens» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 56,
+  "kind": "a",
+  "file": "en-tech-a56",
+  "subject": "Remote control",
+  "ar": "جهاز تحكم عن بعد",
+  "q": "ما معنى كلمة «Remote control» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 57,
+  "kind": "a",
+  "file": "en-tech-a57",
+  "subject": "Hacker",
+  "ar": "مخترق (هاكر)",
+  "q": "ما معنى كلمة «Hacker» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 58,
+  "kind": "a",
+  "file": "en-tech-a58",
+  "subject": "Virus",
+  "ar": "فيروس",
+  "q": "ما معنى كلمة «Virus» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 59,
+  "kind": "a",
+  "file": "en-tech-a59",
+  "subject": "Backup",
+  "ar": "نسخة احتياطية",
+  "q": "ما معنى كلمة «Backup» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 60,
+  "kind": "a",
+  "file": "en-tech-a60",
+  "subject": "Notification",
+  "ar": "إشعار",
+  "q": "ما معنى كلمة «Notification» بالعربي؟"
+ },
+ {
+  "cat": "en-tech",
+  "i": 61,
+  "kind": "a",
+  "file": "en-tech-a61",
+  "subject": "Settings",
+  "ar": "إعدادات",
+  "q": "ما معنى كلمة «Settings» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 31,
+  "kind": "q",
+  "file": "en-body-31",
+  "subject": "Red hair",
+  "ar": "Red hair (شعر أحمر)",
+  "q": "ما اسم هذا بالإنجليزي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 32,
+  "kind": "q",
+  "file": "en-body-32",
+  "subject": "Curly hair",
+  "ar": "Curly hair (شعر مجعّد)",
+  "q": "ما اسم هذا بالإنجليزي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 33,
+  "kind": "q",
+  "file": "en-body-33",
+  "subject": "Bald",
+  "ar": "Bald (أصلع)",
+  "q": "ما اسم هذا بالإنجليزي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 48,
+  "kind": "a",
+  "file": "en-body-a48",
+  "subject": "Forehead",
+  "ar": "جبين",
+  "q": "ما معنى كلمة «Forehead» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 49,
+  "kind": "a",
+  "file": "en-body-a49",
+  "subject": "Eyebrow",
+  "ar": "حاجب",
+  "q": "ما معنى كلمة «Eyebrow» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 50,
+  "kind": "a",
+  "file": "en-body-a50",
+  "subject": "Eyelash",
+  "ar": "رمش",
+  "q": "ما معنى كلمة «Eyelash» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 51,
+  "kind": "a",
+  "file": "en-body-a51",
+  "subject": "Cheek",
+  "ar": "خد",
+  "q": "ما معنى كلمة «Cheek» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 52,
+  "kind": "a",
+  "file": "en-body-a52",
+  "subject": "Chin",
+  "ar": "ذقن",
+  "q": "ما معنى كلمة «Chin» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 53,
+  "kind": "a",
+  "file": "en-body-a53",
+  "subject": "Neck",
+  "ar": "رقبة",
+  "q": "ما معنى كلمة «Neck» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 54,
+  "kind": "a",
+  "file": "en-body-a54",
+  "subject": "Shoulder",
+  "ar": "كتف",
+  "q": "ما معنى كلمة «Shoulder» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 55,
+  "kind": "a",
+  "file": "en-body-a55",
+  "subject": "Elbow",
+  "ar": "مرفق",
+  "q": "ما معنى كلمة «Elbow» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 56,
+  "kind": "a",
+  "file": "en-body-a56",
+  "subject": "Wrist",
+  "ar": "معصم",
+  "q": "ما معنى كلمة «Wrist» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 57,
+  "kind": "a",
+  "file": "en-body-a57",
+  "subject": "Thumb",
+  "ar": "إبهام",
+  "q": "ما معنى كلمة «Thumb» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 58,
+  "kind": "a",
+  "file": "en-body-a58",
+  "subject": "Chest",
+  "ar": "صدر",
+  "q": "ما معنى كلمة «Chest» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 59,
+  "kind": "a",
+  "file": "en-body-a59",
+  "subject": "Back",
+  "ar": "ظهر",
+  "q": "ما معنى كلمة «Back» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 60,
+  "kind": "a",
+  "file": "en-body-a60",
+  "subject": "Stomach",
+  "ar": "معدة / بطن",
+  "q": "ما معنى كلمة «Stomach» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 61,
+  "kind": "a",
+  "file": "en-body-a61",
+  "subject": "Waist",
+  "ar": "خصر",
+  "q": "ما معنى كلمة «Waist» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 62,
+  "kind": "a",
+  "file": "en-body-a62",
+  "subject": "Hip",
+  "ar": "ورك",
+  "q": "ما معنى كلمة «Hip» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 63,
+  "kind": "a",
+  "file": "en-body-a63",
+  "subject": "Knee",
+  "ar": "ركبة",
+  "q": "ما معنى كلمة «Knee» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 64,
+  "kind": "a",
+  "file": "en-body-a64",
+  "subject": "Ankle",
+  "ar": "كاحل",
+  "q": "ما معنى كلمة «Ankle» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 65,
+  "kind": "a",
+  "file": "en-body-a65",
+  "subject": "Heel",
+  "ar": "كعب القدم",
+  "q": "ما معنى كلمة «Heel» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 66,
+  "kind": "a",
+  "file": "en-body-a66",
+  "subject": "Toe",
+  "ar": "إصبع القدم",
+  "q": "ما معنى كلمة «Toe» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 67,
+  "kind": "a",
+  "file": "en-body-a67",
+  "subject": "Skin",
+  "ar": "جلد",
+  "q": "ما معنى كلمة «Skin» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 68,
+  "kind": "a",
+  "file": "en-body-a68",
+  "subject": "Throat",
+  "ar": "حلق",
+  "q": "ما معنى كلمة «Throat» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 69,
+  "kind": "a",
+  "file": "en-body-a69",
+  "subject": "Lips",
+  "ar": "شفاه",
+  "q": "ما معنى كلمة «Lips» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 70,
+  "kind": "a",
+  "file": "en-body-a70",
+  "subject": "Spine",
+  "ar": "عمود فقري",
+  "q": "ما معنى كلمة «Spine» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 71,
+  "kind": "a",
+  "file": "en-body-a71",
+  "subject": "Kidney",
+  "ar": "كلية",
+  "q": "ما معنى كلمة «Kidney» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 72,
+  "kind": "a",
+  "file": "en-body-a72",
+  "subject": "Liver",
+  "ar": "كبد",
+  "q": "ما معنى كلمة «Liver» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 73,
+  "kind": "a",
+  "file": "en-body-a73",
+  "subject": "Stomachache",
+  "ar": "ألم في المعدة",
+  "q": "ما معنى كلمة «Stomachache» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 74,
+  "kind": "a",
+  "file": "en-body-a74",
+  "subject": "Headache",
+  "ar": "صداع",
+  "q": "ما معنى كلمة «Headache» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 75,
+  "kind": "a",
+  "file": "en-body-a75",
+  "subject": "Fever",
+  "ar": "حمّى",
+  "q": "ما معنى كلمة «Fever» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 76,
+  "kind": "a",
+  "file": "en-body-a76",
+  "subject": "Cough",
+  "ar": "سعال",
+  "q": "ما معنى كلمة «Cough» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 77,
+  "kind": "a",
+  "file": "en-body-a77",
+  "subject": "Cold",
+  "ar": "زكام",
+  "q": "ما معنى كلمة «Cold» بالعربي؟"
+ },
+ {
+  "cat": "en-body",
+  "i": 78,
+  "kind": "a",
+  "file": "en-body-a78",
+  "subject": "Allergy",
+  "ar": "حساسية",
+  "q": "ما معنى كلمة «Allergy» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 53,
+  "kind": "a",
+  "file": "en-nature-a53",
+  "subject": "Sky",
+  "ar": "سماء",
+  "q": "ما معنى كلمة «Sky» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 54,
+  "kind": "a",
+  "file": "en-nature-a54",
+  "subject": "Cloudy",
+  "ar": "غائم",
+  "q": "ما معنى كلمة «Cloudy» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 55,
+  "kind": "a",
+  "file": "en-nature-a55",
+  "subject": "Sunny",
+  "ar": "مشمس",
+  "q": "ما معنى كلمة «Sunny» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 56,
+  "kind": "a",
+  "file": "en-nature-a56",
+  "subject": "Rainy",
+  "ar": "ممطر",
+  "q": "ما معنى كلمة «Rainy» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 57,
+  "kind": "a",
+  "file": "en-nature-a57",
+  "subject": "Windy",
+  "ar": "عاصف (فيه رياح قوية)",
+  "q": "ما معنى كلمة «Windy» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 58,
+  "kind": "a",
+  "file": "en-nature-a58",
+  "subject": "Foggy",
+  "ar": "ضبابي",
+  "q": "ما معنى كلمة «Foggy» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 59,
+  "kind": "a",
+  "file": "en-nature-a59",
+  "subject": "Humid",
+  "ar": "رطب",
+  "q": "ما معنى كلمة «Humid» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 60,
+  "kind": "a",
+  "file": "en-nature-a60",
+  "subject": "Dry",
+  "ar": "جاف",
+  "q": "ما معنى كلمة «Dry» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 61,
+  "kind": "a",
+  "file": "en-nature-a61",
+  "subject": "Hot",
+  "ar": "حارّ",
+  "q": "ما معنى كلمة «Hot» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 62,
+  "kind": "a",
+  "file": "en-nature-a62",
+  "subject": "Freezing",
+  "ar": "متجمّد",
+  "q": "ما معنى كلمة «Freezing» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 63,
+  "kind": "a",
+  "file": "en-nature-a63",
+  "subject": "Forecast",
+  "ar": "توقعات الطقس",
+  "q": "ما معنى كلمة «Forecast» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 64,
+  "kind": "a",
+  "file": "en-nature-a64",
+  "subject": "Temperature",
+  "ar": "درجة الحرارة",
+  "q": "ما معنى كلمة «Temperature» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 65,
+  "kind": "a",
+  "file": "en-nature-a65",
+  "subject": "Flood",
+  "ar": "فيضان",
+  "q": "ما معنى كلمة «Flood» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 66,
+  "kind": "a",
+  "file": "en-nature-a66",
+  "subject": "Drought",
+  "ar": "جفاف",
+  "q": "ما معنى كلمة «Drought» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 67,
+  "kind": "a",
+  "file": "en-nature-a67",
+  "subject": "Earthquake",
+  "ar": "زلزال",
+  "q": "ما معنى كلمة «Earthquake» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 68,
+  "kind": "a",
+  "file": "en-nature-a68",
+  "subject": "Wildfire",
+  "ar": "حريق غابات",
+  "q": "ما معنى كلمة «Wildfire» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 69,
+  "kind": "a",
+  "file": "en-nature-a69",
+  "subject": "Valley",
+  "ar": "وادي",
+  "q": "ما معنى كلمة «Valley» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 70,
+  "kind": "a",
+  "file": "en-nature-a70",
+  "subject": "Cave",
+  "ar": "كهف",
+  "q": "ما معنى كلمة «Cave» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 71,
+  "kind": "a",
+  "file": "en-nature-a71",
+  "subject": "River",
+  "ar": "نهر",
+  "q": "ما معنى كلمة «River» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 72,
+  "kind": "a",
+  "file": "en-nature-a72",
+  "subject": "Lake",
+  "ar": "بحيرة",
+  "q": "ما معنى كلمة «Lake» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 73,
+  "kind": "a",
+  "file": "en-nature-a73",
+  "subject": "Waterfall",
+  "ar": "شلّال",
+  "q": "ما معنى كلمة «Waterfall» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 74,
+  "kind": "a",
+  "file": "en-nature-a74",
+  "subject": "Cliff",
+  "ar": "جرف / منحدر صخري",
+  "q": "ما معنى كلمة «Cliff» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 75,
+  "kind": "a",
+  "file": "en-nature-a75",
+  "subject": "Oasis",
+  "ar": "واحة",
+  "q": "ما معنى كلمة «Oasis» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 76,
+  "kind": "a",
+  "file": "en-nature-a76",
+  "subject": "Dune",
+  "ar": "كثيب رملي",
+  "q": "ما معنى كلمة «Dune» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 77,
+  "kind": "a",
+  "file": "en-nature-a77",
+  "subject": "Coast",
+  "ar": "ساحل",
+  "q": "ما معنى كلمة «Coast» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 78,
+  "kind": "a",
+  "file": "en-nature-a78",
+  "subject": "Horizon",
+  "ar": "أفق",
+  "q": "ما معنى كلمة «Horizon» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 79,
+  "kind": "a",
+  "file": "en-nature-a79",
+  "subject": "Dew",
+  "ar": "ندى",
+  "q": "ما معنى كلمة «Dew» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 80,
+  "kind": "a",
+  "file": "en-nature-a80",
+  "subject": "Thunder",
+  "ar": "رعد",
+  "q": "ما معنى كلمة «Thunder» بالعربي؟"
+ },
+ {
+  "cat": "en-nature",
+  "i": 81,
+  "kind": "a",
+  "file": "en-nature-a81",
+  "subject": "Shade",
+  "ar": "ظل",
+  "q": "ما معنى كلمة «Shade» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 31,
+  "kind": "q",
+  "file": "en-sports-31",
+  "subject": "Skateboarding",
+  "ar": "Skateboarding (تزلّج بلوح)",
+  "q": "ما اسم هذه الرياضة أو الأداة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 43,
+  "kind": "q",
+  "file": "en-sports-43",
+  "subject": "Chess",
+  "ar": "Chess (شطرنج)",
+  "q": "ما اسم هذه الرياضة أو الأداة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 52,
+  "kind": "q",
+  "file": "en-sports-52",
+  "subject": "Goalkeeper",
+  "ar": "Goalkeeper (حارس مرمى)",
+  "q": "ما اسم هذه الرياضة أو الأداة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 53,
+  "kind": "q",
+  "file": "en-sports-53",
+  "subject": "Red card",
+  "ar": "Red card (بطاقة حمراء)",
+  "q": "ما اسم هذه الرياضة أو الأداة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 54,
+  "kind": "q",
+  "file": "en-sports-54",
+  "subject": "Yellow card",
+  "ar": "Yellow card (بطاقة صفراء)",
+  "q": "ما اسم هذه الرياضة أو الأداة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 55,
+  "kind": "a",
+  "file": "en-sports-a55",
+  "subject": "Whistle",
+  "ar": "صافرة",
+  "q": "ما معنى كلمة «Whistle» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 56,
+  "kind": "a",
+  "file": "en-sports-a56",
+  "subject": "Coach",
+  "ar": "مدرب",
+  "q": "ما معنى كلمة «Coach» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 57,
+  "kind": "a",
+  "file": "en-sports-a57",
+  "subject": "Team",
+  "ar": "فريق",
+  "q": "ما معنى كلمة «Team» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 58,
+  "kind": "a",
+  "file": "en-sports-a58",
+  "subject": "Player",
+  "ar": "لاعب",
+  "q": "ما معنى كلمة «Player» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 59,
+  "kind": "a",
+  "file": "en-sports-a59",
+  "subject": "Fans",
+  "ar": "مشجعون",
+  "q": "ما معنى كلمة «Fans» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 60,
+  "kind": "a",
+  "file": "en-sports-a60",
+  "subject": "Draw (Tie)",
+  "ar": "تعادل",
+  "q": "ما معنى كلمة «Draw (Tie)» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 61,
+  "kind": "a",
+  "file": "en-sports-a61",
+  "subject": "Match",
+  "ar": "مباراة",
+  "q": "ما معنى كلمة «Match» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 62,
+  "kind": "a",
+  "file": "en-sports-a62",
+  "subject": "Score",
+  "ar": "نتيجة / تسجيل هدف",
+  "q": "ما معنى كلمة «Score» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 63,
+  "kind": "a",
+  "file": "en-sports-a63",
+  "subject": "Penalty",
+  "ar": "ضربة جزاء",
+  "q": "ما معنى كلمة «Penalty» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 64,
+  "kind": "a",
+  "file": "en-sports-a64",
+  "subject": "Offside",
+  "ar": "تسلّل",
+  "q": "ما معنى كلمة «Offside» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 65,
+  "kind": "a",
+  "file": "en-sports-a65",
+  "subject": "Corner kick",
+  "ar": "ركلة ركنية",
+  "q": "ما معنى كلمة «Corner kick» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 66,
+  "kind": "a",
+  "file": "en-sports-a66",
+  "subject": "Substitute",
+  "ar": "لاعب بديل",
+  "q": "ما معنى كلمة «Substitute» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 67,
+  "kind": "a",
+  "file": "en-sports-a67",
+  "subject": "Tournament",
+  "ar": "بطولة",
+  "q": "ما معنى كلمة «Tournament» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 68,
+  "kind": "a",
+  "file": "en-sports-a68",
+  "subject": "Champion",
+  "ar": "بطل",
+  "q": "ما معنى كلمة «Champion» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 69,
+  "kind": "a",
+  "file": "en-sports-a69",
+  "subject": "Opponent",
+  "ar": "منافس",
+  "q": "ما معنى كلمة «Opponent» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 70,
+  "kind": "a",
+  "file": "en-sports-a70",
+  "subject": "Defender",
+  "ar": "مدافع",
+  "q": "ما معنى كلمة «Defender» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 71,
+  "kind": "a",
+  "file": "en-sports-a71",
+  "subject": "Striker",
+  "ar": "مهاجم",
+  "q": "ما معنى كلمة «Striker» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 72,
+  "kind": "a",
+  "file": "en-sports-a72",
+  "subject": "Midfielder",
+  "ar": "لاعب وسط",
+  "q": "ما معنى كلمة «Midfielder» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 73,
+  "kind": "a",
+  "file": "en-sports-a73",
+  "subject": "Warm-up",
+  "ar": "إحماء",
+  "q": "ما معنى كلمة «Warm-up» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 74,
+  "kind": "a",
+  "file": "en-sports-a74",
+  "subject": "Stretching",
+  "ar": "تمارين الإطالة (تمديد العضلات)",
+  "q": "ما معنى كلمة «Stretching» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 75,
+  "kind": "a",
+  "file": "en-sports-a75",
+  "subject": "Marathon",
+  "ar": "ماراثون",
+  "q": "ما معنى كلمة «Marathon» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 76,
+  "kind": "a",
+  "file": "en-sports-a76",
+  "subject": "Sprint",
+  "ar": "ركض سريع",
+  "q": "ما معنى كلمة «Sprint» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 77,
+  "kind": "a",
+  "file": "en-sports-a77",
+  "subject": "Hurdles",
+  "ar": "حواجز (سباق)",
+  "q": "ما معنى كلمة «Hurdles» بالعربي؟"
+ },
+ {
+  "cat": "en-sports",
+  "i": 78,
+  "kind": "a",
+  "file": "en-sports-a78",
+  "subject": "Relay",
+  "ar": "سباق تتابع",
+  "q": "ما معنى كلمة «Relay» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 6,
+  "kind": "q",
+  "file": "en-places-6",
+  "subject": "University",
+  "ar": "University (جامعة)",
+  "q": "ما اسم هذا المكان بالإنجليزي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 8,
+  "kind": "q",
+  "file": "en-places-8",
+  "subject": "Pharmacy",
+  "ar": "Pharmacy (صيدلية)",
+  "q": "ما اسم هذا المكان بالإنجليزي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 33,
+  "kind": "q",
+  "file": "en-places-33",
+  "subject": "Airport",
+  "ar": "Airport (مطار)",
+  "q": "ما اسم هذا المكان بالإنجليزي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 40,
+  "kind": "q",
+  "file": "en-places-40",
+  "subject": "Restaurant",
+  "ar": "Restaurant (مطعم)",
+  "q": "ما اسم هذا المكان بالإنجليزي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 41,
+  "kind": "q",
+  "file": "en-places-41",
+  "subject": "Cafe",
+  "ar": "Cafe (مقهى)",
+  "q": "ما اسم هذا المكان بالإنجليزي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 42,
+  "kind": "q",
+  "file": "en-places-42",
+  "subject": "Cinema",
+  "ar": "Cinema (Movie theater) (سينما)",
+  "q": "ما اسم هذا المكان بالإنجليزي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 43,
+  "kind": "q",
+  "file": "en-places-43",
+  "subject": "Library",
+  "ar": "Library (مكتبة)",
+  "q": "ما اسم هذا المكان بالإنجليزي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 44,
+  "kind": "q",
+  "file": "en-places-44",
+  "subject": "Courthouse",
+  "ar": "Courthouse (محكمة)",
+  "q": "ما اسم هذا المكان بالإنجليزي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 46,
+  "kind": "a",
+  "file": "en-places-a46",
+  "subject": "Kitchen",
+  "ar": "مطبخ",
+  "q": "ما معنى كلمة «Kitchen» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 47,
+  "kind": "a",
+  "file": "en-places-a47",
+  "subject": "Bedroom",
+  "ar": "غرفة نوم",
+  "q": "ما معنى كلمة «Bedroom» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 48,
+  "kind": "a",
+  "file": "en-places-a48",
+  "subject": "Bathroom",
+  "ar": "حمّام",
+  "q": "ما معنى كلمة «Bathroom» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 49,
+  "kind": "a",
+  "file": "en-places-a49",
+  "subject": "Living room",
+  "ar": "غرفة معيشة",
+  "q": "ما معنى كلمة «Living room» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 50,
+  "kind": "a",
+  "file": "en-places-a50",
+  "subject": "Garage",
+  "ar": "مرآب",
+  "q": "ما معنى كلمة «Garage» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 51,
+  "kind": "a",
+  "file": "en-places-a51",
+  "subject": "Roof",
+  "ar": "سطح / سقف",
+  "q": "ما معنى كلمة «Roof» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 52,
+  "kind": "a",
+  "file": "en-places-a52",
+  "subject": "Basement",
+  "ar": "قبو",
+  "q": "ما معنى كلمة «Basement» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 53,
+  "kind": "a",
+  "file": "en-places-a53",
+  "subject": "Attic",
+  "ar": "علّية",
+  "q": "ما معنى كلمة «Attic» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 54,
+  "kind": "a",
+  "file": "en-places-a54",
+  "subject": "Balcony",
+  "ar": "شرفة",
+  "q": "ما معنى كلمة «Balcony» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 55,
+  "kind": "a",
+  "file": "en-places-a55",
+  "subject": "Stairs",
+  "ar": "درج",
+  "q": "ما معنى كلمة «Stairs» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 56,
+  "kind": "a",
+  "file": "en-places-a56",
+  "subject": "Elevator",
+  "ar": "مصعد",
+  "q": "ما معنى كلمة «Elevator (Lift)» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 57,
+  "kind": "a",
+  "file": "en-places-a57",
+  "subject": "Corridor",
+  "ar": "ممرّ",
+  "q": "ما معنى كلمة «Corridor» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 58,
+  "kind": "a",
+  "file": "en-places-a58",
+  "subject": "Entrance",
+  "ar": "مدخل",
+  "q": "ما معنى كلمة «Entrance» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 59,
+  "kind": "a",
+  "file": "en-places-a59",
+  "subject": "Exit",
+  "ar": "مخرج",
+  "q": "ما معنى كلمة «Exit» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 60,
+  "kind": "a",
+  "file": "en-places-a60",
+  "subject": "Gate",
+  "ar": "بوّابة",
+  "q": "ما معنى كلمة «Gate» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 61,
+  "kind": "a",
+  "file": "en-places-a61",
+  "subject": "Wall",
+  "ar": "جدار",
+  "q": "ما معنى كلمة «Wall» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 62,
+  "kind": "a",
+  "file": "en-places-a62",
+  "subject": "Floor",
+  "ar": "أرضية / طابق",
+  "q": "ما معنى كلمة «Floor» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 63,
+  "kind": "a",
+  "file": "en-places-a63",
+  "subject": "Ceiling",
+  "ar": "سقف",
+  "q": "ما معنى كلمة «Ceiling» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 64,
+  "kind": "a",
+  "file": "en-places-a64",
+  "subject": "Neighborhood",
+  "ar": "حي سكني",
+  "q": "ما معنى كلمة «Neighborhood» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 65,
+  "kind": "a",
+  "file": "en-places-a65",
+  "subject": "Village",
+  "ar": "قرية",
+  "q": "ما معنى كلمة «Village» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 66,
+  "kind": "a",
+  "file": "en-places-a66",
+  "subject": "Capital",
+  "ar": "عاصمة",
+  "q": "ما معنى كلمة «Capital» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 67,
+  "kind": "a",
+  "file": "en-places-a67",
+  "subject": "Supermarket",
+  "ar": "سوبرماركت",
+  "q": "ما معنى كلمة «Supermarket» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 68,
+  "kind": "a",
+  "file": "en-places-a68",
+  "subject": "Bakery",
+  "ar": "مخبز",
+  "q": "ما معنى كلمة «Bakery» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 69,
+  "kind": "a",
+  "file": "en-places-a69",
+  "subject": "Butcher's shop",
+  "ar": "محل جزارة",
+  "q": "ما معنى كلمة «Butcher's shop» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 70,
+  "kind": "a",
+  "file": "en-places-a70",
+  "subject": "Market",
+  "ar": "سوق",
+  "q": "ما معنى كلمة «Market» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 71,
+  "kind": "a",
+  "file": "en-places-a71",
+  "subject": "Gym",
+  "ar": "نادي رياضي",
+  "q": "ما معنى كلمة «Gym» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 72,
+  "kind": "a",
+  "file": "en-places-a72",
+  "subject": "Prison",
+  "ar": "سجن",
+  "q": "ما معنى كلمة «Prison» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 73,
+  "kind": "a",
+  "file": "en-places-a73",
+  "subject": "Embassy",
+  "ar": "سفارة",
+  "q": "ما معنى كلمة «Embassy» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 74,
+  "kind": "a",
+  "file": "en-places-a74",
+  "subject": "Customs",
+  "ar": "الجمارك",
+  "q": "ما معنى كلمة «Customs» بالعربي؟"
+ },
+ {
+  "cat": "en-places",
+  "i": 75,
+  "kind": "a",
+  "file": "en-places-a75",
+  "subject": "Lighthouse",
+  "ar": "منارة",
+  "q": "ما معنى كلمة «Lighthouse» بالعربي؟"
+ },
+ {
+  "cat": "en-feelings",
+  "i": 55,
+  "kind": "a",
+  "file": "en-feelings-a55",
+  "subject": "Proud",
+  "ar": "فخور",
+  "q": "ما معنى كلمة «Proud» بالعربي؟"
+ },
+ {
+  "cat": "en-feelings",
+  "i": 56,
+  "kind": "a",
+  "file": "en-feelings-a56",
+  "subject": "Jealous",
+  "ar": "غيور",
+  "q": "ما معنى كلمة «Jealous» بالعربي؟"
+ },
+ {
+  "cat": "en-feelings",
+  "i": 57,
+  "kind": "a",
+  "file": "en-feelings-a57",
+  "subject": "Lonely",
+  "ar": "وحيد",
+  "q": "ما معنى كلمة «Lonely» بالعربي؟"
+ },
+ {
+  "cat": "en-feelings",
+  "i": 58,
+  "kind": "a",
+  "file": "en-feelings-a58",
+  "subject": "Excited",
+  "ar": "متحمّس",
+  "q": "ما معنى كلمة «Excited» بالعربي؟"
+ },
+ {
+  "cat": "en-feelings",
+  "i": 59,
+  "kind": "a",
+  "file": "en-feelings-a59",
+  "subject": "Confused",
+  "ar": "محتار",
+  "q": "ما معنى كلمة «Confused» بالعربي؟"
+ },
+ {
+  "cat": "en-feelings",
+  "i": 60,
+  "kind": "a",
+  "file": "en-feelings-a60",
+  "subject": "Curious",
+  "ar": "فضولي",
+  "q": "ما معنى كلمة «Curious» بالعربي؟"
+ },
+ {
+  "cat": "en-feelings",
+  "i": 61,
+  "kind": "a",
+  "file": "en-feelings-a61",
+  "subject": "Grateful",
+  "ar": "ممتن",
+  "q": "ما معنى كلمة «Grateful» بالعربي؟"
+ },
+ {
+  "cat": "en-feelings",
+  "i": 62,
+  "kind": "a",
+  "file": "en-feelings-a62",
+  "subject": "Guilty",
+  "ar": "مذنب (يشعر بالذنب)",
+  "q": "ما معنى كلمة «Guilty» بالعربي؟"
+ },
+ {
+  "cat": "en-feelings",
+  "i": 63,
+  "kind": "a",
+  "file": "en-feelings-a63",
+  "subject": "Ashamed",
+  "ar": "خجلان (يشعر بالعار)",
+  "q": "ما معنى كلمة «Ashamed» بالعربي؟"
+ },
+ {
+  "cat": "en-feelings",
+  "i": 64,
+  "kind": "a",
+  "file": "en-feelings-a64",
+  "subject": "Shy",
+  "ar": "خجول",
+  "q": "ما معنى كلمة «Shy» بالعربي؟"
+ },
+ {
+  "cat": "en-feelings",
+  "i": 65,
+  "kind": "a",
+  "file": "en-feelings-a65",
+  "subject": "Brave",
+  "ar": "شجاع",
+  "q": "ما معنى كلمة «Brave» بالعربي؟"
+ },
+ {
+  "cat": "en-feelings",
+  "i": 66,
+  "kind": "a",
+  "file": "en-feelings-a66",
+  "subject": "Hopeful",
+  "ar": "متفائل (عنده أمل)",
+  "q": "ما معنى كلمة «Hopeful» بالعربي؟"
+ },
+ {
+  "cat": "en-feelings",
+  "i": 67,
+  "kind": "a",
+  "file": "en-feelings-a67",
+  "subject": "Relieved",
+  "ar": "مرتاح (تنفّس الصعداء)",
+  "q": "ما معنى كلمة «Relieved» بالعربي؟"
+ },
+ {
+  "cat": "en-feelings",
+  "i": 68,
+  "kind": "a",
+  "file": "en-feelings-a68",
+  "subject": "Stressed",
+  "ar": "متوتر (تحت ضغط)",
+  "q": "ما معنى كلمة «Stressed» بالعربي؟"
+ },
+ {
+  "cat": "en-feelings",
+  "i": 69,
+  "kind": "a",
+  "file": "en-feelings-a69",
+  "subject": "Cheerful",
+  "ar": "مبتهج",
+  "q": "ما معنى كلمة «Cheerful» بالعربي؟"
+ },
+ {
+  "cat": "en-feelings",
+  "i": 70,
+  "kind": "a",
+  "file": "en-feelings-a70",
+  "subject": "Furious",
+  "ar": "غاضب جداً",
+  "q": "ما معنى كلمة «Furious» بالعربي؟"
+ },
+ {
+  "cat": "en-feelings",
+  "i": 71,
+  "kind": "a",
+  "file": "en-feelings-a71",
+  "subject": "Calm",
+  "ar": "هادئ",
+  "q": "ما معنى كلمة «Calm» بالعربي؟"
+ },
+ {
+  "cat": "en-feelings",
+  "i": 72,
+  "kind": "a",
+  "file": "en-feelings-a72",
+  "subject": "Delighted",
+  "ar": "مسرور",
+  "q": "ما معنى كلمة «Delighted» بالعربي؟"
+ },
+ {
+  "cat": "en-feelings",
+  "i": 73,
+  "kind": "a",
+  "file": "en-feelings-a73",
+  "subject": "Terrified",
+  "ar": "مرعوب",
+  "q": "ما معنى كلمة «Terrified» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 0,
+  "kind": "q",
+  "file": "en-actions-0",
+  "subject": "Run",
+  "ar": "Run (يركض)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 1,
+  "kind": "q",
+  "file": "en-actions-1",
+  "subject": "Walk",
+  "ar": "Walk (يمشي)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 2,
+  "kind": "q",
+  "file": "en-actions-2",
+  "subject": "Stand",
+  "ar": "Stand (يقف)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 3,
+  "kind": "q",
+  "file": "en-actions-3",
+  "subject": "Sleep",
+  "ar": "Sleep (Lie in bed) (ينام)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 4,
+  "kind": "q",
+  "file": "en-actions-4",
+  "subject": "Sit",
+  "ar": "Sit (يجلس)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 5,
+  "kind": "q",
+  "file": "en-actions-5",
+  "subject": "Swim",
+  "ar": "Swim (يسبح)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 6,
+  "kind": "q",
+  "file": "en-actions-6",
+  "subject": "Ride a bike",
+  "ar": "Ride a bike (يركب دراجة)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 7,
+  "kind": "q",
+  "file": "en-actions-7",
+  "subject": "Lift weights",
+  "ar": "Lift weights (يرفع أثقال)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 8,
+  "kind": "q",
+  "file": "en-actions-8",
+  "subject": "Do a cartwheel",
+  "ar": "Do a cartwheel (يقوم بشقلبة)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 9,
+  "kind": "q",
+  "file": "en-actions-9",
+  "subject": "Climb",
+  "ar": "Climb (يتسلّق)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 10,
+  "kind": "q",
+  "file": "en-actions-10",
+  "subject": "Juggle",
+  "ar": "Juggle (يلعب بالكرات / خفّة يد)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 11,
+  "kind": "q",
+  "file": "en-actions-11",
+  "subject": "Meditate",
+  "ar": "Meditate (يتأمل)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 12,
+  "kind": "q",
+  "file": "en-actions-12",
+  "subject": "Bathe",
+  "ar": "Bathe (Take a bath) (يستحم)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 13,
+  "kind": "q",
+  "file": "en-actions-13",
+  "subject": "Brush teeth",
+  "ar": "Brush teeth (يفرش أسنانه)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 14,
+  "kind": "q",
+  "file": "en-actions-14",
+  "subject": "Eat",
+  "ar": "Eat (يأكل)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 15,
+  "kind": "q",
+  "file": "en-actions-15",
+  "subject": "Drink",
+  "ar": "Drink (يشرب)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 16,
+  "kind": "q",
+  "file": "en-actions-16",
+  "subject": "Cook",
+  "ar": "Cook (يطبخ)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 17,
+  "kind": "q",
+  "file": "en-actions-17",
+  "subject": "Read",
+  "ar": "Read (يقرأ)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 18,
+  "kind": "q",
+  "file": "en-actions-18",
+  "subject": "Write",
+  "ar": "Write (يكتب)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 19,
+  "kind": "q",
+  "file": "en-actions-19",
+  "subject": "Paint",
+  "ar": "Paint (يرسم/يلوّن)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 20,
+  "kind": "q",
+  "file": "en-actions-20",
+  "subject": "Sing",
+  "ar": "Sing (يغنّي)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 21,
+  "kind": "q",
+  "file": "en-actions-21",
+  "subject": "Play the piano",
+  "ar": "Play the piano (يعزف على البيانو)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 22,
+  "kind": "q",
+  "file": "en-actions-22",
+  "subject": "Play the guitar",
+  "ar": "Play the guitar (يعزف على الجيتار)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 23,
+  "kind": "q",
+  "file": "en-actions-23",
+  "subject": "Drum",
+  "ar": "Drum (يضرب الطبل)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 24,
+  "kind": "q",
+  "file": "en-actions-24",
+  "subject": "Call",
+  "ar": "Call (يتصل)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 25,
+  "kind": "q",
+  "file": "en-actions-25",
+  "subject": "Chat",
+  "ar": "Chat (Talk) (يتحدّث)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 26,
+  "kind": "q",
+  "file": "en-actions-26",
+  "subject": "Listen",
+  "ar": "Listen (يستمع)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 27,
+  "kind": "q",
+  "file": "en-actions-27",
+  "subject": "Look",
+  "ar": "Look (Watch) (ينظر)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 28,
+  "kind": "q",
+  "file": "en-actions-28",
+  "subject": "Search",
+  "ar": "Search (يبحث)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 29,
+  "kind": "q",
+  "file": "en-actions-29",
+  "subject": "Think",
+  "ar": "Think (يفكّر)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 30,
+  "kind": "q",
+  "file": "en-actions-30",
+  "subject": "Laugh",
+  "ar": "Laugh (يضحك)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 31,
+  "kind": "q",
+  "file": "en-actions-31",
+  "subject": "Cry",
+  "ar": "Cry (يبكي)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 32,
+  "kind": "q",
+  "file": "en-actions-32",
+  "subject": "Sigh",
+  "ar": "Sigh (يتنهّد)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 33,
+  "kind": "q",
+  "file": "en-actions-33",
+  "subject": "Sneeze",
+  "ar": "Sneeze (يعطس)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 34,
+  "kind": "q",
+  "file": "en-actions-34",
+  "subject": "Yawn",
+  "ar": "Yawn (يتثاءب)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 35,
+  "kind": "q",
+  "file": "en-actions-35",
+  "subject": "Shake hands",
+  "ar": "Shake hands (يصافح)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 36,
+  "kind": "q",
+  "file": "en-actions-36",
+  "subject": "Hug",
+  "ar": "Hug (يحتضن)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 37,
+  "kind": "q",
+  "file": "en-actions-37",
+  "subject": "Wave",
+  "ar": "Wave (يلوّح)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 38,
+  "kind": "q",
+  "file": "en-actions-38",
+  "subject": "Clap",
+  "ar": "Clap (يصفّق)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 39,
+  "kind": "q",
+  "file": "en-actions-39",
+  "subject": "Pray",
+  "ar": "Pray (Beg) (يدعو / يرجو)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 40,
+  "kind": "q",
+  "file": "en-actions-40",
+  "subject": "Agree",
+  "ar": "Agree (Like) (يوافق / يُعجب)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 41,
+  "kind": "q",
+  "file": "en-actions-41",
+  "subject": "Raise hand",
+  "ar": "Raise hand (يرفع يده)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 42,
+  "kind": "q",
+  "file": "en-actions-42",
+  "subject": "Shrug",
+  "ar": "Shrug (يهزّ كتفيه / لا أدري)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 43,
+  "kind": "q",
+  "file": "en-actions-43",
+  "subject": "Bow",
+  "ar": "Bow (ينحني)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 44,
+  "kind": "q",
+  "file": "en-actions-44",
+  "subject": "Snore",
+  "ar": "Snore (يشخر)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 45,
+  "kind": "q",
+  "file": "en-actions-45",
+  "subject": "Fish",
+  "ar": "Fish (يصطاد سمك)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 46,
+  "kind": "q",
+  "file": "en-actions-46",
+  "subject": "Shop",
+  "ar": "Shop (يتسوّق)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 47,
+  "kind": "q",
+  "file": "en-actions-47",
+  "subject": "Drive",
+  "ar": "Drive (يقود)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 48,
+  "kind": "q",
+  "file": "en-actions-48",
+  "subject": "Fly",
+  "ar": "Fly (يطير)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 49,
+  "kind": "q",
+  "file": "en-actions-49",
+  "subject": "Fix",
+  "ar": "Fix (يُصلح)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 50,
+  "kind": "q",
+  "file": "en-actions-50",
+  "subject": "Sweep",
+  "ar": "Sweep (يكنس)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 51,
+  "kind": "q",
+  "file": "en-actions-51",
+  "subject": "Wash",
+  "ar": "Wash (يغسل)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 52,
+  "kind": "q",
+  "file": "en-actions-52",
+  "subject": "Do laundry",
+  "ar": "Do laundry (يغسل الملابس)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 53,
+  "kind": "q",
+  "file": "en-actions-53",
+  "subject": "Throw away",
+  "ar": "Throw away (يرمي في القمامة)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 54,
+  "kind": "q",
+  "file": "en-actions-54",
+  "subject": "Pack",
+  "ar": "Pack (يعبّئ / يحزم)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 55,
+  "kind": "q",
+  "file": "en-actions-55",
+  "subject": "Give a gift",
+  "ar": "Give a gift (يُهدي)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 56,
+  "kind": "q",
+  "file": "en-actions-56",
+  "subject": "Take a photo",
+  "ar": "Take a photo (يلتقط صورة)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 57,
+  "kind": "q",
+  "file": "en-actions-57",
+  "subject": "Unlock",
+  "ar": "Unlock (يفتح القفل)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 58,
+  "kind": "q",
+  "file": "en-actions-58",
+  "subject": "Knock",
+  "ar": "Knock (يطرق الباب)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 59,
+  "kind": "q",
+  "file": "en-actions-59",
+  "subject": "Parachute",
+  "ar": "Parachute (يقفز بالمظلة)",
+  "q": "ما الفعل الذي يظهر في الصورة بالإنجليزي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 60,
+  "kind": "a",
+  "file": "en-actions-a60",
+  "subject": "Jump",
+  "ar": "يقفز",
+  "q": "ما معنى كلمة «Jump» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 61,
+  "kind": "a",
+  "file": "en-actions-a61",
+  "subject": "Catch",
+  "ar": "يمسك / يلتقط",
+  "q": "ما معنى كلمة «Catch» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 62,
+  "kind": "a",
+  "file": "en-actions-a62",
+  "subject": "Push",
+  "ar": "يدفع",
+  "q": "ما معنى كلمة «Push» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 63,
+  "kind": "a",
+  "file": "en-actions-a63",
+  "subject": "Pull",
+  "ar": "يسحب",
+  "q": "ما معنى كلمة «Pull» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 64,
+  "kind": "a",
+  "file": "en-actions-a64",
+  "subject": "Carry",
+  "ar": "يحمل",
+  "q": "ما معنى كلمة «Carry» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 65,
+  "kind": "a",
+  "file": "en-actions-a65",
+  "subject": "Build",
+  "ar": "يبني",
+  "q": "ما معنى كلمة «Build» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 66,
+  "kind": "a",
+  "file": "en-actions-a66",
+  "subject": "Break",
+  "ar": "يكسر",
+  "q": "ما معنى كلمة «Break» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 67,
+  "kind": "a",
+  "file": "en-actions-a67",
+  "subject": "Open",
+  "ar": "يفتح",
+  "q": "ما معنى كلمة «Open» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 68,
+  "kind": "a",
+  "file": "en-actions-a68",
+  "subject": "Close",
+  "ar": "يغلق",
+  "q": "ما معنى كلمة «Close» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 69,
+  "kind": "a",
+  "file": "en-actions-a69",
+  "subject": "Cut",
+  "ar": "يقطع",
+  "q": "ما معنى كلمة «Cut» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 70,
+  "kind": "a",
+  "file": "en-actions-a70",
+  "subject": "Hide",
+  "ar": "يختبئ",
+  "q": "ما معنى كلمة «Hide» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 71,
+  "kind": "a",
+  "file": "en-actions-a71",
+  "subject": "Seek",
+  "ar": "يبحث / يفتّش",
+  "q": "ما معنى كلمة «Seek» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 72,
+  "kind": "a",
+  "file": "en-actions-a72",
+  "subject": "Chase",
+  "ar": "يطارد",
+  "q": "ما معنى كلمة «Chase» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 73,
+  "kind": "a",
+  "file": "en-actions-a73",
+  "subject": "Escape",
+  "ar": "يهرب",
+  "q": "ما معنى كلمة «Escape» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 74,
+  "kind": "a",
+  "file": "en-actions-a74",
+  "subject": "Follow",
+  "ar": "يتبع",
+  "q": "ما معنى كلمة «Follow» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 75,
+  "kind": "a",
+  "file": "en-actions-a75",
+  "subject": "Lead",
+  "ar": "يقود (يتزعّم)",
+  "q": "ما معنى كلمة «Lead» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 76,
+  "kind": "a",
+  "file": "en-actions-a76",
+  "subject": "Wander",
+  "ar": "يتجوّل (بلا هدف)",
+  "q": "ما معنى كلمة «Wander» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 77,
+  "kind": "a",
+  "file": "en-actions-a77",
+  "subject": "Whisper",
+  "ar": "يهمس",
+  "q": "ما معنى كلمة «Whisper» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 78,
+  "kind": "a",
+  "file": "en-actions-a78",
+  "subject": "Shout",
+  "ar": "يصرخ",
+  "q": "ما معنى كلمة «Shout» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 79,
+  "kind": "a",
+  "file": "en-actions-a79",
+  "subject": "Mumble",
+  "ar": "يتمتم",
+  "q": "ما معنى كلمة «Mumble» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 80,
+  "kind": "a",
+  "file": "en-actions-a80",
+  "subject": "Stare",
+  "ar": "يحدّق",
+  "q": "ما معنى كلمة «Stare» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 81,
+  "kind": "a",
+  "file": "en-actions-a81",
+  "subject": "Glance",
+  "ar": "ينظر نظرة سريعة",
+  "q": "ما معنى كلمة «Glance» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 82,
+  "kind": "a",
+  "file": "en-actions-a82",
+  "subject": "Gather",
+  "ar": "يجمع",
+  "q": "ما معنى كلمة «Gather» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 83,
+  "kind": "a",
+  "file": "en-actions-a83",
+  "subject": "Squeeze",
+  "ar": "يعصر / يضغط",
+  "q": "ما معنى كلمة «Squeeze» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 84,
+  "kind": "a",
+  "file": "en-actions-a84",
+  "subject": "Pour",
+  "ar": "يصبّ",
+  "q": "ما معنى كلمة «Pour» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 85,
+  "kind": "a",
+  "file": "en-actions-a85",
+  "subject": "Stir",
+  "ar": "يحرّك (بالملعقة)",
+  "q": "ما معنى كلمة «Stir» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 86,
+  "kind": "a",
+  "file": "en-actions-a86",
+  "subject": "Chop",
+  "ar": "يقطّع (بالسكين)",
+  "q": "ما معنى كلمة «Chop» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 87,
+  "kind": "a",
+  "file": "en-actions-a87",
+  "subject": "Fold",
+  "ar": "يطوي",
+  "q": "ما معنى كلمة «Fold» بالعربي؟"
+ },
+ {
+  "cat": "en-actions",
+  "i": 88,
+  "kind": "a",
+  "file": "en-actions-a88",
+  "subject": "Wipe",
+  "ar": "يمسح",
+  "q": "ما معنى كلمة «Wipe» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 20,
+  "kind": "a",
+  "file": "en-colors-a20",
+  "subject": "Semicircle",
+  "ar": "نصف دائرة",
+  "q": "ما معنى كلمة «Semicircle» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 47,
+  "kind": "a",
+  "file": "en-colors-a47",
+  "subject": "Eleven",
+  "ar": "أحد عشر",
+  "q": "ما معنى كلمة «Eleven» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 48,
+  "kind": "a",
+  "file": "en-colors-a48",
+  "subject": "Twelve",
+  "ar": "اثنا عشر",
+  "q": "ما معنى كلمة «Twelve» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 49,
+  "kind": "a",
+  "file": "en-colors-a49",
+  "subject": "Thirteen",
+  "ar": "ثلاثة عشر",
+  "q": "ما معنى كلمة «Thirteen» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 50,
+  "kind": "a",
+  "file": "en-colors-a50",
+  "subject": "Fifteen",
+  "ar": "خمسة عشر",
+  "q": "ما معنى كلمة «Fifteen» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 51,
+  "kind": "a",
+  "file": "en-colors-a51",
+  "subject": "Twenty",
+  "ar": "عشرون",
+  "q": "ما معنى كلمة «Twenty» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 52,
+  "kind": "a",
+  "file": "en-colors-a52",
+  "subject": "Thirty",
+  "ar": "ثلاثون",
+  "q": "ما معنى كلمة «Thirty» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 53,
+  "kind": "a",
+  "file": "en-colors-a53",
+  "subject": "Forty",
+  "ar": "أربعون",
+  "q": "ما معنى كلمة «Forty» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 54,
+  "kind": "a",
+  "file": "en-colors-a54",
+  "subject": "Fifty",
+  "ar": "خمسون",
+  "q": "ما معنى كلمة «Fifty» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 55,
+  "kind": "a",
+  "file": "en-colors-a55",
+  "subject": "Eighty",
+  "ar": "ثمانون",
+  "q": "ما معنى كلمة «Eighty» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 56,
+  "kind": "a",
+  "file": "en-colors-a56",
+  "subject": "Ninety",
+  "ar": "تسعون",
+  "q": "ما معنى كلمة «Ninety» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 57,
+  "kind": "a",
+  "file": "en-colors-a57",
+  "subject": "Thousand",
+  "ar": "ألف",
+  "q": "ما معنى كلمة «Thousand» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 58,
+  "kind": "a",
+  "file": "en-colors-a58",
+  "subject": "Million",
+  "ar": "مليون",
+  "q": "ما معنى كلمة «Million» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 59,
+  "kind": "a",
+  "file": "en-colors-a59",
+  "subject": "Billion",
+  "ar": "مليار",
+  "q": "ما معنى كلمة «Billion» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 60,
+  "kind": "a",
+  "file": "en-colors-a60",
+  "subject": "Half",
+  "ar": "نصف",
+  "q": "ما معنى كلمة «Half» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 61,
+  "kind": "a",
+  "file": "en-colors-a61",
+  "subject": "Quarter",
+  "ar": "ربع",
+  "q": "ما معنى كلمة «Quarter» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 62,
+  "kind": "a",
+  "file": "en-colors-a62",
+  "subject": "Double",
+  "ar": "ضعف / مزدوج",
+  "q": "ما معنى كلمة «Double» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 63,
+  "kind": "a",
+  "file": "en-colors-a63",
+  "subject": "First",
+  "ar": "الأول",
+  "q": "ما معنى كلمة «First» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 64,
+  "kind": "a",
+  "file": "en-colors-a64",
+  "subject": "Second",
+  "ar": "الثاني",
+  "q": "ما معنى كلمة «Second» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 65,
+  "kind": "a",
+  "file": "en-colors-a65",
+  "subject": "Third",
+  "ar": "الثالث",
+  "q": "ما معنى كلمة «Third» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 66,
+  "kind": "a",
+  "file": "en-colors-a66",
+  "subject": "Fourth",
+  "ar": "الرابع",
+  "q": "ما معنى كلمة «Fourth» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 67,
+  "kind": "a",
+  "file": "en-colors-a67",
+  "subject": "Fifth",
+  "ar": "الخامس",
+  "q": "ما معنى كلمة «Fifth» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 68,
+  "kind": "a",
+  "file": "en-colors-a68",
+  "subject": "Tenth",
+  "ar": "العاشر",
+  "q": "ما معنى كلمة «Tenth» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 69,
+  "kind": "a",
+  "file": "en-colors-a69",
+  "subject": "Golden",
+  "ar": "ذهبي",
+  "q": "ما معنى كلمة «Golden» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 70,
+  "kind": "a",
+  "file": "en-colors-a70",
+  "subject": "Silver",
+  "ar": "فضّي",
+  "q": "ما معنى كلمة «Silver» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 71,
+  "kind": "a",
+  "file": "en-colors-a71",
+  "subject": "Maroon",
+  "ar": "عنّابي",
+  "q": "ما معنى كلمة «Maroon» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 72,
+  "kind": "a",
+  "file": "en-colors-a72",
+  "subject": "Turquoise",
+  "ar": "فيروزي",
+  "q": "ما معنى كلمة «Turquoise» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 73,
+  "kind": "a",
+  "file": "en-colors-a73",
+  "subject": "Beige",
+  "ar": "بيج / بنّي فاتح",
+  "q": "ما معنى كلمة «Beige» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 74,
+  "kind": "a",
+  "file": "en-colors-a74",
+  "subject": "Navy blue",
+  "ar": "أزرق كحلي",
+  "q": "ما معنى كلمة «Navy blue» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 75,
+  "kind": "a",
+  "file": "en-colors-a75",
+  "subject": "Violet",
+  "ar": "بنفسجي (فيوليت)",
+  "q": "ما معنى كلمة «Violet» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 76,
+  "kind": "a",
+  "file": "en-colors-a76",
+  "subject": "Crimson",
+  "ar": "قرمزي",
+  "q": "ما معنى كلمة «Crimson» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 77,
+  "kind": "a",
+  "file": "en-colors-a77",
+  "subject": "Rectangle",
+  "ar": "مستطيل",
+  "q": "ما معنى كلمة «Rectangle» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 78,
+  "kind": "a",
+  "file": "en-colors-a78",
+  "subject": "Oval",
+  "ar": "بيضاوي",
+  "q": "ما معنى كلمة «Oval» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 79,
+  "kind": "a",
+  "file": "en-colors-a79",
+  "subject": "Cube",
+  "ar": "مكعّب",
+  "q": "ما معنى كلمة «Cube» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 80,
+  "kind": "a",
+  "file": "en-colors-a80",
+  "subject": "Sphere",
+  "ar": "كرة (شكل)",
+  "q": "ما معنى كلمة «Sphere» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 81,
+  "kind": "a",
+  "file": "en-colors-a81",
+  "subject": "Cone",
+  "ar": "مخروط",
+  "q": "ما معنى كلمة «Cone» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 82,
+  "kind": "a",
+  "file": "en-colors-a82",
+  "subject": "Pyramid",
+  "ar": "هرم",
+  "q": "ما معنى كلمة «Pyramid» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 83,
+  "kind": "a",
+  "file": "en-colors-a83",
+  "subject": "Cylinder",
+  "ar": "أسطوانة",
+  "q": "ما معنى كلمة «Cylinder» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 84,
+  "kind": "a",
+  "file": "en-colors-a84",
+  "subject": "Pentagon",
+  "ar": "خماسي",
+  "q": "ما معنى كلمة «Pentagon» بالعربي؟"
+ },
+ {
+  "cat": "en-colors",
+  "i": 85,
+  "kind": "a",
+  "file": "en-colors-a85",
+  "subject": "Hexagon",
+  "ar": "سداسي",
+  "q": "ما معنى كلمة «Hexagon» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 0,
+  "kind": "q",
+  "file": "en-family-0",
+  "subject": "Family",
+  "ar": "Family (عائلة)",
+  "q": "ما اسم هذا بالإنجليزي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 11,
+  "kind": "q",
+  "file": "en-family-11",
+  "subject": "Parents with a daughter",
+  "ar": "Parents with a daughter (أب وأم وابنة)",
+  "q": "ما اسم هذا بالإنجليزي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 12,
+  "kind": "q",
+  "file": "en-family-12",
+  "subject": "Father and son",
+  "ar": "Father and son (أب وابنه)",
+  "q": "ما اسم هذا بالإنجليزي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 13,
+  "kind": "q",
+  "file": "en-family-13",
+  "subject": "Mother and daughter",
+  "ar": "Mother and daughter (أم وابنتها)",
+  "q": "ما اسم هذا بالإنجليزي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 14,
+  "kind": "q",
+  "file": "en-family-14",
+  "subject": "Wedding",
+  "ar": "Wedding (زفاف)",
+  "q": "ما اسم هذا بالإنجليزي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 33,
+  "kind": "a",
+  "file": "en-family-a33",
+  "subject": "Brother",
+  "ar": "أخ",
+  "q": "ما معنى كلمة «Brother» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 34,
+  "kind": "a",
+  "file": "en-family-a34",
+  "subject": "Sister",
+  "ar": "أخت",
+  "q": "ما معنى كلمة «Sister» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 35,
+  "kind": "a",
+  "file": "en-family-a35",
+  "subject": "Grandson",
+  "ar": "حفيد",
+  "q": "ما معنى كلمة «Grandson» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 36,
+  "kind": "a",
+  "file": "en-family-a36",
+  "subject": "Granddaughter",
+  "ar": "حفيدة",
+  "q": "ما معنى كلمة «Granddaughter» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 37,
+  "kind": "a",
+  "file": "en-family-a37",
+  "subject": "Uncle",
+  "ar": "عم / خال",
+  "q": "ما معنى كلمة «Uncle» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 38,
+  "kind": "a",
+  "file": "en-family-a38",
+  "subject": "Aunt",
+  "ar": "عمّة / خالة",
+  "q": "ما معنى كلمة «Aunt» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 39,
+  "kind": "a",
+  "file": "en-family-a39",
+  "subject": "Cousin",
+  "ar": "ابن أو بنت العم أو الخال",
+  "q": "ما معنى كلمة «Cousin» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 40,
+  "kind": "a",
+  "file": "en-family-a40",
+  "subject": "Nephew",
+  "ar": "ابن الأخ / الأخت",
+  "q": "ما معنى كلمة «Nephew» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 41,
+  "kind": "a",
+  "file": "en-family-a41",
+  "subject": "Niece",
+  "ar": "ابنة الأخ / الأخت",
+  "q": "ما معنى كلمة «Niece» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 42,
+  "kind": "a",
+  "file": "en-family-a42",
+  "subject": "Husband",
+  "ar": "زوج",
+  "q": "ما معنى كلمة «Husband» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 43,
+  "kind": "a",
+  "file": "en-family-a43",
+  "subject": "Wife",
+  "ar": "زوجة",
+  "q": "ما معنى كلمة «Wife» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 44,
+  "kind": "a",
+  "file": "en-family-a44",
+  "subject": "Father-in-law",
+  "ar": "حمو (والد الزوج/ة)",
+  "q": "ما معنى كلمة «Father-in-law» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 45,
+  "kind": "a",
+  "file": "en-family-a45",
+  "subject": "Mother-in-law",
+  "ar": "حماة (والدة الزوج/ة)",
+  "q": "ما معنى كلمة «Mother-in-law» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 46,
+  "kind": "a",
+  "file": "en-family-a46",
+  "subject": "Brother-in-law",
+  "ar": "نسيب / صهر",
+  "q": "ما معنى كلمة «Brother-in-law» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 47,
+  "kind": "a",
+  "file": "en-family-a47",
+  "subject": "Stepfather",
+  "ar": "زوج الأم",
+  "q": "ما معنى كلمة «Stepfather» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 48,
+  "kind": "a",
+  "file": "en-family-a48",
+  "subject": "Stepmother",
+  "ar": "زوجة الأب",
+  "q": "ما معنى كلمة «Stepmother» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 49,
+  "kind": "a",
+  "file": "en-family-a49",
+  "subject": "Twins",
+  "ar": "توأم",
+  "q": "ما معنى كلمة «Twins» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 50,
+  "kind": "a",
+  "file": "en-family-a50",
+  "subject": "Orphan",
+  "ar": "يتيم",
+  "q": "ما معنى كلمة «Orphan» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 51,
+  "kind": "a",
+  "file": "en-family-a51",
+  "subject": "Neighbor",
+  "ar": "جار",
+  "q": "ما معنى كلمة «Neighbor» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 52,
+  "kind": "a",
+  "file": "en-family-a52",
+  "subject": "Guest",
+  "ar": "ضيف",
+  "q": "ما معنى كلمة «Guest» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 53,
+  "kind": "a",
+  "file": "en-family-a53",
+  "subject": "Host",
+  "ar": "مضيف",
+  "q": "ما معنى كلمة «Host» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 54,
+  "kind": "a",
+  "file": "en-family-a54",
+  "subject": "Friend",
+  "ar": "صديق",
+  "q": "ما معنى كلمة «Friend» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 55,
+  "kind": "a",
+  "file": "en-family-a55",
+  "subject": "Stranger",
+  "ar": "غريب",
+  "q": "ما معنى كلمة «Stranger» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 56,
+  "kind": "a",
+  "file": "en-family-a56",
+  "subject": "Relatives",
+  "ar": "أقارب",
+  "q": "ما معنى كلمة «Relatives» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 57,
+  "kind": "a",
+  "file": "en-family-a57",
+  "subject": "Ancestors",
+  "ar": "أجداد (الأسلاف)",
+  "q": "ما معنى كلمة «Ancestors» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 58,
+  "kind": "a",
+  "file": "en-family-a58",
+  "subject": "Sibling",
+  "ar": "أخ أو أخت (شقيق)",
+  "q": "ما معنى كلمة «Sibling» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 59,
+  "kind": "a",
+  "file": "en-family-a59",
+  "subject": "Adult",
+  "ar": "بالغ",
+  "q": "ما معنى كلمة «Adult» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 60,
+  "kind": "a",
+  "file": "en-family-a60",
+  "subject": "Teenager",
+  "ar": "مراهق",
+  "q": "ما معنى كلمة «Teenager» بالعربي؟"
+ },
+ {
+  "cat": "en-family",
+  "i": 61,
+  "kind": "a",
+  "file": "en-family-a61",
+  "subject": "Toddler",
+  "ar": "طفل صغير يتعلّم المشي",
+  "q": "ما معنى كلمة «Toddler» بالعربي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 0,
+  "kind": "a",
+  "file": "en-opposites-a0",
+  "subject": "Hot",
+  "ar": "Cold (بارد)",
+  "q": "ما عكس كلمة «Hot» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 1,
+  "kind": "a",
+  "file": "en-opposites-a1",
+  "subject": "Big",
+  "ar": "Small (صغير)",
+  "q": "ما عكس كلمة «Big» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 2,
+  "kind": "a",
+  "file": "en-opposites-a2",
+  "subject": "Tall",
+  "ar": "Short (قصير)",
+  "q": "ما عكس كلمة «Tall» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 3,
+  "kind": "a",
+  "file": "en-opposites-a3",
+  "subject": "Fast",
+  "ar": "Slow (بطيء)",
+  "q": "ما عكس كلمة «Fast» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 4,
+  "kind": "a",
+  "file": "en-opposites-a4",
+  "subject": "Happy",
+  "ar": "Sad (حزين)",
+  "q": "ما عكس كلمة «Happy» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 5,
+  "kind": "a",
+  "file": "en-opposites-a5",
+  "subject": "Day",
+  "ar": "Night (ليل)",
+  "q": "ما عكس كلمة «Day» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 6,
+  "kind": "a",
+  "file": "en-opposites-a6",
+  "subject": "Old",
+  "ar": "Young (صغير في السن) — وتُقبل New (جديد)",
+  "q": "ما عكس كلمة «Old» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 7,
+  "kind": "a",
+  "file": "en-opposites-a7",
+  "subject": "Left",
+  "ar": "Right (يمين)",
+  "q": "ما عكس كلمة «Left» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 8,
+  "kind": "a",
+  "file": "en-opposites-a8",
+  "subject": "Open",
+  "ar": "Closed (مغلق)",
+  "q": "ما عكس كلمة «Open» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 9,
+  "kind": "a",
+  "file": "en-opposites-a9",
+  "subject": "Up",
+  "ar": "Down (أسفل)",
+  "q": "ما عكس كلمة «Up» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 10,
+  "kind": "a",
+  "file": "en-opposites-a10",
+  "subject": "Correct",
+  "ar": "Wrong (Incorrect) (خطأ)",
+  "q": "ما عكس كلمة «Correct» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 11,
+  "kind": "a",
+  "file": "en-opposites-a11",
+  "subject": "Easy",
+  "ar": "Difficult (صعب)",
+  "q": "ما عكس كلمة «Easy» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 12,
+  "kind": "a",
+  "file": "en-opposites-a12",
+  "subject": "Full",
+  "ar": "Empty (فارغ)",
+  "q": "ما عكس كلمة «Full» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 13,
+  "kind": "a",
+  "file": "en-opposites-a13",
+  "subject": "Clean",
+  "ar": "Dirty (وسخ)",
+  "q": "ما عكس كلمة «Clean» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 14,
+  "kind": "a",
+  "file": "en-opposites-a14",
+  "subject": "Heavy",
+  "ar": "Light (خفيف)",
+  "q": "ما عكس كلمة «Heavy» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 15,
+  "kind": "a",
+  "file": "en-opposites-a15",
+  "subject": "Hard",
+  "ar": "Soft (ليّن / ناعم) — وتُقبل Easy (سهل)",
+  "q": "ما عكس كلمة «Hard» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 16,
+  "kind": "a",
+  "file": "en-opposites-a16",
+  "subject": "Strong",
+  "ar": "Weak (ضعيف)",
+  "q": "ما عكس كلمة «Strong» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 17,
+  "kind": "a",
+  "file": "en-opposites-a17",
+  "subject": "Rich",
+  "ar": "Poor (فقير)",
+  "q": "ما عكس كلمة «Rich» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 18,
+  "kind": "a",
+  "file": "en-opposites-a18",
+  "subject": "Good",
+  "ar": "Bad (سيّئ)",
+  "q": "ما عكس كلمة «Good» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 19,
+  "kind": "a",
+  "file": "en-opposites-a19",
+  "subject": "Near",
+  "ar": "Far (بعيد)",
+  "q": "ما عكس كلمة «Near» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 20,
+  "kind": "a",
+  "file": "en-opposites-a20",
+  "subject": "Early",
+  "ar": "Late (متأخر)",
+  "q": "ما عكس كلمة «Early» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 21,
+  "kind": "a",
+  "file": "en-opposites-a21",
+  "subject": "Wet",
+  "ar": "Dry (جاف)",
+  "q": "ما عكس كلمة «Wet» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 22,
+  "kind": "a",
+  "file": "en-opposites-a22",
+  "subject": "Thick",
+  "ar": "Thin (رفيع / نحيف)",
+  "q": "ما عكس كلمة «Thick» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 23,
+  "kind": "a",
+  "file": "en-opposites-a23",
+  "subject": "Wide",
+  "ar": "Narrow (ضيّق)",
+  "q": "ما عكس كلمة «Wide» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 24,
+  "kind": "a",
+  "file": "en-opposites-a24",
+  "subject": "Deep",
+  "ar": "Shallow (ضحل)",
+  "q": "ما عكس كلمة «Deep» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 25,
+  "kind": "a",
+  "file": "en-opposites-a25",
+  "subject": "Brave",
+  "ar": "Cowardly (جبان)",
+  "q": "ما عكس كلمة «Brave» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 26,
+  "kind": "a",
+  "file": "en-opposites-a26",
+  "subject": "Generous",
+  "ar": "Stingy (بخيل)",
+  "q": "ما عكس كلمة «Generous» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 27,
+  "kind": "a",
+  "file": "en-opposites-a27",
+  "subject": "Polite",
+  "ar": "Rude (وقح)",
+  "q": "ما عكس كلمة «Polite» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 28,
+  "kind": "a",
+  "file": "en-opposites-a28",
+  "subject": "Smooth",
+  "ar": "Rough (خشن)",
+  "q": "ما عكس كلمة «Smooth» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 29,
+  "kind": "a",
+  "file": "en-opposites-a29",
+  "subject": "Sharp",
+  "ar": "Blunt (غير حادّ / كليل)",
+  "q": "ما عكس كلمة «Sharp» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 30,
+  "kind": "a",
+  "file": "en-opposites-a30",
+  "subject": "Bright",
+  "ar": "Dark (مظلم)",
+  "q": "ما عكس كلمة «Bright» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 31,
+  "kind": "a",
+  "file": "en-opposites-a31",
+  "subject": "Cheap",
+  "ar": "Expensive (غالٍ)",
+  "q": "ما عكس كلمة «Cheap» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 32,
+  "kind": "a",
+  "file": "en-opposites-a32",
+  "subject": "Noisy",
+  "ar": "Quiet (هادئ)",
+  "q": "ما عكس كلمة «Noisy» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 33,
+  "kind": "a",
+  "file": "en-opposites-a33",
+  "subject": "Busy",
+  "ar": "Free (متفرّغ / فاضي)",
+  "q": "ما عكس كلمة «Busy» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 34,
+  "kind": "a",
+  "file": "en-opposites-a34",
+  "subject": "Safe",
+  "ar": "Dangerous (خطير)",
+  "q": "ما عكس كلمة «Safe» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 35,
+  "kind": "a",
+  "file": "en-opposites-a35",
+  "subject": "Borrow",
+  "ar": "Lend (يُقرض)",
+  "q": "ما عكس كلمة «Borrow» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 36,
+  "kind": "a",
+  "file": "en-opposites-a36",
+  "subject": "Win",
+  "ar": "Lose (يخسر)",
+  "q": "ما عكس كلمة «Win» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 37,
+  "kind": "a",
+  "file": "en-opposites-a37",
+  "subject": "Remember",
+  "ar": "Forget (ينسى)",
+  "q": "ما عكس كلمة «Remember» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 38,
+  "kind": "a",
+  "file": "en-opposites-a38",
+  "subject": "Arrive",
+  "ar": "Depart (Leave) (يغادر)",
+  "q": "ما عكس كلمة «Arrive» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 39,
+  "kind": "a",
+  "file": "en-opposites-a39",
+  "subject": "Accept",
+  "ar": "Refuse (يرفض)",
+  "q": "ما عكس كلمة «Accept» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 40,
+  "kind": "a",
+  "file": "en-opposites-a40",
+  "subject": "Include",
+  "ar": "Exclude (يستبعد)",
+  "q": "ما عكس كلمة «Include» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 41,
+  "kind": "a",
+  "file": "en-opposites-a41",
+  "subject": "Increase",
+  "ar": "Decrease (ينقص / يقلّ)",
+  "q": "ما عكس كلمة «Increase» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 42,
+  "kind": "a",
+  "file": "en-opposites-a42",
+  "subject": "Victory",
+  "ar": "Defeat (هزيمة)",
+  "q": "ما عكس كلمة «Victory» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 43,
+  "kind": "a",
+  "file": "en-opposites-a43",
+  "subject": "Ancient",
+  "ar": "Modern (حديث)",
+  "q": "ما عكس كلمة «Ancient» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 44,
+  "kind": "a",
+  "file": "en-opposites-a44",
+  "subject": "Optimistic",
+  "ar": "Pessimistic (متشائم)",
+  "q": "ما عكس كلمة «Optimistic» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 45,
+  "kind": "a",
+  "file": "en-opposites-a45",
+  "subject": "Visible",
+  "ar": "Invisible (غير مرئي)",
+  "q": "ما عكس كلمة «Visible» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 46,
+  "kind": "a",
+  "file": "en-opposites-a46",
+  "subject": "Temporary",
+  "ar": "Permanent (دائم)",
+  "q": "ما عكس كلمة «Temporary» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 47,
+  "kind": "a",
+  "file": "en-opposites-a47",
+  "subject": "Guilty",
+  "ar": "Innocent (بريء)",
+  "q": "ما عكس كلمة «Guilty» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 48,
+  "kind": "a",
+  "file": "en-opposites-a48",
+  "subject": "Expand",
+  "ar": "Contract (Shrink) (ينكمش)",
+  "q": "ما عكس كلمة «Expand» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 49,
+  "kind": "a",
+  "file": "en-opposites-a49",
+  "subject": "Mature",
+  "ar": "Immature (غير ناضج)",
+  "q": "ما عكس كلمة «Mature» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 50,
+  "kind": "a",
+  "file": "en-opposites-a50",
+  "subject": "Rural",
+  "ar": "Urban (حضري / مدني)",
+  "q": "ما عكس كلمة «Rural» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 51,
+  "kind": "a",
+  "file": "en-opposites-a51",
+  "subject": "Selfish",
+  "ar": "Selfless (Generous) (غير أناني / كريم)",
+  "q": "ما عكس كلمة «Selfish» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 52,
+  "kind": "a",
+  "file": "en-opposites-a52",
+  "subject": "Always",
+  "ar": "Never (أبداً)",
+  "q": "ما عكس كلمة «Always» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 53,
+  "kind": "a",
+  "file": "en-opposites-a53",
+  "subject": "Before",
+  "ar": "After (بعد)",
+  "q": "ما عكس كلمة «Before» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 54,
+  "kind": "a",
+  "file": "en-opposites-a54",
+  "subject": "Inside",
+  "ar": "Outside (خارج)",
+  "q": "ما عكس كلمة «Inside» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 55,
+  "kind": "a",
+  "file": "en-opposites-a55",
+  "subject": "Buy",
+  "ar": "Sell (يبيع)",
+  "q": "ما عكس كلمة «Buy» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 56,
+  "kind": "a",
+  "file": "en-opposites-a56",
+  "subject": "Come",
+  "ar": "Go (يذهب)",
+  "q": "ما عكس كلمة «Come» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 57,
+  "kind": "a",
+  "file": "en-opposites-a57",
+  "subject": "Push",
+  "ar": "Pull (يسحب)",
+  "q": "ما عكس كلمة «Push» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 58,
+  "kind": "a",
+  "file": "en-opposites-a58",
+  "subject": "Love",
+  "ar": "Hate (يكره)",
+  "q": "ما عكس كلمة «Love» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 59,
+  "kind": "a",
+  "file": "en-opposites-a59",
+  "subject": "Laugh",
+  "ar": "Cry (يبكي)",
+  "q": "ما عكس كلمة «Laugh» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 60,
+  "kind": "a",
+  "file": "en-opposites-a60",
+  "subject": "Begin",
+  "ar": "End (Finish) (ينتهي)",
+  "q": "ما عكس كلمة «Begin» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 61,
+  "kind": "a",
+  "file": "en-opposites-a61",
+  "subject": "Ask",
+  "ar": "Answer (يجيب)",
+  "q": "ما عكس كلمة «Ask» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 62,
+  "kind": "a",
+  "file": "en-opposites-a62",
+  "subject": "Question",
+  "ar": "Answer (إجابة)",
+  "q": "ما عكس كلمة «Question» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 63,
+  "kind": "a",
+  "file": "en-opposites-a63",
+  "subject": "Peace",
+  "ar": "War (حرب)",
+  "q": "ما عكس كلمة «Peace» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 64,
+  "kind": "a",
+  "file": "en-opposites-a64",
+  "subject": "Friend",
+  "ar": "Enemy (عدو)",
+  "q": "ما عكس كلمة «Friend» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 65,
+  "kind": "a",
+  "file": "en-opposites-a65",
+  "subject": "Beautiful",
+  "ar": "Ugly (قبيح)",
+  "q": "ما عكس كلمة «Beautiful» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 66,
+  "kind": "a",
+  "file": "en-opposites-a66",
+  "subject": "Honest",
+  "ar": "Dishonest (غير أمين / كاذب)",
+  "q": "ما عكس كلمة «Honest» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 67,
+  "kind": "a",
+  "file": "en-opposites-a67",
+  "subject": "Possible",
+  "ar": "Impossible (مستحيل)",
+  "q": "ما عكس كلمة «Possible» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 68,
+  "kind": "a",
+  "file": "en-opposites-a68",
+  "subject": "Success",
+  "ar": "Failure (فشل)",
+  "q": "ما عكس كلمة «Success» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 69,
+  "kind": "a",
+  "file": "en-opposites-a69",
+  "subject": "Giant",
+  "ar": "Tiny (صغير جداً)",
+  "q": "ما عكس كلمة «Giant» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-opposites",
+  "i": 70,
+  "kind": "a",
+  "file": "en-opposites-a70",
+  "subject": "Beginning",
+  "ar": "End (Ending) (نهاية)",
+  "q": "ما عكس كلمة «Beginning» بالإنجليزي؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 0,
+  "kind": "a",
+  "file": "en-phrases-a0",
+  "subject": "Hello",
+  "ar": "مرحباً",
+  "q": "ما معنى العبارة «Hello»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 1,
+  "kind": "a",
+  "file": "en-phrases-a1",
+  "subject": "Good morning",
+  "ar": "صباح الخير",
+  "q": "ما معنى العبارة «Good morning»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 2,
+  "kind": "a",
+  "file": "en-phrases-a2",
+  "subject": "Good evening",
+  "ar": "مساء الخير",
+  "q": "ما معنى العبارة «Good evening»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 3,
+  "kind": "a",
+  "file": "en-phrases-a3",
+  "subject": "Good night",
+  "ar": "تصبح على خير",
+  "q": "ما معنى العبارة «Good night»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 4,
+  "kind": "a",
+  "file": "en-phrases-a4",
+  "subject": "Goodbye",
+  "ar": "مع السلامة",
+  "q": "ما معنى العبارة «Goodbye»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 5,
+  "kind": "a",
+  "file": "en-phrases-a5",
+  "subject": "See you later",
+  "ar": "أراك لاحقاً",
+  "q": "ما معنى العبارة «See you later»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 6,
+  "kind": "a",
+  "file": "en-phrases-a6",
+  "subject": "How are you?",
+  "ar": "كيف حالك؟",
+  "q": "ما معنى العبارة «How are you?»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 7,
+  "kind": "a",
+  "file": "en-phrases-a7",
+  "subject": "I'm fine, thank you",
+  "ar": "أنا بخير، شكراً لك",
+  "q": "ما معنى العبارة «I'm fine, thank you»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 8,
+  "kind": "a",
+  "file": "en-phrases-a8",
+  "subject": "What's your name?",
+  "ar": "ما اسمك؟",
+  "q": "ما معنى العبارة «What's your name?»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 9,
+  "kind": "a",
+  "file": "en-phrases-a9",
+  "subject": "My name is Ahmed",
+  "ar": "اسمي أحمد",
+  "q": "ما معنى العبارة «My name is Ahmed»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 10,
+  "kind": "a",
+  "file": "en-phrases-a10",
+  "subject": "Nice to meet you",
+  "ar": "تشرفنا / سعدت بلقائك",
+  "q": "ما معنى العبارة «Nice to meet you»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 11,
+  "kind": "a",
+  "file": "en-phrases-a11",
+  "subject": "Thank you very much",
+  "ar": "شكراً جزيلاً",
+  "q": "ما معنى العبارة «Thank you very much»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 12,
+  "kind": "a",
+  "file": "en-phrases-a12",
+  "subject": "You're welcome",
+  "ar": "عفواً / على الرحب والسعة",
+  "q": "ما معنى العبارة «You're welcome»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 13,
+  "kind": "a",
+  "file": "en-phrases-a13",
+  "subject": "Please",
+  "ar": "من فضلك",
+  "q": "ما معنى العبارة «Please»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 14,
+  "kind": "a",
+  "file": "en-phrases-a14",
+  "subject": "Sorry",
+  "ar": "آسف",
+  "q": "ما معنى العبارة «Sorry»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 15,
+  "kind": "a",
+  "file": "en-phrases-a15",
+  "subject": "Excuse me",
+  "ar": "لو سمحت / عن إذنك",
+  "q": "ما معنى العبارة «Excuse me»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 16,
+  "kind": "a",
+  "file": "en-phrases-a16",
+  "subject": "I don't understand",
+  "ar": "أنا لا أفهم",
+  "q": "ما معنى العبارة «I don't understand»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 17,
+  "kind": "a",
+  "file": "en-phrases-a17",
+  "subject": "Can you help me?",
+  "ar": "هل تستطيع مساعدتي؟",
+  "q": "ما معنى العبارة «Can you help me?»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 18,
+  "kind": "a",
+  "file": "en-phrases-a18",
+  "subject": "Where is the bathroom?",
+  "ar": "أين دورة المياه؟",
+  "q": "ما معنى العبارة «Where is the bathroom?»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 19,
+  "kind": "a",
+  "file": "en-phrases-a19",
+  "subject": "How much is this?",
+  "ar": "بكم هذا؟",
+  "q": "ما معنى العبارة «How much is this?»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 20,
+  "kind": "a",
+  "file": "en-phrases-a20",
+  "subject": "I'm hungry",
+  "ar": "أنا جائع",
+  "q": "ما معنى العبارة «I'm hungry»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 21,
+  "kind": "a",
+  "file": "en-phrases-a21",
+  "subject": "I'm thirsty",
+  "ar": "أنا عطشان",
+  "q": "ما معنى العبارة «I'm thirsty»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 22,
+  "kind": "a",
+  "file": "en-phrases-a22",
+  "subject": "I'm tired",
+  "ar": "أنا متعب",
+  "q": "ما معنى العبارة «I'm tired»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 23,
+  "kind": "a",
+  "file": "en-phrases-a23",
+  "subject": "I love you",
+  "ar": "أنا أحبك",
+  "q": "ما معنى العبارة «I love you»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 24,
+  "kind": "a",
+  "file": "en-phrases-a24",
+  "subject": "Happy birthday",
+  "ar": "عيد ميلاد سعيد",
+  "q": "ما معنى العبارة «Happy birthday»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 25,
+  "kind": "a",
+  "file": "en-phrases-a25",
+  "subject": "Congratulations",
+  "ar": "مبروك / تهانينا",
+  "q": "ما معنى العبارة «Congratulations»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 26,
+  "kind": "a",
+  "file": "en-phrases-a26",
+  "subject": "Good luck",
+  "ar": "بالتوفيق",
+  "q": "ما معنى العبارة «Good luck»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 27,
+  "kind": "a",
+  "file": "en-phrases-a27",
+  "subject": "Welcome",
+  "ar": "أهلاً وسهلاً",
+  "q": "ما معنى العبارة «Welcome»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 28,
+  "kind": "a",
+  "file": "en-phrases-a28",
+  "subject": "Take care",
+  "ar": "اعتنِ بنفسك",
+  "q": "ما معنى العبارة «Take care»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 29,
+  "kind": "a",
+  "file": "en-phrases-a29",
+  "subject": "Have a nice day",
+  "ar": "أتمنى لك يوماً سعيداً",
+  "q": "ما معنى العبارة «Have a nice day»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 30,
+  "kind": "a",
+  "file": "en-phrases-a30",
+  "subject": "Where are you from?",
+  "ar": "من أين أنت؟",
+  "q": "ما معنى العبارة «Where are you from?»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 31,
+  "kind": "a",
+  "file": "en-phrases-a31",
+  "subject": "I'm from Oman",
+  "ar": "أنا من عُمان",
+  "q": "ما معنى العبارة «I'm from Oman»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 32,
+  "kind": "a",
+  "file": "en-phrases-a32",
+  "subject": "Do you speak Arabic?",
+  "ar": "هل تتكلم العربية؟",
+  "q": "ما معنى العبارة «Do you speak Arabic?»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 33,
+  "kind": "a",
+  "file": "en-phrases-a33",
+  "subject": "Could you repeat that?",
+  "ar": "هل يمكنك أن تعيد ما قلت؟",
+  "q": "ما معنى العبارة «Could you repeat that?»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 34,
+  "kind": "a",
+  "file": "en-phrases-a34",
+  "subject": "Speak more slowly, please",
+  "ar": "تكلّم ببطء من فضلك",
+  "q": "ما معنى العبارة «Speak more slowly, please»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 35,
+  "kind": "a",
+  "file": "en-phrases-a35",
+  "subject": "I'm lost",
+  "ar": "أنا تائه",
+  "q": "ما معنى العبارة «I'm lost»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 36,
+  "kind": "a",
+  "file": "en-phrases-a36",
+  "subject": "Call the police",
+  "ar": "اتصل بالشرطة",
+  "q": "ما معنى العبارة «Call the police»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 37,
+  "kind": "a",
+  "file": "en-phrases-a37",
+  "subject": "I need a doctor",
+  "ar": "أحتاج إلى طبيب",
+  "q": "ما معنى العبارة «I need a doctor»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 38,
+  "kind": "a",
+  "file": "en-phrases-a38",
+  "subject": "What time is it?",
+  "ar": "كم الساعة؟",
+  "q": "ما معنى العبارة «What time is it?»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 39,
+  "kind": "a",
+  "file": "en-phrases-a39",
+  "subject": "What does this mean?",
+  "ar": "ماذا يعني هذا؟",
+  "q": "ما معنى العبارة «What does this mean?»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 40,
+  "kind": "a",
+  "file": "en-phrases-a40",
+  "subject": "I'm looking for a hotel",
+  "ar": "أبحث عن فندق",
+  "q": "ما معنى العبارة «I'm looking for a hotel»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 41,
+  "kind": "a",
+  "file": "en-phrases-a41",
+  "subject": "Can I have the bill, please?",
+  "ar": "هل أستطيع الحصول على الفاتورة؟",
+  "q": "ما معنى العبارة «Can I have the bill, please?»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 42,
+  "kind": "a",
+  "file": "en-phrases-a42",
+  "subject": "I would like a coffee",
+  "ar": "أودّ أن أطلب قهوة",
+  "q": "ما معنى العبارة «I would like a coffee»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 43,
+  "kind": "a",
+  "file": "en-phrases-a43",
+  "subject": "Table for two, please",
+  "ar": "طاولة لشخصين من فضلك",
+  "q": "ما معنى العبارة «Table for two, please»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 44,
+  "kind": "a",
+  "file": "en-phrases-a44",
+  "subject": "Is this seat taken?",
+  "ar": "هل هذا المقعد محجوز؟",
+  "q": "ما معنى العبارة «Is this seat taken?»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 45,
+  "kind": "a",
+  "file": "en-phrases-a45",
+  "subject": "How do I get to the airport?",
+  "ar": "كيف أصل إلى المطار؟",
+  "q": "ما معنى العبارة «How do I get to the airport?»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 46,
+  "kind": "a",
+  "file": "en-phrases-a46",
+  "subject": "Turn left",
+  "ar": "انعطف يساراً",
+  "q": "ما معنى العبارة «Turn left»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 47,
+  "kind": "a",
+  "file": "en-phrases-a47",
+  "subject": "Go straight ahead",
+  "ar": "امشِ إلى الأمام مباشرة",
+  "q": "ما معنى العبارة «Go straight ahead»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 48,
+  "kind": "a",
+  "file": "en-phrases-a48",
+  "subject": "It's on your right",
+  "ar": "إنه على يمينك",
+  "q": "ما معنى العبارة «It's on your right»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 49,
+  "kind": "a",
+  "file": "en-phrases-a49",
+  "subject": "I have a reservation",
+  "ar": "لدي حجز",
+  "q": "ما معنى العبارة «I have a reservation»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 50,
+  "kind": "a",
+  "file": "en-phrases-a50",
+  "subject": "Nice weather today",
+  "ar": "الجو جميل اليوم",
+  "q": "ما معنى العبارة «Nice weather today»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 51,
+  "kind": "a",
+  "file": "en-phrases-a51",
+  "subject": "Long time no see",
+  "ar": "لم أرك منذ زمن",
+  "q": "ما معنى العبارة «Long time no see»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 52,
+  "kind": "a",
+  "file": "en-phrases-a52",
+  "subject": "What's up?",
+  "ar": "شو الأخبار؟ / كيف الحال؟",
+  "q": "ما معنى العبارة «What's up?»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 53,
+  "kind": "a",
+  "file": "en-phrases-a53",
+  "subject": "Never mind",
+  "ar": "لا تهتم / لا بأس",
+  "q": "ما معنى العبارة «Never mind»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 54,
+  "kind": "a",
+  "file": "en-phrases-a54",
+  "subject": "It's up to you",
+  "ar": "الأمر يعود إليك",
+  "q": "ما معنى العبارة «It's up to you»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 55,
+  "kind": "a",
+  "file": "en-phrases-a55",
+  "subject": "I'll think about it",
+  "ar": "سأفكّر في الأمر",
+  "q": "ما معنى العبارة «I'll think about it»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 56,
+  "kind": "a",
+  "file": "en-phrases-a56",
+  "subject": "Make yourself at home",
+  "ar": "تصرّف كأنك في بيتك",
+  "q": "ما معنى العبارة «Make yourself at home»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 57,
+  "kind": "a",
+  "file": "en-phrases-a57",
+  "subject": "Could you do me a favor?",
+  "ar": "هل تستطيع أن تخدمني بشيء؟ (تسوّي لي معروف)",
+  "q": "ما معنى العبارة «Could you do me a favor?»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 58,
+  "kind": "a",
+  "file": "en-phrases-a58",
+  "subject": "It's a pleasure to meet you",
+  "ar": "يسعدني التعرّف إليك",
+  "q": "ما معنى العبارة «It's a pleasure to meet you»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 59,
+  "kind": "a",
+  "file": "en-phrases-a59",
+  "subject": "I beg your pardon?",
+  "ar": "عفواً؟ (هل تعيد ما قلت)",
+  "q": "ما معنى العبارة «I beg your pardon?»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 60,
+  "kind": "a",
+  "file": "en-phrases-a60",
+  "subject": "Sorry I'm late",
+  "ar": "آسف على التأخير",
+  "q": "ما معنى العبارة «Sorry I'm late»؟"
+ },
+ {
+  "cat": "en-phrases",
+  "i": 61,
+  "kind": "a",
+  "file": "en-phrases-a61",
+  "subject": "Bless you",
+  "ar": "يرحمك الله (تُقال لمن عطس)",
+  "q": "ما معنى العبارة «Bless you»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 0,
+  "kind": "a",
+  "file": "en-idioms-a0",
+  "subject": "Break a leg",
+  "ar": "بالتوفيق (يُقال قبل العرض)",
+  "q": "ما معنى التعبير «Break a leg»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 1,
+  "kind": "a",
+  "file": "en-idioms-a1",
+  "subject": "Piece of cake",
+  "ar": "شيء سهل جداً",
+  "q": "ما معنى التعبير «Piece of cake»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 2,
+  "kind": "a",
+  "file": "en-idioms-a2",
+  "subject": "It's raining cats and dogs",
+  "ar": "المطر ينهمر بغزارة",
+  "q": "ما معنى التعبير «It's raining cats and dogs»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 3,
+  "kind": "a",
+  "file": "en-idioms-a3",
+  "subject": "Under the weather",
+  "ar": "متوعّك صحياً",
+  "q": "ما معنى التعبير «Under the weather»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 4,
+  "kind": "a",
+  "file": "en-idioms-a4",
+  "subject": "Spill the beans",
+  "ar": "يفشي السر",
+  "q": "ما معنى التعبير «Spill the beans»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 5,
+  "kind": "a",
+  "file": "en-idioms-a5",
+  "subject": "Hit the books",
+  "ar": "يذاكر بجدّ",
+  "q": "ما معنى التعبير «Hit the books»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 6,
+  "kind": "a",
+  "file": "en-idioms-a6",
+  "subject": "Cost an arm and a leg",
+  "ar": "غالٍ جداً",
+  "q": "ما معنى التعبير «Cost an arm and a leg»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 7,
+  "kind": "a",
+  "file": "en-idioms-a7",
+  "subject": "Once in a blue moon",
+  "ar": "نادراً جداً",
+  "q": "ما معنى التعبير «Once in a blue moon»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 8,
+  "kind": "a",
+  "file": "en-idioms-a8",
+  "subject": "Let the cat out of the bag",
+  "ar": "يفشي السر دون قصد",
+  "q": "ما معنى التعبير «Let the cat out of the bag»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 9,
+  "kind": "a",
+  "file": "en-idioms-a9",
+  "subject": "Bite the bullet",
+  "ar": "يتحمّل الأمر الصعب بشجاعة",
+  "q": "ما معنى التعبير «Bite the bullet»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 10,
+  "kind": "a",
+  "file": "en-idioms-a10",
+  "subject": "Kill two birds with one stone",
+  "ar": "يحقّق هدفين بخطوة واحدة (عصفوران بحجر)",
+  "q": "ما معنى التعبير «Kill two birds with one stone»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 11,
+  "kind": "a",
+  "file": "en-idioms-a11",
+  "subject": "Actions speak louder than words",
+  "ar": "الأفعال أبلغ من الأقوال",
+  "q": "ما معنى التعبير «Actions speak louder than words»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 12,
+  "kind": "a",
+  "file": "en-idioms-a12",
+  "subject": "A blessing in disguise",
+  "ar": "نعمة في ثوب نقمة",
+  "q": "ما معنى التعبير «A blessing in disguise»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 13,
+  "kind": "a",
+  "file": "en-idioms-a13",
+  "subject": "Better late than never",
+  "ar": "أن تأتي متأخراً خير من ألا تأتي",
+  "q": "ما معنى التعبير «Better late than never»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 14,
+  "kind": "a",
+  "file": "en-idioms-a14",
+  "subject": "The ball is in your court",
+  "ar": "القرار صار بيدك",
+  "q": "ما معنى التعبير «The ball is in your court»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 15,
+  "kind": "a",
+  "file": "en-idioms-a15",
+  "subject": "Beat around the bush",
+  "ar": "يلفّ ويدور ولا يدخل في الموضوع",
+  "q": "ما معنى التعبير «Beat around the bush»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 16,
+  "kind": "a",
+  "file": "en-idioms-a16",
+  "subject": "Burn the midnight oil",
+  "ar": "يسهر للعمل أو الدراسة",
+  "q": "ما معنى التعبير «Burn the midnight oil»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 17,
+  "kind": "a",
+  "file": "en-idioms-a17",
+  "subject": "Cry over spilled milk",
+  "ar": "يتحسّر على ما فات",
+  "q": "ما معنى التعبير «Cry over spilled milk»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 18,
+  "kind": "a",
+  "file": "en-idioms-a18",
+  "subject": "Barking up the wrong tree",
+  "ar": "يسلك الطريق الخطأ",
+  "q": "ما معنى التعبير «Barking up the wrong tree»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 19,
+  "kind": "a",
+  "file": "en-idioms-a19",
+  "subject": "Add fuel to the fire",
+  "ar": "يزيد الأمر سوءاً",
+  "q": "ما معنى التعبير «Add fuel to the fire»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 20,
+  "kind": "a",
+  "file": "en-idioms-a20",
+  "subject": "Bite off more than you can chew",
+  "ar": "يتحمّل أكثر من طاقته",
+  "q": "ما معنى التعبير «Bite off more than you can chew»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 21,
+  "kind": "a",
+  "file": "en-idioms-a21",
+  "subject": "Call it a day",
+  "ar": "ينهي العمل لهذا اليوم",
+  "q": "ما معنى التعبير «Call it a day»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 22,
+  "kind": "a",
+  "file": "en-idioms-a22",
+  "subject": "Cut corners",
+  "ar": "يتحايل بتجاوز المراحل لتوفير الجهد",
+  "q": "ما معنى التعبير «Cut corners»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 23,
+  "kind": "a",
+  "file": "en-idioms-a23",
+  "subject": "Don't judge a book by its cover",
+  "ar": "لا تحكم من المظهر",
+  "q": "ما معنى التعبير «Don't judge a book by its cover»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 24,
+  "kind": "a",
+  "file": "en-idioms-a24",
+  "subject": "Easy come, easy go",
+  "ar": "ما يأتي سهلاً يذهب سهلاً",
+  "q": "ما معنى التعبير «Easy come, easy go»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 25,
+  "kind": "a",
+  "file": "en-idioms-a25",
+  "subject": "Every cloud has a silver lining",
+  "ar": "في كل مصيبة جانب مشرق",
+  "q": "ما معنى التعبير «Every cloud has a silver lining»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 26,
+  "kind": "a",
+  "file": "en-idioms-a26",
+  "subject": "Fit as a fiddle",
+  "ar": "بصحة ممتازة",
+  "q": "ما معنى التعبير «Fit as a fiddle»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 27,
+  "kind": "a",
+  "file": "en-idioms-a27",
+  "subject": "Get cold feet",
+  "ar": "يتراجع خوفاً",
+  "q": "ما معنى التعبير «Get cold feet»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 28,
+  "kind": "a",
+  "file": "en-idioms-a28",
+  "subject": "Give someone the cold shoulder",
+  "ar": "يتجاهل شخصاً عمداً",
+  "q": "ما معنى التعبير «Give someone the cold shoulder»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 29,
+  "kind": "a",
+  "file": "en-idioms-a29",
+  "subject": "Go the extra mile",
+  "ar": "يبذل جهداً إضافياً",
+  "q": "ما معنى التعبير «Go the extra mile»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 30,
+  "kind": "a",
+  "file": "en-idioms-a30",
+  "subject": "Hit the nail on the head",
+  "ar": "أصاب كبد الحقيقة",
+  "q": "ما معنى التعبير «Hit the nail on the head»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 31,
+  "kind": "a",
+  "file": "en-idioms-a31",
+  "subject": "In hot water",
+  "ar": "في ورطة",
+  "q": "ما معنى التعبير «In hot water»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 32,
+  "kind": "a",
+  "file": "en-idioms-a32",
+  "subject": "It takes two to tango",
+  "ar": "الأمر يتطلّب طرفين",
+  "q": "ما معنى التعبير «It takes two to tango»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 33,
+  "kind": "a",
+  "file": "en-idioms-a33",
+  "subject": "Jump on the bandwagon",
+  "ar": "يقلّد الأكثرية ويلحق بالموضة",
+  "q": "ما معنى التعبير «Jump on the bandwagon»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 34,
+  "kind": "a",
+  "file": "en-idioms-a34",
+  "subject": "Keep an eye on",
+  "ar": "يراقب / ينتبه",
+  "q": "ما معنى التعبير «Keep an eye on»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 35,
+  "kind": "a",
+  "file": "en-idioms-a35",
+  "subject": "Learn by heart",
+  "ar": "يحفظ عن ظهر قلب",
+  "q": "ما معنى التعبير «Learn by heart»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 36,
+  "kind": "a",
+  "file": "en-idioms-a36",
+  "subject": "Lend a hand",
+  "ar": "يساعد",
+  "q": "ما معنى التعبير «Lend a hand»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 37,
+  "kind": "a",
+  "file": "en-idioms-a37",
+  "subject": "Mind your own business",
+  "ar": "لا تتدخّل فيما لا يعنيك",
+  "q": "ما معنى التعبير «Mind your own business»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 38,
+  "kind": "a",
+  "file": "en-idioms-a38",
+  "subject": "On cloud nine",
+  "ar": "في قمّة السعادة",
+  "q": "ما معنى التعبير «On cloud nine»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 39,
+  "kind": "a",
+  "file": "en-idioms-a39",
+  "subject": "Out of the blue",
+  "ar": "فجأة ودون توقّع",
+  "q": "ما معنى التعبير «Out of the blue»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 40,
+  "kind": "a",
+  "file": "en-idioms-a40",
+  "subject": "Pull someone's leg",
+  "ar": "يمزح معه / يضحك عليه مزحاً",
+  "q": "ما معنى التعبير «Pull someone's leg»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 41,
+  "kind": "a",
+  "file": "en-idioms-a41",
+  "subject": "Speak of the devil",
+  "ar": "جبنا طاريه وجا (ذُكر الغائب فحضر)",
+  "q": "ما معنى التعبير «Speak of the devil»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 42,
+  "kind": "a",
+  "file": "en-idioms-a42",
+  "subject": "The early bird catches the worm",
+  "ar": "من بكّر ظفر",
+  "q": "ما معنى التعبير «The early bird catches the worm»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 43,
+  "kind": "a",
+  "file": "en-idioms-a43",
+  "subject": "The last straw",
+  "ar": "القشّة التي قصمت ظهر البعير",
+  "q": "ما معنى التعبير «The last straw»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 44,
+  "kind": "a",
+  "file": "en-idioms-a44",
+  "subject": "Time flies",
+  "ar": "الوقت يمرّ بسرعة",
+  "q": "ما معنى التعبير «Time flies»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 45,
+  "kind": "a",
+  "file": "en-idioms-a45",
+  "subject": "Two heads are better than one",
+  "ar": "رأيان أفضل من رأي واحد",
+  "q": "ما معنى التعبير «Two heads are better than one»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 46,
+  "kind": "a",
+  "file": "en-idioms-a46",
+  "subject": "A penny for your thoughts",
+  "ar": "بماذا تفكّر؟",
+  "q": "ما معنى التعبير «A penny for your thoughts»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 47,
+  "kind": "a",
+  "file": "en-idioms-a47",
+  "subject": "Don't put all your eggs in one basket",
+  "ar": "لا تضع كل بيضك في سلة واحدة",
+  "q": "ما معنى التعبير «Don't put all your eggs in one basket»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 48,
+  "kind": "a",
+  "file": "en-idioms-a48",
+  "subject": "Practice makes perfect",
+  "ar": "التكرار يعلّم الشطّار",
+  "q": "ما معنى التعبير «Practice makes perfect»؟"
+ },
+ {
+  "cat": "en-idioms",
+  "i": 49,
+  "kind": "a",
+  "file": "en-idioms-a49",
+  "subject": "No pain, no gain",
+  "ar": "لا نجاح بدون تعب (من طلب العلا سهر الليالي)",
+  "q": "ما معنى التعبير «No pain, no gain»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 0,
+  "kind": "a",
+  "file": "en-grammar-a0",
+  "subject": "Go",
+  "ar": "Went",
+  "q": "ما الماضي (Past) من الفعل «Go»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 1,
+  "kind": "a",
+  "file": "en-grammar-a1",
+  "subject": "Eat",
+  "ar": "Ate",
+  "q": "ما الماضي (Past) من الفعل «Eat»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 2,
+  "kind": "a",
+  "file": "en-grammar-a2",
+  "subject": "See",
+  "ar": "Saw",
+  "q": "ما الماضي (Past) من الفعل «See»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 3,
+  "kind": "a",
+  "file": "en-grammar-a3",
+  "subject": "Come",
+  "ar": "Came",
+  "q": "ما الماضي (Past) من الفعل «Come»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 4,
+  "kind": "a",
+  "file": "en-grammar-a4",
+  "subject": "Take",
+  "ar": "Took",
+  "q": "ما الماضي (Past) من الفعل «Take»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 5,
+  "kind": "a",
+  "file": "en-grammar-a5",
+  "subject": "Give",
+  "ar": "Gave",
+  "q": "ما الماضي (Past) من الفعل «Give»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 6,
+  "kind": "a",
+  "file": "en-grammar-a6",
+  "subject": "Write",
+  "ar": "Wrote",
+  "q": "ما الماضي (Past) من الفعل «Write»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 7,
+  "kind": "a",
+  "file": "en-grammar-a7",
+  "subject": "Drink",
+  "ar": "Drank",
+  "q": "ما الماضي (Past) من الفعل «Drink»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 8,
+  "kind": "a",
+  "file": "en-grammar-a8",
+  "subject": "Buy",
+  "ar": "Bought",
+  "q": "ما الماضي (Past) من الفعل «Buy»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 9,
+  "kind": "a",
+  "file": "en-grammar-a9",
+  "subject": "Make",
+  "ar": "Made",
+  "q": "ما الماضي (Past) من الفعل «Make»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 10,
+  "kind": "a",
+  "file": "en-grammar-a10",
+  "subject": "Have",
+  "ar": "Had",
+  "q": "ما الماضي (Past) من الفعل «Have»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 11,
+  "kind": "a",
+  "file": "en-grammar-a11",
+  "subject": "Do",
+  "ar": "Did",
+  "q": "ما الماضي (Past) من الفعل «Do»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 12,
+  "kind": "a",
+  "file": "en-grammar-a12",
+  "subject": "Say",
+  "ar": "Said",
+  "q": "ما الماضي (Past) من الفعل «Say»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 13,
+  "kind": "a",
+  "file": "en-grammar-a13",
+  "subject": "Get",
+  "ar": "Got",
+  "q": "ما الماضي (Past) من الفعل «Get»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 14,
+  "kind": "a",
+  "file": "en-grammar-a14",
+  "subject": "Know",
+  "ar": "Knew",
+  "q": "ما الماضي (Past) من الفعل «Know»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 15,
+  "kind": "a",
+  "file": "en-grammar-a15",
+  "subject": "Run",
+  "ar": "Ran",
+  "q": "ما الماضي (Past) من الفعل «Run»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 16,
+  "kind": "a",
+  "file": "en-grammar-a16",
+  "subject": "Sit",
+  "ar": "Sat",
+  "q": "ما الماضي (Past) من الفعل «Sit»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 17,
+  "kind": "a",
+  "file": "en-grammar-a17",
+  "subject": "Stand",
+  "ar": "Stood",
+  "q": "ما الماضي (Past) من الفعل «Stand»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 18,
+  "kind": "a",
+  "file": "en-grammar-a18",
+  "subject": "Sleep",
+  "ar": "Slept",
+  "q": "ما الماضي (Past) من الفعل «Sleep»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 19,
+  "kind": "a",
+  "file": "en-grammar-a19",
+  "subject": "Speak",
+  "ar": "Spoke",
+  "q": "ما الماضي (Past) من الفعل «Speak»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 20,
+  "kind": "a",
+  "file": "en-grammar-a20",
+  "subject": "Read",
+  "ar": "Read (تُنطق «رِد» مثل Red)",
+  "q": "ما الماضي (Past) من الفعل «Read»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 21,
+  "kind": "a",
+  "file": "en-grammar-a21",
+  "subject": "Think",
+  "ar": "Thought",
+  "q": "ما الماضي (Past) من الفعل «Think»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 22,
+  "kind": "a",
+  "file": "en-grammar-a22",
+  "subject": "Bring",
+  "ar": "Brought",
+  "q": "ما الماضي (Past) من الفعل «Bring»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 23,
+  "kind": "a",
+  "file": "en-grammar-a23",
+  "subject": "Teach",
+  "ar": "Taught",
+  "q": "ما الماضي (Past) من الفعل «Teach»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 24,
+  "kind": "a",
+  "file": "en-grammar-a24",
+  "subject": "Catch",
+  "ar": "Caught",
+  "q": "ما الماضي (Past) من الفعل «Catch»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 25,
+  "kind": "a",
+  "file": "en-grammar-a25",
+  "subject": "Fight",
+  "ar": "Fought",
+  "q": "ما الماضي (Past) من الفعل «Fight»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 26,
+  "kind": "a",
+  "file": "en-grammar-a26",
+  "subject": "Find",
+  "ar": "Found",
+  "q": "ما الماضي (Past) من الفعل «Find»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 27,
+  "kind": "a",
+  "file": "en-grammar-a27",
+  "subject": "Feel",
+  "ar": "Felt",
+  "q": "ما الماضي (Past) من الفعل «Feel»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 28,
+  "kind": "a",
+  "file": "en-grammar-a28",
+  "subject": "Leave",
+  "ar": "Left",
+  "q": "ما الماضي (Past) من الفعل «Leave»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 29,
+  "kind": "a",
+  "file": "en-grammar-a29",
+  "subject": "Lose",
+  "ar": "Lost",
+  "q": "ما الماضي (Past) من الفعل «Lose»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 30,
+  "kind": "a",
+  "file": "en-grammar-a30",
+  "subject": "Meet",
+  "ar": "Met",
+  "q": "ما الماضي (Past) من الفعل «Meet»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 31,
+  "kind": "a",
+  "file": "en-grammar-a31",
+  "subject": "Pay",
+  "ar": "Paid",
+  "q": "ما الماضي (Past) من الفعل «Pay»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 32,
+  "kind": "a",
+  "file": "en-grammar-a32",
+  "subject": "Sell",
+  "ar": "Sold",
+  "q": "ما الماضي (Past) من الفعل «Sell»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 33,
+  "kind": "a",
+  "file": "en-grammar-a33",
+  "subject": "Send",
+  "ar": "Sent",
+  "q": "ما الماضي (Past) من الفعل «Send»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 34,
+  "kind": "a",
+  "file": "en-grammar-a34",
+  "subject": "Spend",
+  "ar": "Spent",
+  "q": "ما الماضي (Past) من الفعل «Spend»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 35,
+  "kind": "a",
+  "file": "en-grammar-a35",
+  "subject": "Swim",
+  "ar": "Swam",
+  "q": "ما الماضي (Past) من الفعل «Swim»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 36,
+  "kind": "a",
+  "file": "en-grammar-a36",
+  "subject": "Win",
+  "ar": "Won",
+  "q": "ما الماضي (Past) من الفعل «Win»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 37,
+  "kind": "a",
+  "file": "en-grammar-a37",
+  "subject": "Fly",
+  "ar": "Flew",
+  "q": "ما الماضي (Past) من الفعل «Fly»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 38,
+  "kind": "a",
+  "file": "en-grammar-a38",
+  "subject": "Draw",
+  "ar": "Drew",
+  "q": "ما الماضي (Past) من الفعل «Draw»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 39,
+  "kind": "a",
+  "file": "en-grammar-a39",
+  "subject": "Drive",
+  "ar": "Drove",
+  "q": "ما الماضي (Past) من الفعل «Drive»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 40,
+  "kind": "a",
+  "file": "en-grammar-a40",
+  "subject": "Wear",
+  "ar": "Wore",
+  "q": "ما الماضي (Past) من الفعل «Wear»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 41,
+  "kind": "a",
+  "file": "en-grammar-a41",
+  "subject": "Break",
+  "ar": "Broke",
+  "q": "ما الماضي (Past) من الفعل «Break»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 42,
+  "kind": "a",
+  "file": "en-grammar-a42",
+  "subject": "Choose",
+  "ar": "Chose",
+  "q": "ما الماضي (Past) من الفعل «Choose»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 43,
+  "kind": "a",
+  "file": "en-grammar-a43",
+  "subject": "Forget",
+  "ar": "Forgot",
+  "q": "ما الماضي (Past) من الفعل «Forget»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 44,
+  "kind": "a",
+  "file": "en-grammar-a44",
+  "subject": "Hide",
+  "ar": "Hid",
+  "q": "ما الماضي (Past) من الفعل «Hide»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 45,
+  "kind": "a",
+  "file": "en-grammar-a45",
+  "subject": "Bite",
+  "ar": "Bit",
+  "q": "ما الماضي (Past) من الفعل «Bite»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 46,
+  "kind": "a",
+  "file": "en-grammar-a46",
+  "subject": "Shake",
+  "ar": "Shook",
+  "q": "ما الماضي (Past) من الفعل «Shake»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 47,
+  "kind": "a",
+  "file": "en-grammar-a47",
+  "subject": "Steal",
+  "ar": "Stole",
+  "q": "ما الماضي (Past) من الفعل «Steal»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 48,
+  "kind": "a",
+  "file": "en-grammar-a48",
+  "subject": "Throw",
+  "ar": "Threw",
+  "q": "ما الماضي (Past) من الفعل «Throw»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 49,
+  "kind": "a",
+  "file": "en-grammar-a49",
+  "subject": "Wake",
+  "ar": "Woke",
+  "q": "ما الماضي (Past) من الفعل «Wake»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 50,
+  "kind": "a",
+  "file": "en-grammar-a50",
+  "subject": "Weep",
+  "ar": "Wept",
+  "q": "ما الماضي (Past) من الفعل «Weep»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 51,
+  "kind": "a",
+  "file": "en-grammar-a51",
+  "subject": "Lead",
+  "ar": "Led",
+  "q": "ما الماضي (Past) من الفعل «Lead»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 52,
+  "kind": "a",
+  "file": "en-grammar-a52",
+  "subject": "Lend",
+  "ar": "Lent",
+  "q": "ما الماضي (Past) من الفعل «Lend»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 53,
+  "kind": "a",
+  "file": "en-grammar-a53",
+  "subject": "Bend",
+  "ar": "Bent",
+  "q": "ما الماضي (Past) من الفعل «Bend»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 54,
+  "kind": "a",
+  "file": "en-grammar-a54",
+  "subject": "Sing",
+  "ar": "Sang",
+  "q": "ما الماضي (Past) من الفعل «Sing»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 55,
+  "kind": "a",
+  "file": "en-grammar-a55",
+  "subject": "Ring",
+  "ar": "Rang",
+  "q": "ما الماضي (Past) من الفعل «Ring»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 56,
+  "kind": "a",
+  "file": "en-grammar-a56",
+  "subject": "Begin",
+  "ar": "Began",
+  "q": "ما الماضي (Past) من الفعل «Begin»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 57,
+  "kind": "a",
+  "file": "en-grammar-a57",
+  "subject": "Fall",
+  "ar": "Fell",
+  "q": "ما الماضي (Past) من الفعل «Fall»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 58,
+  "kind": "a",
+  "file": "en-grammar-a58",
+  "subject": "Grow",
+  "ar": "Grew",
+  "q": "ما الماضي (Past) من الفعل «Grow»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 59,
+  "kind": "a",
+  "file": "en-grammar-a59",
+  "subject": "Blow",
+  "ar": "Blew",
+  "q": "ما الماضي (Past) من الفعل «Blow»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 60,
+  "kind": "a",
+  "file": "en-grammar-a60",
+  "subject": "Sweep",
+  "ar": "Swept",
+  "q": "ما الماضي (Past) من الفعل «Sweep»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 61,
+  "kind": "a",
+  "file": "en-grammar-a61",
+  "subject": "Dig",
+  "ar": "Dug",
+  "q": "ما الماضي (Past) من الفعل «Dig»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 62,
+  "kind": "a",
+  "file": "en-grammar-a62",
+  "subject": "Hang",
+  "ar": "Hung",
+  "q": "ما الماضي (Past) من الفعل «Hang»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 63,
+  "kind": "a",
+  "file": "en-grammar-a63",
+  "subject": "Seek",
+  "ar": "Sought",
+  "q": "ما الماضي (Past) من الفعل «Seek»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 64,
+  "kind": "a",
+  "file": "en-grammar-a64",
+  "subject": "Tear",
+  "ar": "Tore",
+  "q": "ما الماضي (Past) من الفعل «Tear»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 65,
+  "kind": "a",
+  "file": "en-grammar-a65",
+  "subject": "Swear",
+  "ar": "Swore",
+  "q": "ما الماضي (Past) من الفعل «Swear»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 66,
+  "kind": "a",
+  "file": "en-grammar-a66",
+  "subject": "Rise",
+  "ar": "Rose",
+  "q": "ما الماضي (Past) من الفعل «Rise»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 67,
+  "kind": "a",
+  "file": "en-grammar-a67",
+  "subject": "Child",
+  "ar": "Children",
+  "q": "ما جمع (Plural) كلمة «Child»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 68,
+  "kind": "a",
+  "file": "en-grammar-a68",
+  "subject": "Man",
+  "ar": "Men",
+  "q": "ما جمع (Plural) كلمة «Man»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 69,
+  "kind": "a",
+  "file": "en-grammar-a69",
+  "subject": "Woman",
+  "ar": "Women",
+  "q": "ما جمع (Plural) كلمة «Woman»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 70,
+  "kind": "a",
+  "file": "en-grammar-a70",
+  "subject": "Foot",
+  "ar": "Feet",
+  "q": "ما جمع (Plural) كلمة «Foot»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 71,
+  "kind": "a",
+  "file": "en-grammar-a71",
+  "subject": "Tooth",
+  "ar": "Teeth",
+  "q": "ما جمع (Plural) كلمة «Tooth»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 72,
+  "kind": "a",
+  "file": "en-grammar-a72",
+  "subject": "Mouse",
+  "ar": "Mice",
+  "q": "ما جمع (Plural) كلمة «Mouse»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 73,
+  "kind": "a",
+  "file": "en-grammar-a73",
+  "subject": "Person",
+  "ar": "People",
+  "q": "ما جمع (Plural) كلمة «Person»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 74,
+  "kind": "a",
+  "file": "en-grammar-a74",
+  "subject": "Book",
+  "ar": "Books",
+  "q": "ما جمع (Plural) كلمة «Book»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 75,
+  "kind": "a",
+  "file": "en-grammar-a75",
+  "subject": "Box",
+  "ar": "Boxes",
+  "q": "ما جمع (Plural) كلمة «Box»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 76,
+  "kind": "a",
+  "file": "en-grammar-a76",
+  "subject": "Bus",
+  "ar": "Buses",
+  "q": "ما جمع (Plural) كلمة «Bus»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 77,
+  "kind": "a",
+  "file": "en-grammar-a77",
+  "subject": "Baby",
+  "ar": "Babies",
+  "q": "ما جمع (Plural) كلمة «Baby»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 78,
+  "kind": "a",
+  "file": "en-grammar-a78",
+  "subject": "City",
+  "ar": "Cities",
+  "q": "ما جمع (Plural) كلمة «City»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 79,
+  "kind": "a",
+  "file": "en-grammar-a79",
+  "subject": "Knife",
+  "ar": "Knives",
+  "q": "ما جمع (Plural) كلمة «Knife»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 80,
+  "kind": "a",
+  "file": "en-grammar-a80",
+  "subject": "Leaf",
+  "ar": "Leaves",
+  "q": "ما جمع (Plural) كلمة «Leaf»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 81,
+  "kind": "a",
+  "file": "en-grammar-a81",
+  "subject": "Wolf",
+  "ar": "Wolves",
+  "q": "ما جمع (Plural) كلمة «Wolf»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 82,
+  "kind": "a",
+  "file": "en-grammar-a82",
+  "subject": "Life",
+  "ar": "Lives",
+  "q": "ما جمع (Plural) كلمة «Life»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 83,
+  "kind": "a",
+  "file": "en-grammar-a83",
+  "subject": "Wife",
+  "ar": "Wives",
+  "q": "ما جمع (Plural) كلمة «Wife»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 84,
+  "kind": "a",
+  "file": "en-grammar-a84",
+  "subject": "Shelf",
+  "ar": "Shelves",
+  "q": "ما جمع (Plural) كلمة «Shelf»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 85,
+  "kind": "a",
+  "file": "en-grammar-a85",
+  "subject": "Potato",
+  "ar": "Potatoes",
+  "q": "ما جمع (Plural) كلمة «Potato»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 86,
+  "kind": "a",
+  "file": "en-grammar-a86",
+  "subject": "Tomato",
+  "ar": "Tomatoes",
+  "q": "ما جمع (Plural) كلمة «Tomato»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 87,
+  "kind": "a",
+  "file": "en-grammar-a87",
+  "subject": "Hero",
+  "ar": "Heroes",
+  "q": "ما جمع (Plural) كلمة «Hero»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 88,
+  "kind": "a",
+  "file": "en-grammar-a88",
+  "subject": "Sheep",
+  "ar": "Sheep",
+  "q": "ما جمع (Plural) كلمة «Sheep»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 89,
+  "kind": "a",
+  "file": "en-grammar-a89",
+  "subject": "Fish",
+  "ar": "Fish (أو Fishes)",
+  "q": "ما جمع (Plural) كلمة «Fish»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 90,
+  "kind": "a",
+  "file": "en-grammar-a90",
+  "subject": "Deer",
+  "ar": "Deer",
+  "q": "ما جمع (Plural) كلمة «Deer»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 91,
+  "kind": "a",
+  "file": "en-grammar-a91",
+  "subject": "Goose",
+  "ar": "Geese",
+  "q": "ما جمع (Plural) كلمة «Goose»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 92,
+  "kind": "a",
+  "file": "en-grammar-a92",
+  "subject": "Ox",
+  "ar": "Oxen",
+  "q": "ما جمع (Plural) كلمة «Ox»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 93,
+  "kind": "a",
+  "file": "en-grammar-a93",
+  "subject": "Louse",
+  "ar": "Lice",
+  "q": "ما جمع (Plural) كلمة «Louse»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 94,
+  "kind": "a",
+  "file": "en-grammar-a94",
+  "subject": "Cactus",
+  "ar": "Cacti",
+  "q": "ما جمع (Plural) كلمة «Cactus»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 95,
+  "kind": "a",
+  "file": "en-grammar-a95",
+  "subject": "Fungus",
+  "ar": "Fungi",
+  "q": "ما جمع (Plural) كلمة «Fungus»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 96,
+  "kind": "a",
+  "file": "en-grammar-a96",
+  "subject": "Crisis",
+  "ar": "Crises",
+  "q": "ما جمع (Plural) كلمة «Crisis»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 97,
+  "kind": "a",
+  "file": "en-grammar-a97",
+  "subject": "Analysis",
+  "ar": "Analyses",
+  "q": "ما جمع (Plural) كلمة «Analysis»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 98,
+  "kind": "a",
+  "file": "en-grammar-a98",
+  "subject": "Phenomenon",
+  "ar": "Phenomena",
+  "q": "ما جمع (Plural) كلمة «Phenomenon»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 99,
+  "kind": "a",
+  "file": "en-grammar-a99",
+  "subject": "Criterion",
+  "ar": "Criteria",
+  "q": "ما جمع (Plural) كلمة «Criterion»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 100,
+  "kind": "a",
+  "file": "en-grammar-a100",
+  "subject": "Bacterium",
+  "ar": "Bacteria",
+  "q": "ما جمع (Plural) كلمة «Bacterium»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 101,
+  "kind": "a",
+  "file": "en-grammar-a101",
+  "subject": "Datum",
+  "ar": "Data",
+  "q": "ما جمع (Plural) كلمة «Datum»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 102,
+  "kind": "a",
+  "file": "en-grammar-a102",
+  "subject": "Medium",
+  "ar": "Media",
+  "q": "ما جمع (Plural) كلمة «Medium»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 103,
+  "kind": "a",
+  "file": "en-grammar-a103",
+  "subject": "Radius",
+  "ar": "Radii (أو Radiuses)",
+  "q": "ما جمع (Plural) كلمة «Radius»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 104,
+  "kind": "a",
+  "file": "en-grammar-a104",
+  "subject": "Axis",
+  "ar": "Axes",
+  "q": "ما جمع (Plural) كلمة «Axis»؟"
+ },
+ {
+  "cat": "en-grammar",
+  "i": 105,
+  "kind": "a",
+  "file": "en-grammar-a105",
+  "subject": "Thesis",
+  "ar": "Theses",
+  "q": "ما جمع (Plural) كلمة «Thesis»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 0,
+  "kind": "a",
+  "file": "en-vocab-a0",
+  "subject": "Generous",
+  "ar": "كريم",
+  "q": "ما معنى كلمة «Generous»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 1,
+  "kind": "a",
+  "file": "en-vocab-a1",
+  "subject": "Honest",
+  "ar": "صادق / أمين",
+  "q": "ما معنى كلمة «Honest»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 2,
+  "kind": "a",
+  "file": "en-vocab-a2",
+  "subject": "Kind",
+  "ar": "طيّب / لطيف",
+  "q": "ما معنى كلمة «Kind»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 3,
+  "kind": "a",
+  "file": "en-vocab-a3",
+  "subject": "Lazy",
+  "ar": "كسول",
+  "q": "ما معنى كلمة «Lazy»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 4,
+  "kind": "a",
+  "file": "en-vocab-a4",
+  "subject": "Clever",
+  "ar": "ذكي",
+  "q": "ما معنى كلمة «Clever»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 5,
+  "kind": "a",
+  "file": "en-vocab-a5",
+  "subject": "Careful",
+  "ar": "حذر / منتبه",
+  "q": "ما معنى كلمة «Careful»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 6,
+  "kind": "a",
+  "file": "en-vocab-a6",
+  "subject": "Polite",
+  "ar": "مهذّب",
+  "q": "ما معنى كلمة «Polite»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 7,
+  "kind": "a",
+  "file": "en-vocab-a7",
+  "subject": "Famous",
+  "ar": "مشهور",
+  "q": "ما معنى كلمة «Famous»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 8,
+  "kind": "a",
+  "file": "en-vocab-a8",
+  "subject": "Dangerous",
+  "ar": "خطير",
+  "q": "ما معنى كلمة «Dangerous»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 9,
+  "kind": "a",
+  "file": "en-vocab-a9",
+  "subject": "Friendly",
+  "ar": "ودود (اجتماعي)",
+  "q": "ما معنى كلمة «Friendly»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 10,
+  "kind": "a",
+  "file": "en-vocab-a10",
+  "subject": "Beautiful",
+  "ar": "جميل",
+  "q": "ما معنى كلمة «Beautiful»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 11,
+  "kind": "a",
+  "file": "en-vocab-a11",
+  "subject": "Surprise",
+  "ar": "مفاجأة",
+  "q": "ما معنى كلمة «Surprise»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 12,
+  "kind": "a",
+  "file": "en-vocab-a12",
+  "subject": "Journey",
+  "ar": "رحلة",
+  "q": "ما معنى كلمة «Journey»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 13,
+  "kind": "a",
+  "file": "en-vocab-a13",
+  "subject": "Mistake",
+  "ar": "خطأ",
+  "q": "ما معنى كلمة «Mistake»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 14,
+  "kind": "a",
+  "file": "en-vocab-a14",
+  "subject": "Dream",
+  "ar": "حلم",
+  "q": "ما معنى كلمة «Dream»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 15,
+  "kind": "a",
+  "file": "en-vocab-a15",
+  "subject": "Secret",
+  "ar": "سرّ",
+  "q": "ما معنى كلمة «Secret»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 16,
+  "kind": "a",
+  "file": "en-vocab-a16",
+  "subject": "Choice",
+  "ar": "خيار",
+  "q": "ما معنى كلمة «Choice»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 17,
+  "kind": "a",
+  "file": "en-vocab-a17",
+  "subject": "Promise",
+  "ar": "وعد",
+  "q": "ما معنى كلمة «Promise»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 18,
+  "kind": "a",
+  "file": "en-vocab-a18",
+  "subject": "Ambitious",
+  "ar": "طموح",
+  "q": "ما معنى كلمة «Ambitious»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 19,
+  "kind": "a",
+  "file": "en-vocab-a19",
+  "subject": "Confident",
+  "ar": "واثق من نفسه",
+  "q": "ما معنى كلمة «Confident»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 20,
+  "kind": "a",
+  "file": "en-vocab-a20",
+  "subject": "Stubborn",
+  "ar": "عنيد",
+  "q": "ما معنى كلمة «Stubborn»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 21,
+  "kind": "a",
+  "file": "en-vocab-a21",
+  "subject": "Humble",
+  "ar": "متواضع",
+  "q": "ما معنى كلمة «Humble»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 22,
+  "kind": "a",
+  "file": "en-vocab-a22",
+  "subject": "Cunning",
+  "ar": "ماكر",
+  "q": "ما معنى كلمة «Cunning»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 23,
+  "kind": "a",
+  "file": "en-vocab-a23",
+  "subject": "Patient",
+  "ar": "صبور",
+  "q": "ما معنى كلمة «Patient»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 24,
+  "kind": "a",
+  "file": "en-vocab-a24",
+  "subject": "Reliable",
+  "ar": "يُعتمد عليه",
+  "q": "ما معنى كلمة «Reliable»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 25,
+  "kind": "a",
+  "file": "en-vocab-a25",
+  "subject": "Fragile",
+  "ar": "هشّ / قابل للكسر",
+  "q": "ما معنى كلمة «Fragile»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 26,
+  "kind": "a",
+  "file": "en-vocab-a26",
+  "subject": "Ancient",
+  "ar": "قديم جداً",
+  "q": "ما معنى كلمة «Ancient»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 27,
+  "kind": "a",
+  "file": "en-vocab-a27",
+  "subject": "Enormous",
+  "ar": "ضخم",
+  "q": "ما معنى كلمة «Enormous»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 28,
+  "kind": "a",
+  "file": "en-vocab-a28",
+  "subject": "Tiny",
+  "ar": "صغير جداً",
+  "q": "ما معنى كلمة «Tiny»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 29,
+  "kind": "a",
+  "file": "en-vocab-a29",
+  "subject": "Abandon",
+  "ar": "يتخلّى عن / يهجر",
+  "q": "ما معنى كلمة «Abandon»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 30,
+  "kind": "a",
+  "file": "en-vocab-a30",
+  "subject": "Achieve",
+  "ar": "ينجز / يحقّق",
+  "q": "ما معنى كلمة «Achieve»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 31,
+  "kind": "a",
+  "file": "en-vocab-a31",
+  "subject": "Advice",
+  "ar": "نصيحة",
+  "q": "ما معنى كلمة «Advice»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 32,
+  "kind": "a",
+  "file": "en-vocab-a32",
+  "subject": "Challenge",
+  "ar": "تحدٍّ",
+  "q": "ما معنى كلمة «Challenge»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 33,
+  "kind": "a",
+  "file": "en-vocab-a33",
+  "subject": "Opportunity",
+  "ar": "فرصة",
+  "q": "ما معنى كلمة «Opportunity»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 34,
+  "kind": "a",
+  "file": "en-vocab-a34",
+  "subject": "Experience",
+  "ar": "تجربة / خبرة",
+  "q": "ما معنى كلمة «Experience»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 35,
+  "kind": "a",
+  "file": "en-vocab-a35",
+  "subject": "Environment",
+  "ar": "بيئة",
+  "q": "ما معنى كلمة «Environment»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 36,
+  "kind": "a",
+  "file": "en-vocab-a36",
+  "subject": "Knowledge",
+  "ar": "معرفة",
+  "q": "ما معنى كلمة «Knowledge»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 37,
+  "kind": "a",
+  "file": "en-vocab-a37",
+  "subject": "Wisdom",
+  "ar": "حكمة",
+  "q": "ما معنى كلمة «Wisdom»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 38,
+  "kind": "a",
+  "file": "en-vocab-a38",
+  "subject": "Freedom",
+  "ar": "حرية",
+  "q": "ما معنى كلمة «Freedom»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 39,
+  "kind": "a",
+  "file": "en-vocab-a39",
+  "subject": "Victory",
+  "ar": "نصر",
+  "q": "ما معنى كلمة «Victory»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 40,
+  "kind": "a",
+  "file": "en-vocab-a40",
+  "subject": "Curiosity",
+  "ar": "فضول",
+  "q": "ما معنى كلمة «Curiosity»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 41,
+  "kind": "a",
+  "file": "en-vocab-a41",
+  "subject": "Generosity",
+  "ar": "كرم",
+  "q": "ما معنى كلمة «Generosity»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 42,
+  "kind": "a",
+  "file": "en-vocab-a42",
+  "subject": "Reluctant",
+  "ar": "متردّد / غير راغب",
+  "q": "ما معنى كلمة «Reluctant»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 43,
+  "kind": "a",
+  "file": "en-vocab-a43",
+  "subject": "Eloquent",
+  "ar": "فصيح",
+  "q": "ما معنى كلمة «Eloquent»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 44,
+  "kind": "a",
+  "file": "en-vocab-a44",
+  "subject": "Frugal",
+  "ar": "مقتصد",
+  "q": "ما معنى كلمة «Frugal»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 45,
+  "kind": "a",
+  "file": "en-vocab-a45",
+  "subject": "Gullible",
+  "ar": "ساذج / سهل الخداع",
+  "q": "ما معنى كلمة «Gullible»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 46,
+  "kind": "a",
+  "file": "en-vocab-a46",
+  "subject": "Meticulous",
+  "ar": "دقيق جداً",
+  "q": "ما معنى كلمة «Meticulous»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 47,
+  "kind": "a",
+  "file": "en-vocab-a47",
+  "subject": "Resilient",
+  "ar": "مرن / قادر على التعافي",
+  "q": "ما معنى كلمة «Resilient»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 48,
+  "kind": "a",
+  "file": "en-vocab-a48",
+  "subject": "Sincere",
+  "ar": "مخلص / صادق",
+  "q": "ما معنى كلمة «Sincere»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 49,
+  "kind": "a",
+  "file": "en-vocab-a49",
+  "subject": "Skeptical",
+  "ar": "مشكّك",
+  "q": "ما معنى كلمة «Skeptical»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 50,
+  "kind": "a",
+  "file": "en-vocab-a50",
+  "subject": "Vulnerable",
+  "ar": "ضعيف / عرضة للأذى",
+  "q": "ما معنى كلمة «Vulnerable»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 51,
+  "kind": "a",
+  "file": "en-vocab-a51",
+  "subject": "Ambiguous",
+  "ar": "غامض (يحتمل أكثر من معنى)",
+  "q": "ما معنى كلمة «Ambiguous»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 52,
+  "kind": "a",
+  "file": "en-vocab-a52",
+  "subject": "Inevitable",
+  "ar": "لا مفرّ منه",
+  "q": "ما معنى كلمة «Inevitable»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 53,
+  "kind": "a",
+  "file": "en-vocab-a53",
+  "subject": "Obsolete",
+  "ar": "قديم انتهى استخدامه (عفا عليه الزمن)",
+  "q": "ما معنى كلمة «Obsolete»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 54,
+  "kind": "a",
+  "file": "en-vocab-a54",
+  "subject": "Prosperity",
+  "ar": "ازدهار",
+  "q": "ما معنى كلمة «Prosperity»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 55,
+  "kind": "a",
+  "file": "en-vocab-a55",
+  "subject": "Hospitality",
+  "ar": "ضيافة",
+  "q": "ما معنى كلمة «Hospitality»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 56,
+  "kind": "a",
+  "file": "en-vocab-a56",
+  "subject": "Scarce",
+  "ar": "نادر / شحيح",
+  "q": "ما معنى كلمة «Scarce»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 57,
+  "kind": "a",
+  "file": "en-vocab-a57",
+  "subject": "Abundant",
+  "ar": "وفير",
+  "q": "ما معنى كلمة «Abundant»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 58,
+  "kind": "a",
+  "file": "en-vocab-a58",
+  "subject": "Persuade",
+  "ar": "يقنع",
+  "q": "ما معنى كلمة «Persuade»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 59,
+  "kind": "a",
+  "file": "en-vocab-a59",
+  "subject": "Hesitate",
+  "ar": "يتردّد",
+  "q": "ما معنى كلمة «Hesitate»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 60,
+  "kind": "a",
+  "file": "en-vocab-a60",
+  "subject": "Deceive",
+  "ar": "يخدع",
+  "q": "ما معنى كلمة «Deceive»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 61,
+  "kind": "a",
+  "file": "en-vocab-a61",
+  "subject": "Enhance",
+  "ar": "يعزّز / يحسّن",
+  "q": "ما معنى كلمة «Enhance»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 62,
+  "kind": "a",
+  "file": "en-vocab-a62",
+  "subject": "Obstacle",
+  "ar": "عقبة",
+  "q": "ما معنى كلمة «Obstacle»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 63,
+  "kind": "a",
+  "file": "en-vocab-a63",
+  "subject": "Predict",
+  "ar": "يتنبّأ",
+  "q": "ما معنى كلمة «Predict»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 64,
+  "kind": "a",
+  "file": "en-vocab-a64",
+  "subject": "Reveal",
+  "ar": "يكشف",
+  "q": "ما معنى كلمة «Reveal»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 65,
+  "kind": "a",
+  "file": "en-vocab-a65",
+  "subject": "Mercy",
+  "ar": "رحمة",
+  "q": "ما معنى كلمة «Mercy»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 66,
+  "kind": "a",
+  "file": "en-vocab-a66",
+  "subject": "Gratitude",
+  "ar": "امتنان",
+  "q": "ما معنى كلمة «Gratitude»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 67,
+  "kind": "a",
+  "file": "en-vocab-a67",
+  "subject": "Integrity",
+  "ar": "نزاهة",
+  "q": "ما معنى كلمة «Integrity»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 68,
+  "kind": "a",
+  "file": "en-vocab-a68",
+  "subject": "Loyalty",
+  "ar": "وفاء",
+  "q": "ما معنى كلمة «Loyalty»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 69,
+  "kind": "a",
+  "file": "en-vocab-a69",
+  "subject": "Reputation",
+  "ar": "سمعة",
+  "q": "ما معنى كلمة «Reputation»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 70,
+  "kind": "a",
+  "file": "en-vocab-a70",
+  "subject": "Dilemma",
+  "ar": "مأزق (حيرة بين خيارين)",
+  "q": "ما معنى كلمة «Dilemma»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 71,
+  "kind": "a",
+  "file": "en-vocab-a71",
+  "subject": "Compassion",
+  "ar": "تعاطف / رحمة",
+  "q": "ما معنى كلمة «Compassion»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 72,
+  "kind": "a",
+  "file": "en-vocab-a72",
+  "subject": "Endeavor",
+  "ar": "يسعى / مسعى",
+  "q": "ما معنى كلمة «Endeavor»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 73,
+  "kind": "a",
+  "file": "en-vocab-a73",
+  "subject": "Diligent",
+  "ar": "مجتهد",
+  "q": "ما معنى كلمة «Diligent»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 74,
+  "kind": "a",
+  "file": "en-vocab-a74",
+  "subject": "Fluent",
+  "ar": "يتكلّم بطلاقة",
+  "q": "ما معنى كلمة «Fluent»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 75,
+  "kind": "a",
+  "file": "en-vocab-a75",
+  "subject": "Vivid",
+  "ar": "حيّ / زاهٍ",
+  "q": "ما معنى كلمة «Vivid»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 76,
+  "kind": "a",
+  "file": "en-vocab-a76",
+  "subject": "Punctual",
+  "ar": "ملتزم بالمواعيد",
+  "q": "ما معنى كلمة «Punctual»؟"
+ },
+ {
+  "cat": "en-vocab",
+  "i": 77,
+  "kind": "a",
+  "file": "en-vocab-a77",
+  "subject": "Tremendous",
+  "ar": "هائل",
+  "q": "ما معنى كلمة «Tremendous»؟"
+ }
+]
