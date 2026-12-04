@@ -579,3 +579,9 @@ body.fj-off .fjh, body.fj-off .fjsc, body.fj-off .fjmini{display:none!important}
   .tfinal h4{display:none}
   .tteams{grid-template-columns:1fr}
 }
+
+/* English section: 3D emoji pictures and Fenjan drawings in place of the emoji */
+.fjeimg{width:min(230px,52vw);height:auto;aspect-ratio:1;object-fit:contain;border:0;border-radius:0;background:none;max-height:26vh;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));animation:fjpop .4s ease}
+.fjedraw{width:min(320px,68%);aspect-ratio:1;object-fit:cover;border-radius:18px;border:3px solid var(--goldline);box-shadow:0 6px 0 rgba(0,0,0,.2);max-height:34vh;animation:fjpop .4s ease}
+@media (orientation:portrait) and (max-width:700px){.fjeimg{max-height:24vh;width:auto}.fjedraw{max-height:26vh;width:auto}}
+@media (orientation:landscape) and (max-height:520px){.fjeimg,.fjedraw{max-height:28vh;width:auto}}
