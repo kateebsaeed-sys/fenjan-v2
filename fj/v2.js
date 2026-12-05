@@ -208,7 +208,7 @@ vHome = function(){
     <div class="fjtitle"><h2>برايفت 🔒</h2><p>${on?"أسئلتكم الخاصة، ما يشوفها إلا اللي عنده الكود":"أسئلة خاصة لعائلتك وربعك، ما تنفتح إلا بالكود الخاص"}</p></div>
     <div class="fjpanel">${PV ? PV.panel() : `<p class="pvnote">جاري التحميل…</p>`}
       ${cats.length ? `<div class="fjcats">${cats.map(c=>{ const q = questionsOf(c.id).length, sel = ui.pickCats.includes(c.id);
-        return `<button class="fjcard ${sel?"on":""}" data-act="pick" data-id="${esc(c.id)}" ${(q<6 || (n>=6 && !sel))?"disabled":""}>${catVisual(c,"")}<span class="nm">${esc(c.name)}</span><span class="ct">${q<6?`فيها ${q} من 6`:`${q} سؤال`}</span></button>`; }).join("")}</div>` : ""}
+        return `<button class="fjcard ${sel?"on":""}" data-act="pick" data-id="${esc(c.id)}" ${(q<6 || (n>=6 && !sel))?"disabled":""}>${catVisual(c,"")}<span class="nm">${esc(c.name)}</span><span class="ct">${q<6?`فيها ${q} من 6`:`${Math.max(q, ((window.FJPACKN||{})[c.id]||0)*6)} سؤال`}</span></button>`; }).join("")}</div>` : ""}
       ${on ? tray(true) : `<div class="fjrow"><button class="rbtn" data-fj="sections">→ الأقسام</button></div>`}</div></div>`;
   }
   if(s.startsWith("group:")){
@@ -216,7 +216,7 @@ vHome = function(){
     return `<div class="view">${topbarFJ("")}
     <div class="fjtitle"><h2>${g.h}</h2><p>اختاروا الفئات من هذا القسم</p></div>
     <div class="fjpanel"><div class="fjcats">${groupCats(g).map(c=>{ const q = questionsOf(c.id).length, on = ui.pickCats.includes(c.id);
-      return `<button class="fjcard ${on?"on":""}" data-act="pick" data-id="${esc(c.id)}" ${(q<6 || (n>=6 && !on))?"disabled":""}>${catVisual(c,"")}<span class="nm">${esc(c.name)}</span><span class="ct">${q<6?`فيها ${q} من 6`:`${q} سؤال`}</span></button>`; }).join("")}</div>
+      return `<button class="fjcard ${on?"on":""}" data-act="pick" data-id="${esc(c.id)}" ${(q<6 || (n>=6 && !on))?"disabled":""}>${catVisual(c,"")}<span class="nm">${esc(c.name)}</span><span class="ct">${q<6?`فيها ${q} من 6`:`${Math.max(q, ((window.FJPACKN||{})[c.id]||0)*6)} سؤال`}</span></button>`; }).join("")}</div>
       ${tray(true)}</div></div>`;
   }
   if(s==="teams") return `<div class="view">${topbarFJ("")}

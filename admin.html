@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>فنجان • صفحة المالك</title>
+<link rel="icon" href="fj/icon-64.png">
+<style>
+:root{--bur:#6b1420;--bur3:#4a0c15;--gold:#e5b655;--cream:#fff4dc;--ink:#3a0d12}
+*{box-sizing:border-box}
+body{margin:0;background:#3a0d12;color:var(--cream);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+h1{display:flex;align-items:center;gap:10px;font-size:22px;margin:4px 0 14px;color:#ffd877}
+h1 img{width:40px;height:40px;border-radius:10px}
+h2{font-size:17px;margin:0 0 10px;color:#ffd877}
+section{background:linear-gradient(180deg,#7f1b29,#5a101a);border:3px solid var(--gold);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.stats div{background:rgba(74,12,21,.75);border:1.5px solid var(--gold);border-radius:12px;padding:8px;text-align:center}
+.stats b{display:block;font-size:24px;color:#ffd877}.stats small{opacity:.85}
+label{display:inline-flex;flex-direction:column;gap:3px;font-size:13px;margin:0 0 8px 8px}
+input{border:2px solid var(--gold);border-radius:10px;padding:7px 10px;font-size:15px;background:var(--cream);color:var(--ink);min-width:0}
+input[type=number]{width:90px}
+button{background:linear-gradient(180deg,#ffe089,#e9a92a);color:#4a1508;border:2px solid #fff2c4;border-radius:999px;padding:7px 18px;font-weight:700;font-size:15px;cursor:pointer}
+button.sec{background:#5e1019;color:#ffe7b0;border-color:var(--gold)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px}
+textarea{width:100%;min-height:150px;border:2px solid var(--gold);border-radius:10px;padding:8px;font:15px ui-monospace,monospace;direction:ltr;background:var(--cream);color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:6px 5px;border-bottom:1px solid rgba(229,182,85,.35);text-align:right;vertical-align:top}
+td.c{font-family:ui-monospace,monospace;direction:ltr;text-align:left;white-space:nowrap}
+.ok{color:#9ff0bf}.bad{color:#ffb3a8}.muted{opacity:.75;font-size:13px}
+.wrap{overflow-x:auto}
+#gate{text-align:center}
+</style></head>
+<body><main>
+<h1><img src="fj/app-180.png" alt="">فنجان • صفحة المالك</h1>
+
+<section id="gate"><p id="gmsg">لحظة…</p><button id="glogin" hidden>ادخل بحساب Google</button> <button id="gout" class="sec" hidden>تسجيل خروج</button></section>
+
+<div id="panel" hidden>
+  <section><h2>📊 الأرقام</h2><div class="stats" id="stats"></div><p class="muted" style="margin:8px 0 0"><a href="./" style="color:#ffe7b0">← رجوع للعبة</a> • <button class="sec" id="out">تسجيل خروج</button></p></section>
+
+  <section><h2>🎟️ توليد أكواد</h2>
+    <div class="row">
+      <label>عدد الأكواد<input type="number" id="cn" value="10" min="1" max="200"></label>
+      <label>لعبات لكل كود<input type="number" id="cg" value="3" min="1" max="100"></label>
+      <label style="flex:1">ملاحظة (مثلاً: دفعة 1 / مقهى فلان)<input id="cnote" maxlength="80"></label>
+      <button id="cmake" style="margin-bottom:8px">ولّد</button>
+    </div>
+    <div id="cout" hidden><textarea id="clist" readonly></textarea><div class="row" style="margin-top:6px"><button id="ccopy">نسخ الكل</button><span id="ccmsg" class="ok"></span></div></div>
+  </section>
+
+  <section><h2>🎁 إضافة لعبات يدوياً (خدمة العملاء)</h2>
+    <div class="row">
+      <label style="flex:1">إيميل اللاعب في Google<input id="gemail" dir="ltr" type="email"></label>
+      <label>عدد اللعبات (سالب للخصم)<input type="number" id="ggames" value="1" min="-100" max="100"></label>
+      <button id="ggive" style="margin-bottom:8px">أضف</button>
+    </div><p id="gmsg2" class="muted" role="status"></p>
+    <p class="muted" style="margin:0">اللاعب لازم يكون دخل فنجان مرة وحدة على الأقل.</p>
+  </section>
+
+  <section><h2>📋 آخر الأكواد</h2><div class="wrap"><table><thead><tr><th>الكود</th><th>لعبات</th><th>ملاحظة</th><th>الحالة</th></tr></thead><tbody id="ctab"></tbody></table></div></section>
+
+  <section><h2>⬆️ رفع الأسئلة المدفوعة</h2>
+    <p class="muted" style="margin-top:0">اختر ملف <b>paid-questions.json</b> اللي جهّزه Claude. يرفعها على دفعات، والرفع مرة ثانية يحدّث الأسئلة نفسها بدون تكرار.</p>
+    <div class="row"><input type="file" id="qfile" accept=".json,application/json"><button id="qup">ارفع</button></div>
+    <p id="qmsg" class="muted" role="status"></p>
+  </section>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script>
+const SB_URL = "https://mjvocaygevxjzwnyedii.supabase.co";
+const SB_KEY = "__SB_PUBLISHABLE_KEY__";
+const sb = supabase.createClient(SB_URL, SB_KEY, {auth: {flowType: "pkce", persistSession: true, detectSessionInUrl: true}});
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function rpc(fn, args){ const {data, error} = await sb.rpc(fn, args || {}); if(error) throw new Error(error.message); return data; }
+const day = t => t ? new Date(t).toLocaleString("ar-OM", {dateStyle: "short", timeStyle: "short"}) : "";
+
+async function boot(){
+  if(new URLSearchParams(location.search).has("code")){ for(let i = 0; i < 20; i++){ const {data} = await sb.auth.getSession(); if(data.session) break; await new Promise(r => setTimeout(r, 150)); } history.replaceState(null, "", location.pathname); }
+  const {data} = await sb.auth.getSession();
+  if(!data.session){ $("gmsg").textContent = "هذي الصفحة لمالك فنجان فقط."; $("glogin").hidden = false; return; }
+  let me; try{ me = await rpc("fj_me", {p_device: "admin-page"}); }catch(e){ $("gmsg").textContent = "خطأ: " + e.message; $("gout").hidden = false; return; }
+  if(!me.admin){ $("gmsg").textContent = "الحساب " + (me.email || "") + " مب حساب المالك. ادخل بـ fenjan.om@gmail.com"; $("gout").hidden = false; return; }
+  $("gate").hidden = true; $("panel").hidden = false;
+  stats(); codes();
+}
+async function stats(){
+  const s = await rpc("fj_admin_stats");
+  const items = [["players","لاعب"],["free_games","لعبة مجانية"],["paid_games","لعبة مدفوعة"],["games_today","لعبة اليوم"],["codes","كود"],["codes_used","كود مستخدم"],["credits_left","لعبة في أرصدة الناس"],["questions","سؤال في الخادم"]];
+  $("stats").innerHTML = items.map(([k, t]) => `<div><b>${s[k] ?? 0}</b><small>${t}</small></div>`).join("");
+}
+async function codes(){
+  const l = await rpc("fj_admin_codes");
+  $("ctab").innerHTML = l.length ? l.map(c => `<tr><td class="c">${esc(c.code)}</td><td>${c.games}</td><td>${esc(c.note || "")}</td><td>${c.used ? `<span class="bad">مستخدم</span> <span class="muted" dir="ltr">${esc(c.by || "")}</span><br><span class="muted">${day(c.used)}</span>` : `<span class="ok">جديد</span>`}</td></tr>`).join("") : `<tr><td colspan="4" class="muted">ما في أكواد بعد</td></tr>`;
+}
+$("glogin").onclick = () => sb.auth.signInWithOAuth({provider: "google", options: {redirectTo: location.origin + location.pathname, queryParams: {prompt: "select_account"}}});
+$("gout").onclick = $("out").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+$("cmake").onclick = async () => {
+  const b = $("cmake"); b.disabled = true;
+  try{
+    const l = await rpc("fj_admin_make_codes", {p_n: +$("cn").value, p_games: +$("cg").value, p_note: $("cnote").value});
+    $("clist").value = l.join("\n"); $("cout").hidden = false; $("ccmsg").textContent = "";
+    stats(); codes();
+  }catch(e){ alertBox(e.message); }
+  b.disabled = false;
+};
+$("ccopy").onclick = async () => { try{ await navigator.clipboard.writeText($("clist").value); $("ccmsg").textContent = "✓ انسخت"; }catch(e){ $("clist").select(); $("ccmsg").textContent = "اضغط نسخ من لوحة المفاتيح"; } };
+$("ggive").onclick = async () => {
+  const m = $("gmsg2");
+  try{ const r = await rpc("fj_admin_give", {p_email: $("gemail").value, p_games: +$("ggames").value}); m.textContent = r.ok ? "✓ رصيده الحين " + r.credits : "ما لقينا لاعب بهذا الإيميل"; m.className = r.ok ? "ok" : "bad"; stats(); }
+  catch(e){ m.textContent = e.message; m.className = "bad"; }
+};
+$("qup").onclick = async () => {
+  const f = $("qfile").files[0], m = $("qmsg"), b = $("qup");
+  if(!f){ m.textContent = "اختر الملف أول"; return; }
+  let rows;
+  try{ rows = JSON.parse(await f.text()).rows; if(!Array.isArray(rows)) throw 0; }catch(e){ m.textContent = "الملف مب صحيح"; m.className = "bad"; return; }
+  b.disabled = true; let done = 0;
+  try{
+    for(let i = 0; i < rows.length; i += 250){
+      done += await rpc("fj_admin_put_questions", {p_rows: rows.slice(i, i + 250)});
+      m.textContent = `رفعنا ${done} من ${rows.length}…`; m.className = "muted";
+    }
+    m.textContent = `✓ انرفعت ${done} سؤال`; m.className = "ok"; stats();
+  }catch(e){ m.textContent = "توقف الرفع: " + e.message + " (اضغط ارفع مرة ثانية، ما يتكرر شي)"; m.className = "bad"; }
+  b.disabled = false;
+};
+function alertBox(t){ const m = $("ccmsg"); $("cout").hidden = false; m.textContent = t; m.className = "bad"; }
+boot();
+</script>
+</body></html>
