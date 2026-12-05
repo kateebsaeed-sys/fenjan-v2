@@ -3,7 +3,9 @@
    On the teams screen the players keep "تلقائي" (the normal unseen-first pick) or choose a pack number
    per category. Packs never change when new questions are appended at the end of a category, so a family
    can remember "we played pack 3" and carry on from any device. ✓ marks packs already played on this device.
-   Loaded after v2.js. Game rules untouched. */
+   Loaded after v2.js. Game rules untouched.
+   Since the paywall (5 Dec 2026) only pack 1 ships in the page: fj/pay.js replaces FJPACKS.packsOf/played
+   with the server's pack counts and the packs this account already played. */
 {
 const LVS = [1, 2, 3], PER = 2;
 
@@ -43,8 +45,8 @@ window.FJPACKS = {packsOf, played};
 /* a chosen pack replaces the normal pick for that category */
 const _pq = pickQuestions;
 pickQuestions = function(catId, used, takenKeys){
-  const k = (ui.fjPacks || {})[catId], p = k != null && packsOf(catId)[k];
-  if(!p) return _pq(catId, used, takenKeys);
+  const k = (ui.fjPacks || {})[catId], p = k != null && window.FJPACKS.packsOf(catId)[k];
+  if(!p || !p.length) return _pq(catId, used, takenKeys);
   p.forEach(s => qKeys(s.q).forEach(x => takenKeys && takenKeys.add(x)));
   return p.map(s => ({qid: s.q.id, pts: LEVEL_PTS[s.lv], used: false, by: null}));
 };
@@ -55,7 +57,7 @@ startGame = function(){
   const P = ui.fjPacks || {};
   Object.keys(P).forEach(c => {
     if(P[c] == null) return;
-    const n = packsOf(c).length;
+    const n = window.FJPACKS.packsOf(c).length;
     P[c] = n ? (P[c] + 1) % n : null;
   });
 };
@@ -70,7 +72,7 @@ function panel(){
     const used = usedSet();
     h += `<p class="fjpkhint">✨ تلقائي: فنجان يختار أسئلة ما شفتوها. أو اختاروا رقم باقة، وكل باقة فيها 6 أسئلة ثابتة.<br>تذكّروا رقم الباقة، وكمّلوا من أي جهاز. ✓ يعني انلعبت على هذا الجهاز.</p>`;
     h += cats.map(c => {
-      const cat = catById(c) || {}, ps = packsOf(c), done = ps.map(p => played(p, used)), fresh = done.filter(x => !x).length;
+      const cat = catById(c) || {}, ps = window.FJPACKS.packsOf(c), done = ps.map(p => window.FJPACKS.played(p, used)), fresh = done.filter(x => !x).length;
       return `<div class="fjpk"><div class="fjpkn"><b>${esc(cat.name || "")}</b><small>${fresh ? `${fresh} من ${ps.length} باقات جديدة` : `انلعبت كل الباقات`}</small>
         <button class="fjpkr" data-fj="pkreset" data-c="${esc(c)}" title="امسح سجل هذي الفئة على هذا الجهاز">↺ من جديد</button></div>
         <div class="fjpkc"><button data-fj="pk" data-c="${esc(c)}" data-k="a" aria-pressed="${P[c] == null}">✨ تلقائي</button>${ps.map((p, i) =>
