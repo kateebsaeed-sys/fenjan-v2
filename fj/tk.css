@@ -528,3 +528,4 @@ button{touch-action:manipulation}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .phone.edit h4{margin:10px 4px 4px;font-size:14px;color:#ffe9a8;opacity:.9}
 .tvtop{view-transition-name:tvhud}
+.av img.bd{inset:auto;position:absolute;height:auto;object-fit:fill}
