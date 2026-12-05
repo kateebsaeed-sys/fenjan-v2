@@ -72,43 +72,205 @@ const picHTML = img => (window.tkPicHTML && img) ? window.tkPicHTML(img) : "";
 
 /* ---------- الشخصيات: فنجان أو فنجانة + لبس + إكسسوار + لون ---------- */
 const BASES = {
-  fn: {n:"فنجان", o:["دشداشة وكمة","مصر وبشت","نينجا","بطل خارق","ساموراي","طيّار","رائد فضاء","طبّاخ","لاعب كورة"]},
-  fa: {n:"فنجانة", o:["اللبس العماني","لبس العيد","فتاة سحرية","بطلة خارقة","محاربة","طيّارة","رائدة فضاء","عالمة","رسّامة"]}
+  fn: {n:"فنجان", o:["دشداشة وكمة","مصر وبشت","نينجا","بطل خارق","ساموراي","طيّار","رائد فضاء","طبّاخ","لاعب كورة",
+    "قرصان","ساحر","روبوت","ديناصور","بدوي","فارس","دي جي","محقق","ملك"]},
+  fa: {n:"فنجانة", o:["اللبس العماني","لبس العيد","فتاة سحرية","بطلة خارقة","محاربة","طيّارة","رائدة فضاء","عالمة","رسّامة",
+    "وردة","أميرة","ساحرة","قرصانة","نجمة روك","رياضية","كاجوال","محققة","رائدة فضاء",
+    "قرصانة","ساحرة","فارسة","دي جي","روبوت","ملكة","ديناصورة","محققة","غوّاصة"]}
+};
+// ترتيب الملابس في صفحة الشخصية (الأرقام ثابتة عشان الشخصيات المحفوظة)
+const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+const OUTFIT_GROUPS = {
+  fn: [["كلاسيكي", range(0, 8)], ["مغامرات ✨", range(9, 17)]],
+  fa: [["بحجاب", [...range(0, 8), ...range(18, 26)]], ["بدون حجاب", range(9, 17)]]
 };
 const COLORS = [["عنابي","#8d1b2a","#5e1019"],["ذهبي","#f2b632","#b07a12"],["أخضر","#178a48","#0a5233"],["أزرق","#2d5bb8","#173a80"],
   ["بنفسجي","#7b2c8f","#4b1659"],["تركوازي","#1aa39a","#0c6c66"],["برتقالي","#e8792b","#a64c10"],["وردي","#e0528a","#9c2457"]];
 /* مكان العيون والفم في صورة الشخصية (نسبة مئوية من مربع الصورة)، انقاس من الصور نفسها */
-const FACES = {"fn-0":[53.3,53.2,51.4],"fn-1":[50.5,52.9,51.3],"fn-2":[49.1,52.9,51.3],"fn-3":[53.3,48.7,51.4],"fn-4":[50.4,48.9,51.3],"fn-5":[49.1,49.0,51.3],"fn-6":[52.5,49.5,48.2],"fn-7":[50.4,49.2,51.5],"fn-8":[48.8,48.9,51.3],"fa-0":[53.0,46.4,53.2],"fa-1":[50.4,46.4,53.2],"fa-2":[46.8,46.4,52.9],"fa-3":[53.0,43.0,53.1],"fa-4":[50.5,43.0,53.2],"fa-5":[47.4,43.1,52.9],"fa-6":[52.8,44.8,53.2],"fa-7":[50.1,43.7,53.3],"fa-8":[48.1,45.1,53.3]};
+const FACES = {"fn-0":[53.3,53.2,51.4],"fn-1":[50.5,52.9,51.3],"fn-2":[49.1,52.9,51.3],"fn-3":[53.3,48.7,51.4],"fn-4":[50.4,48.9,51.3],"fn-5":[49.1,49.0,51.3],"fn-6":[52.5,49.5,48.2],"fn-7":[50.4,49.2,51.5],"fn-8":[48.8,48.9,51.3],"fa-0":[53.0,46.4,53.2],"fa-1":[50.4,46.4,53.2],"fa-2":[46.8,46.4,52.9],"fa-3":[53.0,43.0,53.1],"fa-4":[50.5,43.0,53.2],"fa-5":[47.4,43.1,52.9],"fa-6":[52.8,44.8,53.2],"fa-7":[50.1,43.7,53.3],"fa-8":[48.1,45.1,53.3],"fa-10":[50.7,50.6,52.0],"fa-11":[50.7,52.3,51.5],"fa-12":[50.5,49.0,51.7],"fa-13":[50.3,50.4,51.2],"fa-14":[50.6,52.6,51.5],"fa-15":[50.2,50.1,51.2],"fa-16":[50.7,50.9,51.5],"fa-17":[50.6,52.6,51.7],"fa-9":[50.6,49.3,51.7],"fn-10":[51.0,56.9,52.3],"fn-11":[50.8,58.9,51.7],"fn-12":[50.8,51.8,52.3],"fn-13":[50.8,53.9,51.5],"fn-14":[50.8,55.2,52.0],"fn-15":[50.8,50.6,51.5],"fn-16":[51.0,52.5,52.5],"fn-17":[50.6,54.1,52.3],"fn-9":[51.0,55.5,51.5],"fa-18":[50.6,51.2,52.3],"fa-19":[50.6,52.8,52.3],"fa-20":[50.6,54.3,51.2],"fa-21":[50.5,44.5,50.7],"fa-22":[50.3,45.9,50.9],"fa-23":[50.5,47.7,50.7],"fa-24":[50.6,47.9,52.0],"fa-25":[50.4,48.3,52.0],"fa-26":[50.4,49.6,52.0]};
 function faceOf(b, o){ const f = FACES[b + "-" + o] || [50, 50, 51]; return {ex:f[0], ey:f[1], ew:f[2], my:f[1] + f[2]*0.235}; }
+/* ---------- الإكسسوارات (فوق الشخصية) والتأثيرات (ورا الشخصية وحواليها) ----------
+   مكانها محسوب من مكان العيون في كل لبس (FACES). الرقم ثابت لكل واحد عشان الشخصيات المحفوظة ما تتغيّر؛
+   الترتيب في صفحة الشخصية من GROUPS. التدرّجات معرّفة مرة وحدة في trick.html (#tkdefs). */
+const GEO = {"fn-0":[40.1,54.6,66.7,54.4,53.9,66.7,"#fdc877"],"fn-1":[37.1,54.4,63.9,54.2,51.1,66.4,"#fdc977"],"fn-2":[35.7,54.3,62.5,54.3,49.7,66.4,"#fec878"],"fn-3":[40.1,50.1,66.7,49.9,53.9,61.9,"#fec473"],"fn-4":[37.2,50.3,63.8,50.1,51.1,62.2,"#fdc675"],"fn-5":[36.0,50.4,62.5,50.3,49.7,62.5,"#fec374"],"fn-6":[39.7,50.1,66.2,50.1,53.8,62.2,"#fdc575"],"fn-7":[37.4,50.6,63.9,50.3,51.0,62.6,"#fdc072"],"fn-8":[35.7,50.3,62.1,50.1,49.4,62.4,"#fec475"],"fa-0":[39.9,47.9,66.4,47.8,53.5,60.3,"#fdc97e"],"fa-1":[37.1,47.9,63.8,47.9,50.8,60.3,"#fdc87e"],"fa-2":[33.6,47.9,60.1,47.9,47.2,60.3,"#fdc97f"],"fa-3":[39.9,44.6,66.4,44.7,53.5,57.1,"#fdc87e"],"fa-4":[36.9,44.7,64.2,44.6,50.8,56.9,"#fdcc83"],"fa-5":[34.3,44.7,60.8,44.6,47.9,57.1,"#fcc77d"],"fa-6":[39.3,46.2,66.2,46.4,53.2,58.8,"#fdc881"],"fa-7":[36.8,45.4,63.5,45.3,50.7,57.8,"#fdc97f"],"fa-8":[34.7,46.7,61.5,46.7,48.5,59.0,"#fdc77d"],"fa-10":[37.2,51.9,64.2,51.9,51.1,64.6,"#fdc783"],"fa-11":[37.4,53.6,64.0,53.6,51.4,66.2,"#fcc783"],"fa-12":[37.1,50.3,63.9,50.3,51.1,62.9,"#fcc783"],"fa-13":[37.1,51.7,63.6,51.7,50.8,64.4,"#fcc783"],"fa-14":[37.2,53.9,63.9,53.9,51.1,66.4,"#fbc681"],"fa-15":[36.9,51.4,63.5,51.4,50.8,64.0,"#fdc984"],"fa-16":[37.4,52.2,64.0,52.2,51.2,65.1,"#fdc886"],"fa-17":[37.2,53.9,64.0,53.9,51.2,66.8,"#fcc883"],"fa-9":[37.2,50.6,64.0,50.6,51.2,63.5,"#fcc783"],"fn-10":[37.5,58.3,64.6,58.1,51.5,70.3,"#fbc678"],"fn-11":[37.4,60.3,64.2,60.1,51.2,72.2,"#fcc67b"],"fn-12":[37.2,53.2,64.3,52.9,51.4,65.3,"#fcc779"],"fn-13":[37.5,55.3,64.2,55.1,51.5,67.2,"#fcc678"],"fn-14":[37.4,56.5,64.3,56.4,51.1,68.5,"#fbc678"],"fn-15":[37.5,51.9,64.2,51.8,51.2,64.0,"#fcc779"],"fn-16":[37.4,53.8,64.6,53.8,51.5,65.8,"#fbc678"],"fn-17":[37.1,55.4,64.2,55.4,51.2,67.4,"#fcc678"],"fn-9":[37.6,56.8,64.3,56.8,51.5,69.0,"#fcc779"],"fa-18":[37.1,52.5,64.2,52.5,51.0,64.6,"#fbcb83"],"fa-19":[37.1,54.2,64.2,54.0,50.6,66.2,"#fdcb81"],"fa-20":[37.4,55.6,63.9,55.7,50.8,67.6,"#fdcb81"],"fa-21":[37.4,45.7,63.6,46.0,50.7,57.8,"#fccd84"],"fa-22":[37.1,47.1,63.5,47.4,50.7,59.2,"#fccb83"],"fa-23":[37.4,48.9,63.6,49.0,50.7,61.0,"#fccb81"],"fa-24":[37.1,49.2,64.0,49.3,51.0,61.2,"#fbcc83"],"fa-25":[36.9,49.6,63.9,49.6,50.8,61.8,"#fdcb81"],"fa-26":[36.9,50.8,63.9,51.0,50.7,62.8,"#fccb7f"]};
+/* ---------- تعابير الوجه ----------
+   الوجوه المرسومة فمها مفتوح، فنغطي العين أو الفم بلون البشرة (GEO: مكان العيون والفم ولون البشرة في كل لبس،
+   مقاسة من الصور نفسها) ونرسم فوقها التعبير الجديد. */
+const DK = "#2a1010";
+function geo(b, o){ const g = GEO[b + "-" + o] || GEO["fn-0"]; return {lx:g[0], ly:g[1], rx:g[2], ry:g[3], mx:g[4], my:g[5], sk:g[6]}; }
+const patchEye = (G, x, y) => `<ellipse cx="${x}" cy="${y}" rx="7.2" ry="7.9" fill="${G.sk}" filter="url(#tkSoft)"/>`;
+const patchMouth = G => `<ellipse cx="${G.mx}" cy="${G.my}" rx="9.6" ry="7.2" fill="${G.sk}" filter="url(#tkSoft)"/>`;
+const smileM = (G, w = 6, d = 4) => `<path d="M${P(G.mx - w)} ${P(G.my - 2)} q${w} ${d + 2} ${2*w} 0" fill="none" stroke="${DK}" stroke-width="2" stroke-linecap="round"/>`;
+const frownM = G => `<path d="M${P(G.mx - 5)} ${P(G.my + 2.5)} q5 -4.5 10 0" fill="none" stroke="${DK}" stroke-width="2" stroke-linecap="round"/>`;
+const oM = (G, rx = 3, ry = 3.8) => `<ellipse cx="${G.mx}" cy="${P(G.my + 0.5)}" rx="${rx}" ry="${ry}" fill="#3a0d14" stroke="${DK}" stroke-width="1.2"/><ellipse cx="${G.mx}" cy="${P(G.my + ry*0.55)}" rx="${P(rx*0.6)}" ry="${P(ry*0.35)}" fill="#e0525f"/>`;
+const happyEye = (x, y) => `<path d="M${P(x - 4.8)} ${P(y + 1.8)} q4.8 -7 9.6 0" fill="none" stroke="${DK}" stroke-width="2.3" stroke-linecap="round"/>`;
+// جفن مايل: in = جهة الوسط. زاوية موجبة = زعلان (الداخل ينزل)، سالبة = حزين (الداخل يرتفع)
+function lid(G, x, y, inner, slant, low){
+  const o = -inner, yi = y - 7 + slant + low, yo = y - 7 - slant + low;
+  return `<path d="M${P(x + o*7.5)} ${P(y - 9)} L${P(x + inner*7.5)} ${P(y - 9)} L${P(x + inner*7.5)} ${P(yi)} L${P(x + o*7.5)} ${P(yo)}z" fill="${G.sk}"/>`
+    + `<path d="M${P(x + o*6.5)} ${P(yo + 0.2)} L${P(x + inner*6.5)} ${P(yi + 0.2)}" stroke="${DK}" stroke-width="2.4" stroke-linecap="round"/>`;
+}
+const lids = (G, slant, low) => lid(G, G.lx, G.ly, 1, slant, low) + lid(G, G.rx, G.ry, -1, slant, low);
+const tear = (x, y, s = 1) => `<path d="M${x} ${y} q${-2.2*s} ${3.5*s} 0 ${5*s} q${2.2*s} ${-1.5*s} 0 ${-5*s}z" fill="#6cc8ff" stroke="#2a7fb8" stroke-width=".7"/>`;
+const blush = G => `<ellipse cx="${P(G.lx - 2)}" cy="${P(G.ly + 9)}" rx="4" ry="2.3" fill="#ff6f8f" opacity=".5"/><ellipse cx="${P(G.rx + 2)}" cy="${P(G.ry + 9)}" rx="4" ry="2.3" fill="#ff6f8f" opacity=".5"/>`;
+const MOODS = [
+  {n:"فرحان", svg:() => ""},
+  {n:"مبتسم", svg:G => patchMouth(G) + smileM(G) + blush(G)},
+  {n:"يضحك", svg:G => patchEye(G, G.lx, G.ly) + patchEye(G, G.rx, G.ry) + happyEye(G.lx, G.ly) + happyEye(G.rx, G.ry) + blush(G)},
+  {n:"يغمز", svg:G => patchEye(G, G.rx, G.ry) + happyEye(G.rx, G.ry) + patchMouth(G) + `<path d="M${P(G.mx - 6)} ${P(G.my - 1)} q7 5 12 -2" fill="none" stroke="${DK}" stroke-width="2" stroke-linecap="round"/>`},
+  {n:"ماكر", svg:G => lids(G, 0, 3.2) + patchMouth(G) + `<path d="M${P(G.mx - 6)} ${P(G.my)} q6 2.5 10 -3.5" fill="none" stroke="${DK}" stroke-width="2.1" stroke-linecap="round"/>`},
+  {n:"متفاجئ", svg:G => patchMouth(G) + oM(G, 3.4, 4.4) + `<path d="M${P(G.lx - 5)} ${P(G.ly - 11)} q5 -3 10 0 M${P(G.rx - 5)} ${P(G.ry - 11)} q5 -3 10 0" fill="none" stroke="${DK}" stroke-width="1.8" stroke-linecap="round"/>`},
+  {n:"حزين", svg:G => lids(G, -2.6, 1) + patchMouth(G) + frownM(G)},
+  {n:"زعلان", svg:G => lids(G, 3, 1.5) + patchMouth(G) + `<path d="M${P(G.mx - 5)} ${P(G.my + 1.5)} q5 -2.5 10 0" fill="none" stroke="${DK}" stroke-width="2.2" stroke-linecap="round"/>` + `<path d="M84 14 l4 -4 M86 18 l5 -1 M80 12 l0 -5" stroke="#e0303d" stroke-width="2" stroke-linecap="round"/>`},
+  {n:"يبكي", svg:G => lids(G, -2.6, 1) + patchMouth(G) + oM(G, 4.2, 3) + tear(G.lx - 1, G.ly + 5) + tear(G.rx + 1, G.ry + 5, 1.2)},
+  {n:"لسان", svg:G => patchEye(G, G.rx, G.ry) + happyEye(G.rx, G.ry) + patchMouth(G) + smileM(G, 5.5, 2.5) + `<path d="M${P(G.mx - 3)} ${P(G.my + 1.2)} v2.5 a3 3 0 0 0 6 0 v-2.5z" fill="#ff6f8f" stroke="${DK}" stroke-width="1.1"/>`},
+  {n:"مغرور", svg:G => lids(G, 0, 4.2) + patchMouth(G) + `<path d="M${P(G.mx - 4)} ${P(G.my + 1)} h8" stroke="${DK}" stroke-width="2.1" stroke-linecap="round"/>`},
+  {n:"مرعوب", svg:G => patchMouth(G) + `<rect x="${P(G.mx - 6)}" y="${P(G.my - 3)}" width="12" height="6.5" rx="3" fill="#fff" stroke="${DK}" stroke-width="1.6"/><path d="M${P(G.mx - 6)} ${P(G.my + 0.2)} h12 M${P(G.mx - 2)} ${P(G.my - 3)} v6.5 M${P(G.mx + 2)} ${P(G.my - 3)} v6.5" stroke="${DK}" stroke-width=".9"/>` + tear(G.rx + 7, G.ry - 6, 0.9)}
+];
 const ACC = [
   {n:"بدون", svg:() => ""},
-  {n:"نظارة", svg:f => glasses(f, "none", "#3a1410")},
-  {n:"نظارة شمسية", svg:f => glasses(f, "#1d1a22", "#111")},
-  {n:"نظارة نجوم", svg:f => starGlasses(f)},
-  {n:"شنب", only:"fn", svg:f => { const y = f.ey + f.ew*0.15, w = f.ew*0.2; return `<path d="M${f.ex} ${y-1.5} c-${w*0.35} -3.2 -${w*0.85} -3 -${w} 1.2 c${w*0.3} 1.2 ${w*0.7} 1.8 ${w} 0.4 c${w*0.3} 1.4 ${w*0.7} 0.8 ${w} -0.4 c-${w*0.15} -4.2 -${w*0.65} -4.4 -${w} -1.2z" fill="#2b1810"/>`; }},
+  {n:"نظارة", svg:f => roundGlasses(f)},
+  {n:"نظارة شمسية", svg:f => aviators(f)},
+  {n:"نظارة نجوم", svg:f => shapeGlasses(f, (x, y, r) => star(x, y, r * 1.25, "url(#tkGold)"))},
+  {n:"نظارة قلوب", svg:f => shapeGlasses(f, (x, y, r) => heart(x, y + r * 0.15, r * 1.15, "url(#tkPink)"))},
   {n:"خدود", svg:f => `<ellipse cx="${f.ex-f.ew*0.33}" cy="${f.ey+7}" rx="4.5" ry="2.6" fill="#ff6f8f" opacity=".55"/><ellipse cx="${f.ex+f.ew*0.33}" cy="${f.ey+7}" rx="4.5" ry="2.6" fill="#ff6f8f" opacity=".55"/>`},
-  {n:"فيونكة", svg:f => bow(f.ex, f.my + 17, "#c0202d")},
-  {n:"ميدالية", svg:f => `<path d="M${f.ex-6} ${f.my+12} l6 12 l6 -12" fill="none" stroke="#2d5bb8" stroke-width="3"/><circle cx="${f.ex}" cy="${f.my+27}" r="5.5" fill="#f2b632" stroke="#8a5a10" stroke-width="1.4"/><path d="M${f.ex} ${f.my+24.2} l1 2 2.2.3 -1.6 1.5.4 2.2 -2 -1.1 -2 1.1.4 -2.2 -1.6 -1.5 2.2 -.3z" fill="#fff4dc"/>`},
-  {n:"قلب", svg:f => `<path d="M${f.ex+f.ew*0.42} ${f.ey-12} c-2.5 -4 -8 -1.5 -5 3 l5 5 5 -5 c3 -4.5 -2.5 -7 -5 -3z" fill="#e0528a" stroke="#fff" stroke-width="1"/>`}
+  {n:"فيونكة", svg:f => bow(f.ex, f.my + 19, 1.25)},
+  {n:"ميدالية", svg:f => medal(f.ex, Math.min(f.my + 12, 72))},
+  {n:"قلب طاير", svg:() => heart(84, 15, 9, "url(#tkPink)") + heart(73, 7, 4.5, "url(#tkPink)")},
+  {n:"نظارة المستقبل", svg:f => visor(f)},
+  {n:"مونوكل", svg:f => monocle(f)},
+  {n:"علم عُمان", svg:f => omanCheek(f)},
+  {n:"سلسلة ذهب", svg:f => chain(f)},
+  {n:"تاج", svg:() => crown(80, 14)},
+  {n:"هالة", svg:() => `<ellipse cx="50" cy="7" rx="21" ry="5" fill="none" stroke="url(#tkHalo)" stroke-width="3.6" filter="url(#tkGlow)"/>`},
+  {n:"فقاعة ؟", svg:() => bubble(80, 15, "؟")},
+  {n:"فقاعة !", svg:() => bubble(80, 15, "!")},
+  {n:"قناع مخادع", svg:f => mask(f)},
+  {n:"نظارة 3D", svg:f => glasses3d(f)},
+  {n:"وردة", svg:f => flower(f.ex + f.ew * 0.36, f.ey - f.ew * 0.32)},
+  // الشنب واللحية: رسمات ChatGPT (fj/w/beard-N.webp) مقصوصة من نفس الوجه بفم مسكّر، وتنحط حسب مكان العيون
+  {n:"شنب", only:"fn", img:1}, {n:"شنب عريض", only:"fn", img:2}, {n:"لحية", only:"fn", img:4}, {n:"سكسوكة", only:"fn", img:6},
+  {n:"شنب ملفوف", only:"fn", img:3}, {n:"لحية طويلة", only:"fn", img:5}, {n:"لحية الفك", only:"fn", img:7},
+  {n:"لحية خفيفة", only:"fn", img:8}, {n:"لحية مرتبة", only:"fn", img:9}
 ];
-function glasses(f, fill, stroke){
-  const r = f.ew * 0.16, dx = f.ew * 0.22;
-  return `<g fill="${fill}" stroke="${stroke}" stroke-width="1.6" ${fill !== "none" ? 'fill-opacity=".9"' : ""}><circle cx="${f.ex-dx}" cy="${f.ey}" r="${r}"/><circle cx="${f.ex+dx}" cy="${f.ey}" r="${r}"/></g><path d="M${f.ex-dx+r} ${f.ey-1} q${dx-r} -3 ${2*(dx-r)} 0" fill="none" stroke="${stroke}" stroke-width="1.6"/>`;
+// صورة الشنب/اللحية مقصوصة من مربع (28..80 × 58..94) في رسمة fn-0 (عيونها في 40.1/66.7 على ارتفاع 54.5)
+function beardImg(n, G){
+  const k = (G.rx - G.lx) / 26.6, cx = (G.lx + G.rx) / 2, cy = (G.ly + G.ry) / 2;
+  const L = cx + (28 - 53.4) * k, T = cy + (58 - 54.5) * k;
+  return `<img class="bd" src="fj/w/beard-${n}.webp" alt="" draggable="false" style="left:${P(L)}%;top:${P(T)}%;width:${P(52 * k)}%">`;
 }
-function star(cx, cy, R, fill){ let p = ""; for(let i=0;i<10;i++){ const r = i % 2 ? R*0.45 : R, a = Math.PI/5*i - Math.PI/2; p += (i ? "L" : "M") + (cx + r*Math.cos(a)).toFixed(1) + " " + (cy + r*Math.sin(a)).toFixed(1); } return `<path d="${p}z" fill="${fill}" stroke="#7d4a05" stroke-width="1" fill-opacity=".92"/>`; }
-function starGlasses(f){ const dx = f.ew * 0.22; return star(f.ex-dx, f.ey, f.ew*0.2, "#f2b632") + star(f.ex+dx, f.ey, f.ew*0.2, "#f2b632") + `<path d="M${f.ex-4} ${f.ey-1} h8" stroke="#7d4a05" stroke-width="1.6"/>`; }
-function bow(x, y, c){ return `<path d="M${x} ${y} l-8 -5 v10z M${x} ${y} l8 -5 v10z" fill="${c}" stroke="#5e1019" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.2" fill="${c}" stroke="#5e1019" stroke-width="1"/>`; }
+const FX = [
+  {n:"بدون", svg:() => ""},
+  {n:"نار", back:true, svg:() => fire()},
+  {n:"برق", svg:() => bolt(9, 30, 1) + bolt(91, 30, -1)},
+  {n:"لمعة", svg:() => sparkle(13, 18, 6) + sparkle(87, 26, 4.5) + sparkle(10, 52, 3.5) + sparkle(90, 58, 5)},
+  {n:"قوس قزح", back:true, svg:() => rainbow()},
+  {n:"أشعة ذهبية", back:true, svg:() => rays()},
+  {n:"قلوب", svg:() => heart(12, 22, 5, "url(#tkPink)") + heart(89, 14, 6.5, "url(#tkPink)") + heart(88, 48, 4, "url(#tkPink)") + heart(11, 52, 3.5, "url(#tkPink)")},
+  {n:"نجوم", svg:() => star(12, 16, 6, "url(#tkGold)") + star(88, 20, 5, "url(#tkGold)") + star(90, 52, 3.5, "url(#tkGold)") + star(9, 50, 3.5, "url(#tkGold)")},
+  {n:"فقاعات", svg:() => [[10,30,4],[15,18,2.5],[88,24,5],[91,45,2.8],[8,52,2.2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="rgba(200,240,255,.35)" stroke="#e6fbff" stroke-width=".9"/><circle cx="${x - r*0.35}" cy="${y - r*0.35}" r="${r*0.25}" fill="#fff"/>`).join("")},
+  {n:"دخان", back:true, svg:() => [[18,78,14],[82,80,15],[50,92,18],[8,62,9],[92,64,10]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#efe6f5" opacity=".55"/>`).join("")},
+  {n:"فضاء", back:true, svg:() => `<rect width="100" height="100" fill="url(#tkSpace)"/>` + [[12,12],[30,8],[70,10],[88,30],[8,40],[92,8],[20,30]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? .9 : 1.5}" fill="#fff"/>`).join("") + `<circle cx="84" cy="16" r="6" fill="url(#tkGold)"/><ellipse cx="84" cy="16" rx="10" ry="2.4" fill="none" stroke="#ffe9a8" stroke-width="1.2" transform="rotate(-20 84 16)"/>`},
+  {n:"ثلج", svg:() => [[12,14],[86,12],[90,42],[8,46],[24,6],[72,6]].map(([x, y], i) => flake(x, y, i % 2 ? 3 : 4.5)).join("")}
+];
+const GROUPS = [
+  ["نظارات", [1, 2, 3, 4, 9, 10, 18, 17]],
+  ["الوجه والرقبة", [5, 11, 6, 7, 12, 19]],
+  ["شنب ولحية", [20, 24, 21, 22, 23, 25, 26, 27, 28]],
+  ["فوق الرأس", [13, 14, 8, 15, 16]]
+];
+const P = n => +n.toFixed(1);
+function roundGlasses(f){
+  const r = f.ew * 0.15, dx = f.ew * 0.22, L = f.ex - dx, R = f.ex + dx, y = f.ey;
+  return `<g fill="url(#tkLens)" stroke="#2a1410" stroke-width="1.7"><circle cx="${P(L)}" cy="${P(y)}" r="${P(r)}"/><circle cx="${P(R)}" cy="${P(y)}" r="${P(r)}"/></g>`
+    + `<path d="M${P(L + r)} ${P(y - 1)} q${P(dx - r)} -3 ${P(2 * (dx - r))} 0" fill="none" stroke="#2a1410" stroke-width="1.7"/>`
+    + `<path d="M${P(L - r*0.5)} ${P(y - r*0.45)} l${P(r*0.35)} -${P(r*0.3)} M${P(R - r*0.5)} ${P(y - r*0.45)} l${P(r*0.35)} -${P(r*0.3)}" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".9"/>`;
+}
+function aviators(f){
+  const dx = f.ew * 0.22, w = f.ew * 0.19, h = f.ew * 0.15, y = f.ey - 1;
+  const lens = x => `<path d="M${P(x - w)} ${P(y - h*0.45)} q${P(w)} -${P(h*0.35)} ${P(2*w)} 0 q0 ${P(h*1.35)} -${P(w)} ${P(h*1.3)} q-${P(w)} 0 -${P(w)} -${P(h*1.3)}z" fill="url(#tkShade)" stroke="#d8a531" stroke-width="1.3"/>`;
+  return lens(f.ex - dx) + lens(f.ex + dx) + `<path d="M${P(f.ex - dx + w)} ${P(y - h*0.45)} q${P(dx - w)} -2.4 ${P(2*(dx - w))} 0" fill="none" stroke="#d8a531" stroke-width="1.5"/>`
+    + `<path d="M${P(f.ex - dx - w*0.55)} ${P(y)} l${P(w*0.5)} -${P(h*0.35)} M${P(f.ex + dx - w*0.55)} ${P(y)} l${P(w*0.5)} -${P(h*0.35)}" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".65"/>`;
+}
+function shapeGlasses(f, draw){ const dx = f.ew * 0.22, r = f.ew * 0.16; return draw(f.ex - dx, f.ey, r) + draw(f.ex + dx, f.ey, r) + `<path d="M${P(f.ex - dx*0.45)} ${P(f.ey - 1)} h${P(dx*0.9)}" stroke="#7d4a05" stroke-width="1.7"/>`; }
+function visor(f){
+  const w = f.ew * 0.5, h = f.ew * 0.2, y = f.ey - h * 0.55;
+  return `<rect x="${P(f.ex - w)}" y="${P(y)}" width="${P(2*w)}" height="${P(h)}" rx="${P(h/2)}" fill="url(#tkCyan)" stroke="#0b3d57" stroke-width="1.4" opacity=".93"/>`
+    + `<path d="M${P(f.ex - w*0.8)} ${P(y + h*0.32)} h${P(w*0.9)}" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>`
+    + `<circle cx="${P(f.ex + w*0.62)}" cy="${P(y + h*0.5)}" r="1.4" fill="#ff4fd8"/>`;
+}
+function monocle(f){
+  const x = f.ex + f.ew * 0.22, y = f.ey, r = f.ew * 0.17;
+  return `<circle cx="${P(x)}" cy="${P(y)}" r="${P(r)}" fill="rgba(220,240,255,.25)" stroke="url(#tkGold)" stroke-width="2.4"/>`
+    + `<path d="M${P(x + r*0.7)} ${P(y + r*0.7)} q6 10 2 22 q-2 6 3 12" fill="none" stroke="url(#tkGold)" stroke-width="1.2" stroke-dasharray="2 1.3"/>`
+    + `<path d="M${P(x - r*0.5)} ${P(y - r*0.4)} l${P(r*0.35)} -${P(r*0.3)}" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>`;
+}
+function glasses3d(f){
+  const dx = f.ew * 0.22, w = f.ew * 0.17, h = f.ew * 0.14, y = f.ey - h/2;
+  return `<rect x="${P(f.ex - dx - w)}" y="${P(y)}" width="${P(2*w)}" height="${P(h)}" rx="2" fill="#e0303d" fill-opacity=".8" stroke="#fff" stroke-width="1.6"/>`
+    + `<rect x="${P(f.ex + dx - w)}" y="${P(y)}" width="${P(2*w)}" height="${P(h)}" rx="2" fill="#1fa7d6" fill-opacity=".8" stroke="#fff" stroke-width="1.6"/>`
+    + `<path d="M${P(f.ex - dx + w)} ${P(y + 2)} h${P(2*(dx - w))}" stroke="#fff" stroke-width="2"/>`;
+}
+function mask(f){
+  const w = f.ew * 0.46, y = f.ey, h = f.ew * 0.17, x = f.ex;
+  return `<path d="M${P(x - w)} ${P(y - h*0.6)} q${P(w*0.5)} -${P(h*0.5)} ${P(w)} ${P(h*0.15)} q${P(w*0.5)} -${P(h*0.65)} ${P(w)} -${P(h*0.15)} q${P(w*0.08)} ${P(h*1.4)} -${P(w*0.42)} ${P(h*1.45)} q-${P(w*0.4)} 0 -${P(w*0.58)} -${P(h*0.55)} q-${P(w*0.18)} ${P(h*0.55)} -${P(w*0.58)} ${P(h*0.55)} q-${P(w*0.5)} -${P(h*0.05)} -${P(w*0.42)} -${P(h*1.45)}z" fill="url(#tkMask)" stroke="#2a0d33" stroke-width="1.3"/>`
+    + `<ellipse cx="${P(x - w*0.45)}" cy="${P(y)}" rx="${P(w*0.2)}" ry="${P(h*0.36)}" fill="#1a0820"/><ellipse cx="${P(x + w*0.45)}" cy="${P(y)}" rx="${P(w*0.2)}" ry="${P(h*0.36)}" fill="#1a0820"/>`
+    + `<path d="M${P(x - w)} ${P(y - h*0.5)} q-6 -6 -4 -12 M${P(x + w)} ${P(y - h*0.5)} q6 -6 4 -12" stroke="#f2b632" stroke-width="1.6" fill="none"/>`;
+}
+function omanCheek(f){
+  const x = f.ex + f.ew * 0.3, y = f.ey + 6.5, w = 7.5, h = 5.5;
+  return `<g transform="rotate(-8 ${P(x)} ${P(y)})"><rect x="${P(x - w/2)}" y="${P(y - h/2)}" width="${w}" height="${h}" rx="1" fill="#fff"/><rect x="${P(x - w/2)}" y="${P(y - h/2 + h/3)}" width="${w}" height="${P(h/3)}" fill="#db161b"/><rect x="${P(x - w/2)}" y="${P(y + h/2 - h/3)}" width="${w}" height="${P(h/3)}" fill="#008000"/><rect x="${P(x - w/2)}" y="${P(y - h/2)}" width="2.4" height="${h}" fill="#db161b"/></g>`;
+}
+function chain(f){
+  const y = f.my + 13, x = f.ex;
+  return `<path d="M${P(x - 15)} ${P(y - 4)} q15 16 30 0" fill="none" stroke="url(#tkGold)" stroke-width="2.4" stroke-dasharray="2.4 1"/>`
+    + `<path d="M${P(x)} ${P(y + 3)} l5 5 -5 7 -5 -7z" fill="url(#tkGold)" stroke="#8a5a10" stroke-width="1"/><path d="M${P(x - 1.5)} ${P(y + 7)} l1.5 -1.8" stroke="#fff" stroke-width="1"/>`;
+}
+function medal(x, y){
+  return `<path d="M${P(x - 7)} ${P(y)} l7 13 l7 -13" fill="none" stroke="#2d5bb8" stroke-width="3.2"/><path d="M${P(x - 4)} ${P(y)} l4 8" stroke="#e0303d" stroke-width="1.6"/>`
+    + `<circle cx="${P(x)}" cy="${P(y + 17)}" r="7" fill="url(#tkGold)" stroke="#8a5a10" stroke-width="1.4"/>` + star(x, y + 17, 3.8, "#fff4dc");
+}
+function bow(x, y, k){
+  const a = 8 * k, b = 5 * k;
+  return `<path d="M${P(x)} ${P(y)} q-${P(a*0.5)} -${P(b*1.4)} -${P(a)} -${P(b)} q-${P(a*0.2)} ${P(b)} 0 ${P(2*b)} q${P(a*0.5)} ${P(b*0.4)} ${P(a)} -${P(b)}z M${P(x)} ${P(y)} q${P(a*0.5)} -${P(b*1.4)} ${P(a)} -${P(b)} q${P(a*0.2)} ${P(b)} 0 ${P(2*b)} q-${P(a*0.5)} ${P(b*0.4)} -${P(a)} -${P(b)}z" fill="url(#tkRed)" stroke="#5e1019" stroke-width="1"/><circle cx="${P(x)}" cy="${P(y)}" r="${P(2.4*k)}" fill="#e0303d" stroke="#5e1019" stroke-width="1"/>`;
+}
+function crown(x, y){
+  return `<g transform="rotate(14 ${x} ${y})"><path d="M${x-11} ${y+6} l-2 -12 6 5 7 -9 7 9 6 -5 -2 12z" fill="url(#tkGold)" stroke="#8a5a10" stroke-width="1.3" stroke-linejoin="round"/><rect x="${x-11}" y="${y+5}" width="22" height="4" rx="1.5" fill="url(#tkGold)" stroke="#8a5a10" stroke-width="1.1"/><circle cx="${x}" cy="${y+1}" r="1.8" fill="#e0303d"/><circle cx="${x-6.5}" cy="${y+2.5}" r="1.3" fill="#2d9cdb"/><circle cx="${x+6.5}" cy="${y+2.5}" r="1.3" fill="#2d9cdb"/></g>`;
+}
+function bubble(x, y, t){
+  return `<path d="M${x-12} ${y-9} h24 a4 4 0 0 1 4 4 v11 a4 4 0 0 1 -4 4 h-12 l-6 6 v-6 h-6 a4 4 0 0 1 -4 -4 v-11 a4 4 0 0 1 4 -4z" fill="#fff" stroke="#3a1045" stroke-width="1.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="15" font-weight="900" fill="#7b2c8f" font-family="Lalezar,system-ui">${t}</text>`;
+}
+function flower(x, y){
+  let p = ""; for(let i = 0; i < 5; i++){ const a = i * 72 * Math.PI / 180; p += `<ellipse cx="${P(x + 4*Math.cos(a))}" cy="${P(y + 4*Math.sin(a))}" rx="3.6" ry="2.6" transform="rotate(${i*72} ${P(x + 4*Math.cos(a))} ${P(y + 4*Math.sin(a))})" fill="#ff8fb8" stroke="#c0306a" stroke-width=".7"/>`; }
+  return p + `<circle cx="${P(x)}" cy="${P(y)}" r="2.6" fill="url(#tkGold)"/>`;
+}
+function heart(x, y, r, fill){ return `<path d="M${P(x)} ${P(y + r*0.9)} c-${P(r*1.6)} -${P(r*0.9)} -${P(r*1.25)} -${P(r*2.3)} 0 -${P(r*1.45)} c${P(r*1.25)} -${P(r*0.85)} ${P(r*1.6)} ${P(r*0.55)} 0 ${P(r*1.45)}z" fill="${fill}" stroke="#fff" stroke-width="${P(Math.max(.8, r*0.14))}"/>`; }
+function star(cx, cy, R, fill){ let p = ""; for(let i=0;i<10;i++){ const r = i % 2 ? R*0.45 : R, a = Math.PI/5*i - Math.PI/2; p += (i ? "L" : "M") + (cx + r*Math.cos(a)).toFixed(1) + " " + (cy + r*Math.sin(a)).toFixed(1); } return `<path d="${p}z" fill="${fill}" stroke="#7d4a05" stroke-width="1" stroke-linejoin="round"/>`; }
+function sparkle(x, y, r){ return `<path d="M${x} ${y-r} Q${x} ${y} ${x+r} ${y} Q${x} ${y} ${x} ${y+r} Q${x} ${y} ${x-r} ${y} Q${x} ${y} ${x} ${y-r}z" fill="#fff8c4" stroke="#f2b632" stroke-width=".8"/>`; }
+function flake(x, y, r){ return `<g stroke="#fff" stroke-width="1.1" stroke-linecap="round">${[0, 60, 120].map(a => `<path d="M${x} ${y-r} V${y+r}" transform="rotate(${a} ${x} ${y})"/>`).join("")}</g>`; }
+function bolt(x, y, d){ return `<path d="M${x} ${y-16} l${-6*d} 15 h${6*d} l${-5*d} 16 l${13*d} -20 h${-6*d} l${5*d} -11z" fill="url(#tkGold)" stroke="#8a5a10" stroke-width="1" stroke-linejoin="round"/>`; }
+function fire(){
+  return `<path d="M0 100 V70 q6 8 8 -6 q4 10 9 2 q-2 -18 8 -30 q-1 16 9 18 q2 -14 -2 -24 q14 6 14 24 q8 -8 6 -22 q12 12 10 30 q6 -2 8 -10 q8 12 4 22 q8 -4 8 -14 q8 14 4 32 V100z" fill="url(#tkFire)" opacity=".95"/>`
+    + `<path d="M4 100 V82 q5 4 7 -6 q4 8 8 0 q0 -10 6 -16 q0 10 6 12 q3 -8 1 -14 q9 6 8 18 q6 -4 5 -14 q8 8 7 20 q5 -2 6 -8 q6 8 3 16 q6 -2 6 -10 q6 10 3 20z" fill="#ffe27a" opacity=".75"/>`;
+}
+function rainbow(){ return ["#e0303d","#ff8a1f","#f2d32e","#2fb35a","#2d8bd8","#7b4ccf"].map((c, i) => `<path d="M${4 + i*3.5} 92 A${46 - i*3.5} ${46 - i*3.5} 0 0 1 ${96 - i*3.5} 92" fill="none" stroke="${c}" stroke-width="3.6" opacity=".85"/>`).join(""); }
+function rays(){ let p = ""; for(let i = 0; i < 16; i++){ const a = i * Math.PI / 8; p += `<path d="M50 55 L${P(50 + 80*Math.cos(a - .09))} ${P(55 + 80*Math.sin(a - .09))} L${P(50 + 80*Math.cos(a + .09))} ${P(55 + 80*Math.sin(a + .09))}z"/>`; } return `<g fill="#ffe08a" opacity=".55">${p}</g>`; }
 
 function avParse(code){
-  const m = /^(fn|fa)\.(\d)\.(\d)\.(\d)$/.exec(code || "");
-  if(!m) return {b:"fn", o:0, x:0, c:0};
-  return {b:m[1], o:Math.min(8, +m[2]), x:Math.min(ACC.length-1, +m[3]), c:Math.min(COLORS.length-1, +m[4])};
+  // الصيغة: لبس.ملابس.إكسسوار.لون[.تأثير] (القديمة بدون تأثير تشتغل عادي)
+  const m = /^(fn|fa)\.(\d{1,2})\.(\d{1,2})\.(\d{1,2})(?:\.(\d{1,2}))?(?:\.(\d{1,2}))?$/.exec(code || "");
+  if(!m) return {b:"fn", o:0, x:0, c:0, e:0, m:0};
+  return {b:m[1], o:Math.min(BASES[m[1]].o.length - 1, +m[2]), x:Math.min(ACC.length-1, +m[3]), c:Math.min(COLORS.length-1, +m[4]), e:Math.min(FX.length-1, +(m[5] || 0)), m:Math.min(MOODS.length-1, +(m[6] || 0))};
 }
-const avCode = a => `${a.b}.${a.o}.${a.x}.${a.c}`;
-function avRandom(){ return avCode({b: Math.random() < .5 ? "fn" : "fa", o: Math.floor(Math.random()*9), x: Math.floor(Math.random()*ACC.length), c: Math.floor(Math.random()*COLORS.length)}); }
+const avCode = a => `${a.b}.${a.o}.${a.x}.${a.c}` + (a.e || a.m ? `.${a.e || 0}` : "") + (a.m ? `.${a.m}` : "");
+function avRandom(){ const b = Math.random() < .5 ? "fn" : "fa", r = n => Math.floor(Math.random() * n); return avCode({b, o: r(BASES[b].o.length), x: Math.random() < .75 ? (n => ACC[n].only && ACC[n].only !== b ? 0 : n)(r(ACC.length)) : 0, c: r(COLORS.length), e: Math.random() < .5 ? r(FX.length) : 0, m: Math.random() < .6 ? r(MOODS.length) : 0}); }
 function avHTML(code, cls){
-  const a = avParse(code), col = COLORS[a.c], f = faceOf(a.b, a.o);
-  return `<span class="av ${cls || ""}" style="--c1:${col[1]};--c2:${col[2]}"><img src="fj/w/${a.b}-${a.o}.webp" alt="" draggable="false">${a.x ? `<svg viewBox="0 0 100 100" aria-hidden="true">${ACC[a.x].svg(f)}</svg>` : ""}</span>`;
+  const a = avParse(code), col = COLORS[a.c], f = faceOf(a.b, a.o), fx = FX[a.e];
+  const back = a.e && fx.back ? `<svg viewBox="0 0 100 100" aria-hidden="true">${fx.svg(f)}</svg>` : "";
+  const G = geo(a.b, a.o), acc = a.x && (!ACC[a.x].only || ACC[a.x].only === a.b) ? ACC[a.x] : null;
+  const md = a.m ? MOODS[a.m].svg(G) : "";
+  const front = (acc && acc.svg ? acc.svg(f, G) : "") + (a.e && !fx.back ? fx.svg(f) : "");
+  return `<span class="av ${cls || ""}" style="--c1:${col[1]};--c2:${col[2]}">${back}<img src="fj/w/${a.b}-${a.o}.webp" alt="" draggable="false">${md ? `<svg viewBox="0 0 100 100" aria-hidden="true">${md}</svg>` : ""}${acc && acc.img ? beardImg(acc.img, G) : ""}${front ? `<svg viewBox="0 0 100 100" aria-hidden="true">${front}</svg>` : ""}</span>`;
 }
 
 /* ---------- قاعدة البيانات: Firestore، أو محلي للتجربة ---------- */
@@ -190,7 +352,9 @@ const REVEAL_AT = [0], REVEAL_END = 90000;      // الكشف كله مرة وح
 function freshGame(code, keep){
   return {v:1, st:{}, code, ph:"lobby", r:0, R:10, wt:20, vt:20, cats:CATS.map(c => c.id), used: keep ? keep.used : [],
     pl: keep ? Object.fromEntries(Object.entries(keep.pl).map(([k, p]) => [k, {...p, s:0, d:0}])) : {}, kick: keep ? keep.kick : [],
-    ni: keep ? keep.ni : 0, key:"", now:0, end:0};
+    ni: keep ? keep.ni : 0, key:"", now:0, end:0,
+    // «لعبة جديدة»: نفس الغرفة ونفس المضيف ونفس الإعدادات والفئات
+    ...(keep ? {mode: keep.mode, adm: keep.adm, seq: keep.seq || 0, R: keep.R, wt: keep.wt, vt: keep.vt, cats: keep.cats} : {})};
 }
 // وضعين مثل «كلك»: tv = شاشة كبيرة تعرض بس، phone = المضيف يفتح من جواله ويلعب، والكل على الجوالات
 async function hostCreate(mode){
@@ -271,7 +435,7 @@ function stamp(g){
     if(g.t0 < need){ const d = need - g.t0; g.t0 += d; if(g.end) g.end += d; if(g.rv && g.rv.t0) g.rv.t0 += d; }
     S.pushedKey = g.key;
   }
-  g.now = now; return g;
+  g.now = now; g.seq = (g.seq || 0) + 1; return g;
 }
 /* ---------- المزامنة ----------
    - كتابة وحدة بس في الطريق: لو الشبكة بطيئة ما تتكدّس كتابات قديمة، وأول ما توصل نرسل أحدث حالة.
@@ -331,7 +495,10 @@ function hostSync(){
   }
   if(g.ph === "lobby"){ for(const id of Object.keys(g.pl)) if(!pdoc(id)){ delete g.pl[id]; ch = true; } }
   // المضيف (👑): أول لاعب يدخل، ويدير اللعبة من جواله مثل «كلك»
-  if(!g.adm || !g.pl[g.adm] || !pdoc(g.adm)){
+  // في الكلاسيكي التاج دايماً لجوال المضيف (اللي فتح الغرفة)، حتى لو أحد دخل قبل ما يخلّص شخصيته
+  if(g.mode === "phone" && S.me && g.adm !== S.me.pid && g.pl[S.me.pid] && pdoc(S.me.pid)){ g.adm = S.me.pid; S.lastCmd = pdoc(S.me.pid).m || ""; ch = true; }
+  if(g.mode === "phone" && !(g.pl[S.me.pid] && pdoc(S.me.pid))){ if(g.adm){ g.adm = ""; ch = true; } }
+  else if(!g.adm || !g.pl[g.adm] || !pdoc(g.adm)){
     const first = order(g).find(id => pdoc(id));
     if((first || "") !== (g.adm || "")){ g.adm = first || ""; S.lastCmd = first ? (pdoc(first).m || "") : ""; ch = true; }
   }
@@ -534,12 +701,14 @@ async function playJoin(code){
 }
 function onNewKey(g){ S.draft = ""; S.err = ""; void g; }
 // كل حالة توصل من المضيف (من المستمع أو من السؤال المباشر) تمر من هنا
+// الترتيب برقم تسلسلي من المضيف (مو بساعته): لو ساعة جهاز المضيف رجعت لورا ما تعلق الجوالات
+function older(a, b){ return a.seq && b.seq ? a.seq < b.seq : !!(a.now && b.now && a.now < b.now); }
 function applyRoom(g2, stale, polled){
   if(S.engine) return;
-  if(g2 && S.g && g2.now && S.g.now && g2.now < S.g.now) return;      // حالة أقدم من اللي عندنا (من الكاش)
+  if(g2 && S.g && older(g2, S.g)) return;      // حالة أقدم من اللي عندنا (من الكاش)
   if(!g2 && polled) return;                                           // السؤال المباشر ما نعتمد عليه في قفل الغرفة، المستمع يكفي
   if(!stale) S.lastSnap = Date.now();
-  if(g2 && S.g && g2.now === S.g.now && g2.key === S.g.key) return;   // نفس الحالة، ما في داعي نرسم
+  if(g2 && S.g && g2.now === S.g.now && g2.seq === S.g.seq && g2.key === S.g.key) return;   // نفس الحالة، ما في داعي نرسم
   if(g2 && S.g && g2.key !== S.g.key) onNewKey(g2);
   if(!polled) clockSample(g2, stale);
   S.g = g2; render();
@@ -550,7 +719,7 @@ let polling = false;
 function pollRoom(){
   if(polling || !S.code || S.engine || LOCAL) return;
   polling = true;
-  DB.getRoom(S.code).then(g2 => { if(g2 && (!S.g || !S.g.now || g2.now > S.g.now)){ const lag = S.g && S.g.now ? g2.now - S.g.now : 0; applyRoom(g2, false, true); if(lag > 3000) S.staleSub = (S.staleSub || 0) + 1; } })
+  DB.getRoom(S.code).then(g2 => { if(g2 && (!S.g || older(S.g, g2))){ const lag = S.g && S.g.now ? g2.now - S.g.now : 0; applyRoom(g2, false, true); if(lag > 3000) S.staleSub = (S.staleSub || 0) + 1; } })
     .catch(() => {}).finally(() => { polling = false; });
 }
 setInterval(() => {
@@ -561,6 +730,9 @@ setInterval(() => {
   if(S.staleSub >= 2 || age > 15000 && Date.now() - ((subs.room || {}).at || 0) > 15000){ S.staleSub = 0; resubscribeAll(); }
   const away = hostAway();
   if(away !== S.wasAway){ S.wasAway = away; render(); }
+  // الشاشة لسه على مرحلة قديمة بعد ٣ ثواني؟ نرسم من جديد غصب
+  if(S.g.key !== S.shownKey){ if(!S.lagSince) S.lagSince = Date.now(); else if(Date.now() - S.lagSince > 3000){ S.lagSince = 0; S.holding = false; lastHTML = ""; draw(); } }
+  else S.lagSince = 0;
 }, 1500);
 // المضيف ما كتب شي من ٨ ثواني (النبضة كل ٢٫٥): غالباً جواله انقفل أو طلع من الصفحة
 function hostAway(){ const g = S.g; return !!(g && g.now && !S.engine && S.role === "play" && syncNow() - g.now > 8000); }
@@ -632,7 +804,7 @@ function tickTimers(){
   // نكتب بس اللي تغيّر: كل كتابة في الصفحة تكلّف الجوال إعادة حساب ورسم
   const txt = timeTxt();
   document.querySelectorAll(".tktime").forEach(el => { if(el.textContent !== txt) el.textContent = txt; });
-  const hurry = timed && s <= 10 && l > 0;
+  const hurry = timed && s <= 5 && l > 0;      // الإنذار آخر ٥ ثواني بس (قبلها كان يشتت)
   if(hurry !== document.body.classList.contains("hurry")) document.body.classList.toggle("hurry", hurry);
   S.hurry = hurry;
   const p = ringP();
@@ -920,9 +1092,14 @@ function phEdit(){
     <input id="nm" class="namein" maxlength="14" placeholder="أدخل اسمك" value="${esc(e.n || "")}" autocomplete="off">
     <div class="seg">${Object.entries(BASES).map(([k, b]) => `<button data-a="eb" data-v="${k}" class="${e.b === k ? "on" : ""}"><img src="fj/w/${k}-0.webp" alt="">${b.n}</button>`).join("")}</div>
     <h3>اللبس</h3>
-    <div class="pickgrid">${B.o.map((n, i) => `<button data-a="eo" data-v="${i}" class="${e.o === i ? "on" : ""}" title="${esc(n)}">${avHTML(avCode({...e, o:i, x:0}))}<span>${esc(n)}</span></button>`).join("")}</div>
+    ${(OUTFIT_GROUPS[e.b] || [["", B.o.map((_, i) => i)]]).map(([gn, ids]) => `${gn ? `<h4>${gn}</h4>` : ""}<div class="pickgrid">${ids.filter(i => B.o[i]).map(i => `<button data-a="eo" data-v="${i}" class="${e.o === i ? "on" : ""}" title="${esc(B.o[i])}">${avHTML(avCode({...e, o:i, x:0, e:0}))}<span>${esc(B.o[i])}</span></button>`).join("")}</div>`).join("")}
+    <h3>التعبير</h3>
+    <div class="pickgrid">${MOODS.map((x, i) => `<button data-a="em" data-v="${i}" class="${(e.m || 0) === i ? "on" : ""}">${avHTML(avCode({...e, m:i, x:0}))}<span>${esc(x.n)}</span></button>`).join("")}</div>
     <h3>الإكسسوارات</h3>
-    <div class="pickgrid">${ACC.map((a, i) => a.only && a.only !== e.b ? "" : `<button data-a="ex" data-v="${i}" class="${e.x === i ? "on" : ""}">${avHTML(avCode({...e, x:i}))}<span>${esc(a.n)}</span></button>`).join("")}</div>
+    <div class="pickgrid"><button data-a="ex" data-v="0" class="${e.x === 0 ? "on" : ""}">${avHTML(avCode({...e, x:0}))}<span>بدون</span></button></div>
+    ${GROUPS.map(([gn, ids]) => [gn, ids.filter(i => !ACC[i].only || ACC[i].only === e.b)]).filter(([, ids]) => ids.length).map(([gn, ids]) => `<h4>${gn}</h4><div class="pickgrid">${ids.map(i => `<button data-a="ex" data-v="${i}" class="${e.x === i ? "on" : ""}">${avHTML(avCode({...e, x:i}))}<span>${esc(ACC[i].n)}</span></button>`).join("")}</div>`).join("")}
+    <h3>التأثيرات ✨</h3>
+    <div class="pickgrid">${FX.map((x, i) => `<button data-a="ee" data-v="${i}" class="${(e.e || 0) === i ? "on" : ""}">${avHTML(avCode({...e, e:i}))}<span>${esc(x.n)}</span></button>`).join("")}</div>
     <h3>الألوان</h3>
     <div class="colors">${COLORS.map((c, i) => `<button data-a="ec" data-v="${i}" class="${e.c === i ? "on" : ""}" style="background:${c[1]}" title="${esc(c[0])}"></button>`).join("")}</div>
     ${S.err ? `<p class="err">${esc(S.err)}</p>` : ""}
@@ -948,9 +1125,9 @@ function phWrite(){
   const badNow = bad && sent && norm(bad) === norm(sent);
   const q = `<div class="pq" style="--cc:${catCol(g.cat)}">${catTag(g.cat)}${picHTML(g.q.img)}<div class="qt">${esc(g.q.t)}</div>${hintHTML(g.q.h)}</div>`;
   if(sent && !badNow && !S.editing) return `<div class="phone withdock">${phTop()}${q}${whoRow()}
-    <div class="dock"><div class="sentbox">✓ وصل جوابك: <b>${esc(sent)}</b></div><div class="waitbar">بانتظار باقي اللاعبين</div><button class="lnk" data-a="reedit">عدّل جوابي</button></div></div>`;
+    <div class="dock"><div class="sentbox">📨 انرسل جوابك: <b>${esc(sent)}</b></div><div class="waitbar">بانتظار باقي اللاعبين</div><button class="lnk" data-a="reedit">عدّل جوابي</button></div></div>`;
   return `<div class="phone withdock">${roundBanner()}${phTop()}${q}${whoRow()}
-    ${badNow ? `<p class="err">😄 هذا هو الجواب الصح! اكتب جواب مزيّف ثاني</p>` : S.err ? `<p class="err">${esc(S.err)}</p>` : ""}
+    ${badNow ? `<p class="err bad">😄 جوابك طلع هو الصح! اكتب جواب مزيّف ثاني يخدعهم</p>` : S.err ? `<p class="err">${esc(S.err)}</p>` : ""}
     <div class="dock"><input id="fk" class="fakein" maxlength="60" placeholder="اكتب إجابة تخدع بها باقي اللاعبين" value="${esc(S.draft)}" autocomplete="off">
     <button class="gbtn wide dark" data-a="sendf">أجب</button></div></div>`;
 }
@@ -958,7 +1135,7 @@ function phVote(){
   const g = S.g, p = myP();
   const q = `<div class="pq slim" style="--cc:${catCol(g.cat)}">${catTag(g.cat)}${picHTML(g.q.img)}<div class="qt">${esc(g.q.t)}</div></div>`;
   const vi = S.votedKey === g.key ? S.votedIdx : p && p.vk === g.key ? p.v : null;
-  if(vi != null && g.opts && g.opts[vi] != null) return `<div class="phone withdock">${phTop()}${q}${whoRow()}<div class="dock"><div class="sentbox">✓ اخترت: <b>${esc(g.opts[vi])}</b></div><div class="waitbar">بانتظار باقي اللاعبين</div></div></div>`;
+  if(vi != null && g.opts && g.opts[vi] != null) return `<div class="phone withdock">${phTop()}${q}${whoRow()}<div class="dock"><div class="sentbox">🗳️ اخترت: <b>${esc(g.opts[vi])}</b></div><div class="waitbar">بانتظار باقي اللاعبين</div></div></div>`;
   return `<div class="phone withdock">${phTop()}${q}${whoRow()}${S.err ? `<p class="err">${esc(S.err)}</p>` : ""}
     <div class="dock"><span class="docktag">اختر إجابة</span><div class="votebtns grid2">${(g.opts || []).map((t, i) => `<button data-a="vote" data-v="${i}">${esc(t)}</button>`).join("")}</div></div></div>`;
 }
@@ -1017,11 +1194,11 @@ function morph(from, to){
   }
   for(let i = a.length - 1; i >= b.length; i--) from.removeChild(a[i]);
 }
-const tpl = document.createElement("template");
 /* الرسم مرة وحدة في كل إطار: لو جات أكثر من حالة أو ضغطة بنفس اللحظة نرسم مرة وحدة بس،
    بدل ما الجوال يعيد بناء الصفحة كلها كذا مرة ورا بعض (هذا كان سبب ثقل جوال المضيف) */
 // (ومعه مؤقّت احتياطي: بعض المتصفحات، مثل شاشات التلفاز، تأخّر الإطارات أحياناً)
-let rq = 0, rqT = 0;
+let rq = 0, rqT = 0, swapId = 0, vtBusy = false;
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function render(){ if(!rq){ rq = requestAnimationFrame(draw); rqT = setTimeout(draw, 60); } }
 function draw(){ cancelAnimationFrame(rq); clearTimeout(rqT); rq = 0; const t = performance.now(); try{ draw0(); }catch(e){ reportErr(e); } if(window.__tkPerf) window.__tkPerf.push([Math.round(performance.now() - t), S.g ? S.g.ph : ""]); }
 function draw0(){
@@ -1029,7 +1206,9 @@ function draw0(){
   // مرحلة جديدة؟ نخلي الشاشة القديمة لين لحظة البداية المشتركة، عشان الكل يشوفها بنفس الوقت
   if(g && g.t0 && S.role !== "home" && !S.edit && S.shownKey && g.key !== S.shownKey){
     const w = Math.min(g.t0 - syncNow(), lead(g) + 400);
-    if(w > 30){ S.holding = true; clearTimeout(S.holdT); S.holdT = setTimeout(render, w); return; }
+    if(!S.holding) S.holdAt = Date.now();
+    // احتياط: الانتظار ما يطول أكثر من ثانيتين مهما صار في الساعة
+    if(w > 30 && Date.now() - S.holdAt < 2000){ S.holding = true; clearTimeout(S.holdT); S.holdT = setTimeout(render, Math.min(w, 2000)); return; }
   }
   S.holding = false;
   if(g && g.ph === "write" && S.draftKey !== g.key){ S.draft = ""; S.draftKey = g.key; S.editing = false; }
@@ -1042,10 +1221,31 @@ function draw0(){
   S.shownKey = g ? g.key : null;
   if(html === lastHTML){ tickTimers(); return; }
   const sc = window.scrollY, same = app.firstElementChild && app.firstElementChild.getAttribute("data-k") === k;
-  tpl.innerHTML = html; morph(app, tpl.content); lastHTML = html;
-  if(S.role === "play" && same) window.scrollTo(0, sc);
-  else if(!same) window.scrollTo(0, 0);
-  tickTimers();
+  const id = ++swapId;
+  let done = false;
+  const swap = () => {
+    if(done || id !== swapId) return;    // انتنفذ، أو جات شاشة أحدث قبل ما يتنفذ هذا
+    done = true;
+    const t = document.createElement("template"); t.innerHTML = html;
+    try{ morph(app, t.content); }catch(e){ reportErr(e); app.innerHTML = html; }
+    lastHTML = html;
+    if(S.role === "play" && same) window.scrollTo(0, sc);
+    else if(!same) window.scrollTo(0, 0);
+    tickTimers();
+  };
+  // انتقال ناعم بين الشاشات: الشاشة القديمة تتلاشى والجديدة تطلع (على كرت الشاشة، ما يثقّل الجوال)،
+  // والشريط العلوي ثابت مكانه. المتصفحات القديمة تقلب عادي.
+  if(!same && app.firstElementChild && document.startViewTransition && !RM && !document.hidden && !vtBusy){
+    try{
+      vtBusy = true;
+      const vt = document.startViewTransition(swap), ok = () => {};
+      vt.ready.catch(ok); vt.updateCallbackDone.catch(ok);
+      vt.finished.catch(ok).finally(() => { vtBusy = false; });
+      // احتياط: لو المتصفح ما شغّل الانتقال (صفحة بالخلفية، جهاز ثقيل) نقلب الشاشة بنفسنا
+      setTimeout(() => { if(!done){ swap(); vtBusy = false; } }, 350);
+    }catch(e){ vtBusy = false; swap(); }
+  }
+  else swap();
   if(DEBUG) debugBox();
 }
 /* الأخطاء: تنكتب في وثيقة اللاعب (حقل er) عشان نقدر نعرف المشاكل اللي تصير في جوالات الناس */
@@ -1083,9 +1283,9 @@ app.addEventListener("click", e => {
   if(a === "adm"){ return adminCmd(v, b.dataset.x); }
   if(a === "hidetoggle"){ S.hideOpen = !S.hideOpen; return render(); }
   if(a === "eopen"){ S.edit = {n:S.me.n, ...avParse(S.me.a)}; return render(); }
-  if(a === "eb"){ S.edit.b = v; if(ACC[S.edit.x].only && ACC[S.edit.x].only !== v) S.edit.x = 0; S.edit.n = (document.getElementById("nm") || {}).value ?? S.edit.n; return render(); }
-  if(["eo","ex","ec"].includes(a)){ S.edit[a[1]] = +v; S.edit.n = (document.getElementById("nm") || {}).value ?? S.edit.n; return render(); }
-  if(a === "erand"){ S.edit = {n: (document.getElementById("nm") || {}).value ?? S.edit.n, ...avParse(avRandom())}; if(ACC[S.edit.x].only && ACC[S.edit.x].only !== S.edit.b) S.edit.x = 0; return render(); }
+  if(a === "eb"){ S.edit.b = v; S.edit.o = Math.min(S.edit.o, BASES[v].o.length - 1); S.edit.n = (document.getElementById("nm") || {}).value ?? S.edit.n; return render(); }
+  if(["eo","ex","ec","ee","em"].includes(a)){ S.edit[a[1]] = +v; S.edit.n = (document.getElementById("nm") || {}).value ?? S.edit.n; return render(); }
+  if(a === "erand"){ S.edit = {n: (document.getElementById("nm") || {}).value ?? S.edit.n, ...avParse(avRandom())}; return render(); }
   if(a === "esave"){ S.edit.n = (document.getElementById("nm") || {}).value || ""; return playSave(); }
   if(a === "pc") return playSend("c", v);
   if(a === "sendf"){ const t = ((document.getElementById("fk") || {}).value || "").trim(); if(!t) return; S.draft = t; S.editing = false; return playSend("f", t); }
@@ -1107,5 +1307,5 @@ if(/^[A-Za-z]{4}$/.test(h) && savedHost && savedHost.code === h.toUpperCase() &&
 else if(/^[A-Za-z]{4}$/.test(h)) playJoin(h);
 else if(h === "host" && lsGet(HOST_KEY)) hostResume(lsGet(HOST_KEY));
 else render();
-window.TK = {S, avHTML, FACES, ACC, COLORS};
+window.TK = {S, Q, avHTML, FACES, ACC, FX, MOODS, COLORS};
 })();
