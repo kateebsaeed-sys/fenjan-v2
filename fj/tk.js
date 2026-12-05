@@ -1197,7 +1197,7 @@ function morph(from, to){
 /* الرسم مرة وحدة في كل إطار: لو جات أكثر من حالة أو ضغطة بنفس اللحظة نرسم مرة وحدة بس،
    بدل ما الجوال يعيد بناء الصفحة كلها كذا مرة ورا بعض (هذا كان سبب ثقل جوال المضيف) */
 // (ومعه مؤقّت احتياطي: بعض المتصفحات، مثل شاشات التلفاز، تأخّر الإطارات أحياناً)
-let rq = 0, rqT = 0, swapId = 0, vtBusy = false;
+let rq = 0, rqT = 0, swapId = 0;
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function render(){ if(!rq){ rq = requestAnimationFrame(draw); rqT = setTimeout(draw, 60); } }
 function draw(){ cancelAnimationFrame(rq); clearTimeout(rqT); rq = 0; const t = performance.now(); try{ draw0(); }catch(e){ reportErr(e); } if(window.__tkPerf) window.__tkPerf.push([Math.round(performance.now() - t), S.g ? S.g.ph : ""]); }
@@ -1233,19 +1233,9 @@ function draw0(){
     else if(!same) window.scrollTo(0, 0);
     tickTimers();
   };
-  // انتقال ناعم بين الشاشات: الشاشة القديمة تتلاشى والجديدة تطلع (على كرت الشاشة، ما يثقّل الجوال)،
-  // والشريط العلوي ثابت مكانه. المتصفحات القديمة تقلب عادي.
-  if(!same && app.firstElementChild && document.startViewTransition && !RM && !document.hidden && !vtBusy){
-    try{
-      vtBusy = true;
-      const vt = document.startViewTransition(swap), ok = () => {};
-      vt.ready.catch(ok); vt.updateCallbackDone.catch(ok);
-      vt.finished.catch(ok).finally(() => { vtBusy = false; });
-      // احتياط: لو المتصفح ما شغّل الانتقال (صفحة بالخلفية، جهاز ثقيل) نقلب الشاشة بنفسنا
-      setTimeout(() => { if(!done){ swap(); vtBusy = false; } }, 350);
-    }catch(e){ vtBusy = false; swap(); }
-  }
-  else swap();
+  // انتقال ناعم: الشاشة الجديدة تطلع بتلاشي (opacity بس). شلنا View Transitions لأنها تعلق في سفاري الآيفون مع الكيبورد
+  swap();
+  if(!same && !RM && app.firstElementChild) app.firstElementChild.classList.add("tkin");
   if(DEBUG) debugBox();
 }
 /* الأخطاء: تنكتب في وثيقة اللاعب (حقل er) عشان نقدر نعرف المشاكل اللي تصير في جوالات الناس */

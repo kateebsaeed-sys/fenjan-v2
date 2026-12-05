@@ -513,13 +513,6 @@ button{touch-action:manipulation}
 
 /* ===== ٥ ديسمبر ===== */
 /* انتقال ناعم بين الشاشات: تلاشي مع حركة بسيطة، والشريط العلوي يبقى مكانه */
-::view-transition-old(root){animation:vtOut .2s ease-in both}
-::view-transition-new(root){animation:vtIn .28s cubic-bezier(.2,.8,.25,1) both}
-@keyframes vtOut{to{opacity:0;transform:scale(.985)}}
-@keyframes vtIn{from{opacity:0;transform:translateY(10px) scale(1.01)}}
-.phtop.game{view-transition-name:tkhud}
-::view-transition-group(tkhud){animation-duration:.25s}
-@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 /* «انرسل جوابك» لونه بنفسجي، عشان ما ينفهم إنه جواب صح (الأخضر للصح بس) */
 .dock .sentbox{background:linear-gradient(180deg,#6a2a86,#4a1a62);border:3px solid #c9a4e0;color:#fff}
 .dock .sentbox b{color:#fff3c4}
@@ -527,5 +520,7 @@ button{touch-action:manipulation}
 .err.bad{background:#ffb02e;color:#3a1600;border:3px solid #c06a00;font-weight:800;font-size:16px;padding:10px 12px;animation:shake .45s both}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .phone.edit h4{margin:10px 4px 4px;font-size:14px;color:#ffe9a8;opacity:.9}
-.tvtop{view-transition-name:tvhud}
 .av img.bd{inset:auto;position:absolute;height:auto;object-fit:fill}
+/* انتقال الشاشات: تلاشي بسيط بالشفافية بس (بدون transform عشان ما يخرّب الأشرطة الثابتة والكيبورد) */
+.tkin{animation:tkIn .22s ease-out both}
+@keyframes tkIn{from{opacity:0}}
