@@ -228,7 +228,7 @@ end $$;
 -- ---------- owner functions ----------
 create or replace function public.fj_admin_make_codes(p_n int, p_games int, p_note text) returns jsonb
 language plpgsql security definer set search_path = public, extensions as $$
-declare abc text := '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'; out jsonb := '[]'::jsonb; i int; j int; b bytea; v text;
+declare abc text := '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'; v_out jsonb := '[]'::jsonb; i int; j int; b bytea; v text;
 begin
   if not fj_is_admin() then raise exception 'admin'; end if;
   if p_n not between 1 and 200 or p_games not between 1 and 100 then raise exception 'range'; end if;
@@ -238,12 +238,12 @@ begin
     for j in 0..7 loop v := v || substr(abc, (get_byte(b, j) % 32) + 1, 1); end loop;
     begin
       insert into fj_codes(code, games, note) values (v, p_games, nullif(trim(p_note), ''));
-      out := out || to_jsonb('FJ-' || substr(v, 1, 4) || '-' || substr(v, 5, 4));
+      v_out := v_out || to_jsonb('FJ-' || substr(v, 1, 4) || '-' || substr(v, 5, 4));
       i := i + 1;
     exception when unique_violation then null;
     end;
   end loop;
-  return out;
+  return v_out;
 end $$;
 
 create or replace function public.fj_admin_codes() returns jsonb

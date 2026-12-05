@@ -7,7 +7,7 @@
    Categories that are not built-in (برايفت) are played from the page as before. Letters and الخدعة are untouched. */
 {
 const SB_URL = "https://mjvocaygevxjzwnyedii.supabase.co";
-const SB_KEY = "__SB_PUBLISHABLE_KEY__";          // public "publishable" key, safe in the page
+const SB_KEY = "sb_publishable_cKks6wymjk90-y0BFQ41Og_GYP7q9GC";          // public "publishable" key, safe in the page
 const SB_JS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";
 const BUY = {price: "نصف ريال = 3 لعبات", wa: "", mail: "fenjan.om@gmail.com"};   // wa: WhatsApp number like 9689xxxxxxx
 const LSPQ = "fj_pq", LSDEV = "fj_dev", SSRES = "fj_resume", PQ_MAX = 400;
