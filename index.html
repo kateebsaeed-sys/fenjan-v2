@@ -486,6 +486,7 @@ document.documentElement.lang = "ar";
 document.documentElement.dir = "rtl";
 
 /* ---------- Built-in questions (level 1 = 200, 2 = 400, 3 = 600) ---------- */
+const SCI = ["sci01"];
 const BUILTIN = [
  {id:"history", name:"تاريخ عُمان", icon:"📜", qs:[
   [1,"في أي سنة تولّى السلطان قابوس بن سعيد الحكم؟","1970","",{type:"closest",num:1970}],
@@ -5891,6 +5892,16 @@ const BUILTIN = [
   [3, "ما أكبر جزيرة في سلطنة عُمان؟", "جزيرة مصيرة", "", {"src": ["https://en.wikipedia.org/wiki/Masirah_Island"], "ansMedia": {"id": "dg/om-a6.jpg", "kind": "image"}, "credit": "الصورة: NASA — Public domain — ويكيميديا كومنز"}]
  ]},
 /* dg:end */
+/* sci:begin */
+ {id:"sci01", name:"الفلك والفضاء", icon:"🔭", qs:[
+  [1, "ما أصغر كوكب في المجموعة الشمسية؟", "عطارد", "قطر عطارد أصغر من قطر أي كوكب آخر في المجموعة الشمسية.", {"src": ["https://science.nasa.gov/mercury/facts/"], "ansMedia": {"id": "sci/a01.webp", "kind": "image"}, "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington"}],
+  [1, "ما اسم العاصفة الشهيرة التي تظهر على المشتري على هيئة بقعة حمراء؟", "البقعة الحمراء العظيمة — يُقبل أيضاً: البقعة الحمراء الكبرى", "تدور هذه العاصفة في الغلاف الجوي للمشتري.", {"src": ["https://science.nasa.gov/jupiter/jupiter-facts/"], "ansMedia": {"id": "sci/a02.webp", "kind": "image"}, "credit": "NASA/JPL/Space Science Institute"}],
+  [2, "على أي كوكب يقع البركان الدرعي أوليمبوس مونس؟", "المريخ", "أوليمبوس مونس بركان درعي على المريخ.", {"src": ["https://science.nasa.gov/svs/mars-olympus-mons/"], "ansMedia": {"id": "sci/a03.webp", "kind": "image"}, "credit": "NASA/JPL-Caltech"}],
+  [2, "ما اسم الكوكب القزم الذي زاره مسبار «داون» في حزام الكويكبات الرئيسي؟", "سيريس", "دخل مسبار داون مدار سيريس عام 2015.", {"src": ["https://science.nasa.gov/dwarf-planets/ceres/facts/"], "ansMedia": {"id": "sci/a04.webp", "kind": "image"}, "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA"}],
+  [3, "أيّ قمر لزحل يقذف بخار الماء وحبيبات الجليد من شقوق قرب قطبه الجنوبي؟", "إنسيلادوس — يُقبل أيضاً: إنسيلادُس", "رصدت المركبة كاسيني الأعمدة المتصاعدة من المنطقة القطبية الجنوبية.", {"src": ["https://science.nasa.gov/saturn/moons/enceladus/"], "ansMedia": {"id": "sci/a05.webp", "kind": "image"}, "credit": "NASA/JPL/Space Science Institute"}],
+  [3, "ما اسم أكبر أقمار نبتون، الذي يدور حوله بعكس اتجاه دوران نبتون حول محوره؟", "تريتون", "يُسمّى هذا النوع من الحركة المدار التراجعي.", {"src": ["https://science.nasa.gov/neptune/moons/triton/"], "ansMedia": {"id": "sci/a06.webp", "kind": "image"}, "credit": "NASA/JPL/USGS"}]
+ ]},
+/* sci:end */
 ];
 const LEVEL_PTS = {1:200,2:400,3:600};
 const LEVEL_NAME = {1:"سهل · 200",2:"متوسط · 400",3:"صعب · 600"};
@@ -6341,6 +6352,7 @@ function vHome(){
   const groups = [
     {h:"فئات عُمان", cls:"", list: cats.filter(c=>OMAN.includes(c.id))},
     {h:"ثقافة عامة", cls:"g", list: cats.filter(isGen)},
+    {h:"علوم", cls:"g", list: cats.filter(c=>SCI.includes(c.id))},
     {h:"إسلاميات", cls:"", list: cats.filter(c=>ISL.includes(c.id))},
     {h:"كرة القدم", cls:"p", list: cats.filter(c=>FOOT.includes(c.id))},
     {h:"دول وجغرافيا", cls:"g", list: cats.filter(c=>GEOG.includes(c.id))},
@@ -6350,7 +6362,7 @@ function vHome(){
     {h:"ألعاب العقل", cls:"g", list: cats.filter(c=>MIND.includes(c.id))},
     {h:"تحدي الصور", cls:"p", list: cats.filter(c=>PICS.includes(c.id))},
     {h:"ولا كلمة 🎭", cls:"g", list: cats.filter(c=>WK.includes(c.id))},
-    {h:"فئات القروب", cls:"p", list: cats.filter(c=>!MIND.includes(c.id) && !PICS.includes(c.id) && !WK.includes(c.id) && !LANG.includes(c.id) && !ENG.includes(c.id) && !OMAN.includes(c.id) && !isGen(c) && !ISL.includes(c.id) && !FOOT.includes(c.id) && !GEOG.includes(c.id) && !FAME.includes(c.id))}
+    {h:"فئات القروب", cls:"p", list: cats.filter(c=>!SCI.includes(c.id) && !MIND.includes(c.id) && !PICS.includes(c.id) && !WK.includes(c.id) && !LANG.includes(c.id) && !ENG.includes(c.id) && !OMAN.includes(c.id) && !isGen(c) && !ISL.includes(c.id) && !FOOT.includes(c.id) && !GEOG.includes(c.id) && !FAME.includes(c.id))}
   ].filter(g=>g.list.length);
   return `<div class="view">${topbar(``)}
   <section class="hero">
@@ -7272,9 +7284,9 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 </script>
 
 <link rel="stylesheet" href="fj/v2.css?v=1203tr">
-<script src="fj/art.js"></script>
+<script src="fj/art.js?v=sci1"></script>
 <script src="fj/bmap.js"></script>
-<script src="fj/v2.js?v=1203tr"></script>
+<script src="fj/v2.js?v=1203tr-sci1"></script>
 <script src="fj/en-data.js?v=7"></script>
 <script src="fj/en.js?v=1"></script>
 <script src="fj/priv.js?v=3"></script>

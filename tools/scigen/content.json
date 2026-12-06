@@ -1,0 +1,71 @@
+{
+  "id": "sci01",
+  "name": "الفلك والفضاء",
+  "icon": "🔭",
+  "questions": [
+    {
+      "level": 1,
+      "question": "ما أصغر كوكب في المجموعة الشمسية؟",
+      "answer": "عطارد",
+      "accepted": [],
+      "explain": "قطر عطارد أصغر من قطر أي كوكب آخر في المجموعة الشمسية.",
+      "src": "https://science.nasa.gov/mercury/facts/",
+      "image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia16/pia16853/PIA16853.jpg?fit=clip&h=1080&w=1536",
+      "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington"
+    },
+    {
+      "level": 1,
+      "question": "ما اسم العاصفة الشهيرة التي تظهر على المشتري على هيئة بقعة حمراء؟",
+      "answer": "البقعة الحمراء العظيمة",
+      "accepted": [
+        "البقعة الحمراء الكبرى"
+      ],
+      "explain": "تدور هذه العاصفة في الغلاف الجوي للمشتري.",
+      "src": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/p/i/a/0/PIA04866-1.jpg?fit=clip&h=1080&w=1536",
+      "credit": "NASA/JPL/Space Science Institute"
+    },
+    {
+      "level": 2,
+      "question": "على أي كوكب يقع البركان الدرعي أوليمبوس مونس؟",
+      "answer": "المريخ",
+      "accepted": [],
+      "explain": "أوليمبوس مونس بركان درعي على المريخ.",
+      "src": "https://science.nasa.gov/svs/mars-olympus-mons/",
+      "image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/m/mars-globe-valles-marineris-enhanced.jpg?fit=clip&h=1080&w=1536",
+      "credit": "NASA/JPL-Caltech"
+    },
+    {
+      "level": 2,
+      "question": "ما اسم الكوكب القزم الذي زاره مسبار «داون» في حزام الكويكبات الرئيسي؟",
+      "answer": "سيريس",
+      "accepted": [],
+      "explain": "دخل مسبار داون مدار سيريس عام 2015.",
+      "src": "https://science.nasa.gov/dwarf-planets/ceres/facts/",
+      "image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia19/pia19562/PIA19562.jpg?fit=clip&h=1200&w=1536",
+      "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA"
+    },
+    {
+      "level": 3,
+      "question": "أيّ قمر لزحل يقذف بخار الماء وحبيبات الجليد من شقوق قرب قطبه الجنوبي؟",
+      "answer": "إنسيلادوس",
+      "accepted": [
+        "إنسيلادُس"
+      ],
+      "explain": "رصدت المركبة كاسيني الأعمدة المتصاعدة من المنطقة القطبية الجنوبية.",
+      "src": "https://science.nasa.gov/saturn/moons/enceladus/",
+      "image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia11/pia11126/PIA11126.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1080&w=1536",
+      "credit": "NASA/JPL/Space Science Institute"
+    },
+    {
+      "level": 3,
+      "question": "ما اسم أكبر أقمار نبتون، الذي يدور حوله بعكس اتجاه دوران نبتون حول محوره؟",
+      "answer": "تريتون",
+      "accepted": [],
+      "explain": "يُسمّى هذا النوع من الحركة المدار التراجعي.",
+      "src": "https://science.nasa.gov/neptune/moons/triton/",
+      "image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/2/219_PIA00317.jpg?fit=clip&h=1080&w=1536",
+      "credit": "NASA/JPL/USGS"
+    }
+  ]
+}
