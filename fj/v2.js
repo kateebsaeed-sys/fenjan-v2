@@ -62,6 +62,7 @@ const GROUPS = [
   {k:"private", h:"برايفت 🔒", f:c=>!!c.priv},
   {k:"oman", h:"فئات عُمان", f:c=>OMAN.includes(c.id)},
   {k:"general", h:"ثقافة عامة", f:isGen},
+  {k:"science", h:"علوم", f:c=>SCI.includes(c.id)},
   {k:"islamic", h:"إسلاميات", f:c=>ISL.includes(c.id)},
   {k:"football", h:"كرة القدم", f:c=>FOOT.includes(c.id)},
   {k:"geo", h:"دول وجغرافيا", f:c=>GEOG.includes(c.id), sort:(a,b)=>GEOG.indexOf(a.id)-GEOG.indexOf(b.id)},
@@ -71,7 +72,7 @@ const GROUPS = [
   {k:"mind", h:"ألعاب العقل", f:c=>MIND.includes(c.id)},
   {k:"pics", h:"تحدي الصور", f:c=>PICS.includes(c.id)},
   {k:"wk", h:"ولا كلمة", f:c=>WK.includes(c.id)},
-  {k:"group", h:"فئات القروب", f:c=>![...OMAN,...ISL,...FOOT,...GEOG,...MIND,...PICS,...WK,...LANG,...ENG,...FAME].includes(c.id) && !isGen(c) && !c.priv}
+  {k:"group", h:"فئات القروب", f:c=>![...OMAN,...ISL,...FOOT,...GEOG,...MIND,...PICS,...WK,...LANG,...ENG,...FAME,...SCI].includes(c.id) && !isGen(c) && !c.priv}
 ];
 const groupCats = g => { const l = allCats().filter(g.f); return g.sort ? l.sort(g.sort) : l; };
 window.FJ_GROUPS = GROUPS; window.FJ_groupCats = groupCats;
