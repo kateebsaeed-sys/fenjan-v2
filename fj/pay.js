@@ -17,6 +17,10 @@ const BUY = {wa: "96876915234", mail: "fenjan.om@gmail.com", packs: [
   {n: "باقة المجلس", g: 12, p: "8.000"}
 ]};
 const LSPQ = "fj_pq", LSDEV = "fj_dev", SSRES = "fj_resume", PQ_MAX = 400;
+const LSGIFT = "fj_gift", LSREF = "fj_ref";        // a gift code or a friend's invite code from the link, kept through the Google sign-in
+let giftMode = false;
+const lsGet = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
+const lsSet = (k, v) => { try{ v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); }catch(e){} };
 
 let sb = null, sbP = null, me = null, busy = false, prepared = null, forced = null, startTour = false, modalState = null;
 const PACKN = window.FJPACKN || {};
@@ -193,14 +197,28 @@ async function openAccount(){
 const G_ICON = `<svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
 function buyHTML(){
   const gw = g => g === 1 ? "لعبة" : g === 2 ? "لعبتين" : g <= 10 ? g + " لعبات" : g + " لعبة";
+  const one = +BUY.packs[0].p / BUY.packs[0].g;
   const row = k => {
-    const t = `أبغى أشتري ${k.n} (${gw(k.g)} بـ${k.p} ر.ع) من فنجان`;
-    const inner = `<span class="fjp-pn">${e_(k.n)}${k.best ? ' <i>الأكثر طلباً</i>' : ""}</span><span class="fjp-pg">${e_(gw(k.g))}</span><b class="fjp-pp">${e_(k.p)} ر.ع</b>`;
+    const t = giftMode ? `أبغى أشتري ${k.n} (${gw(k.g)} بـ${k.p} ر.ع) من فنجان هدية لشخص 🎁` : `أبغى أشتري ${k.n} (${gw(k.g)} بـ${k.p} ر.ع) من فنجان`;
+    const save = Math.round((1 - (+k.p / k.g) / one) * 100);
+    const inner = `<span class="fjp-pn"><span>${e_(k.n)}</span>${k.best ? ' <i>الأكثر طلباً</i>' : ""}${save >= 5 ? `<em>وفّر ${save}٪</em>` : ""}</span><span class="fjp-pg">${e_(gw(k.g))}</span><b class="fjp-pp">${e_(k.p)} ر.ع</b>`;
     return BUY.wa ? `<a class="fjp-pk${k.best ? " best" : ""}" href="https://wa.me/${e_(BUY.wa)}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="fjp-pk">${inner}</div>`;
   };
-  return `<div class="fjp-buy"><b>🎟️ اشترِ رصيد لعبات</b><div class="fjp-pks">${BUY.packs.map(row).join("")}</div>
-    <small>${BUY.wa ? "اضغط الباقة وتوصلك رسالة واتساب، وبعد الدفع يوصلك كود تفعّله هنا." : `للشراء تواصل معنا: <span dir="ltr">${e_(BUY.mail)}</span>`}</small>
-    <small>الرصيد ما ينتهي • البطولة كاملة = لعبتين</small></div>`;
+  const corp = "السلام عليكم، أبغى أعرف عن باقات فنجان للجهات (مدرسة / شركة / فعالية)";
+  return `<div class="fjp-buy"><b>🎟️ اشترِ رصيد لعبات</b>
+    ${BUY.wa ? `<div class="fjp-tabs" role="tablist"><button type="button" role="tab" aria-selected="${!giftMode}" data-fjp="gift-off">لي</button><button type="button" role="tab" aria-selected="${giftMode}" data-fjp="gift-on">🎁 هدية لشخص</button></div>` : ""}
+    <div class="fjp-pks">${BUY.packs.map(row).join("")}</div>
+    <small>${!BUY.wa ? `للشراء تواصل معنا: <span dir="ltr">${e_(BUY.mail)}</span>` : giftMode ? "اضغط الباقة وتوصلك رسالة واتساب. بعد الدفع نرسل لك رابط هدية ترسله لمن تبي، ويتفعّل له بضغطة." : "اضغط الباقة وتوصلك رسالة واتساب، وبعد الدفع يوصلك كود تفعّله هنا."}</small>
+    <small>الرصيد ما ينتهي • البطولة كاملة = لعبتين</small>
+    ${BUY.wa ? `<a class="fjp-corp" href="https://wa.me/${e_(BUY.wa)}?text=${encodeURIComponent(corp)}" target="_blank" rel="noopener">🏢 مدرسة أو شركة أو فعالية؟ عندنا باقات خاصة</a>` : ""}</div>`;
+}
+function inviteLink(){ return me && me.ref ? location.origin + location.pathname + "?ref=" + me.ref : ""; }
+function inviteHTML(){
+  if(!me || !me.ref) return "";
+  return `<div class="fjp-inv"><b>👫 ادعُ صديق وخذ لعبة</b>
+    <small>أرسل رابطك لصديق. لما يسجّل ويلعب لعبته المجانية الأولى، تنضاف لك لعبة مجانية.</small>
+    <button type="button" class="fjp-gold" data-fjp="invite">أرسل رابط الدعوة</button>
+    <small>${me.refs ? `انضم بدعوتك: <b>${me.refs}</b> ${me.refs === 1 ? "صديق" : "أصدقاء"} 🎉` : "ما انضم أحد بدعوتك بعد"}</small></div>`;
 }
 function codeHTML(){
   return `<form class="fjp-code" data-fjp="redeem"><input id="fjpcode" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="FJ-XXXX-XXXX" aria-label="كود التفعيل"><button class="fjp-gold" type="submit">فعّل</button></form><p class="fjp-msg" id="fjpmsg" role="status"></p>`;
@@ -223,13 +241,17 @@ function body(st){
     case "credits": case "credits-tour": case "credits-letters": return `<h3>${st === "credits-tour" ? "البطولة تحتاج لعبتين من رصيدكم" : st === "credits-letters" ? "لعبة الحروف المجانية انلعبت 🔤" : "خلصت لعباتكم 🎟️"}</h3>
       <p>${st === "credits-tour" ? "البطولة كاملة بكل مبارياتها تنحسب لعبتين بس." : st === "credits-letters" ? "الرصيد واحد لكل الألعاب: لعبة الحروف بلعبة من رصيدكم." : "اللعبة المجانية انلعبت، وكل لعبة جديدة تحتاج رصيد."} رصيدكم الحين: <b>${n}</b></p>
       ${codeHTML()}${buyHTML()}<button class="fjp-link" data-fjp="close">رجوع</button>`;
+    case "gift": return `<div class="fjp-big">🎁</div><h3>وصلتك هدية من فنجان!</h3>
+      <p>سجّل دخولك بحساب Google، والكود <b dir="ltr">${e_(lsGet(LSGIFT) || "")}</b> يتفعّل لك على طول.</p>
+      <button class="fjp-google" data-fjp="google">${G_ICON}<span>ادخل بحساب Google</span></button>
+      <small class="fjp-note"><a href="privacy.html" style="color:#ffe7b0">سياسة الخصوصية</a> • <a href="terms.html" style="color:#ffe7b0">الشروط</a></small>`;
     case "tourfull": return `<h3>البطولة خلصت مبارياتها</h3><p>ابدأوا بطولة جديدة من شاشة البطولة.</p><button class="fjp-gold" data-fjp="close">تمام</button>`;
     case "resume": return `<h3>أهلاً ${e_((me && me.email || "").split("@")[0])} 👋</h3>
       <p>${me && me.free ? "🎁 عندكم لعبة مجانية جاهزة." : `رصيدكم: <b>${n}</b>`}</p>
       <p class="fjp-msg" id="fjpmsg" role="status"></p><button class="fjp-gold" data-fjp="go">ابدأ اللعب ▶</button><button class="fjp-link" data-fjp="close">لاحقاً</button>`;
     case "account": return `<h3>حسابي</h3><p class="fjp-mail" dir="ltr">${e_(me.email || "")}</p>
       <div class="fjp-bal"><div><b>${n}</b><small>لعبات في رصيدك</small></div>${me.free ? `<div><b>🎁</b><small>لعبة فئات مجانية</small></div>` : ""}${me.lfree ? `<div><b>🔤</b><small>لعبة حروف مجانية</small></div>` : ""}</div>
-      <p class="fjp-sub">عندك كود؟ اكتبه هنا:</p>${codeHTML()}${buyHTML()}
+      <p class="fjp-sub">عندك كود؟ اكتبه هنا:</p>${codeHTML()}${inviteHTML()}${buyHTML()}
       <div class="fjp-row">${me.admin ? `<a class="fjp-link" href="admin.html">⚙️ صفحة المالك</a>` : ""}<button class="fjp-link" data-fjp="signout">تسجيل خروج</button><button class="fjp-link" data-fjp="close">إغلاق</button></div>`;
   }
   return "";
@@ -256,6 +278,19 @@ async function onModal(ev){
   if(a === "bg"){ if(modalState !== "loading") close(); return; }
   if(a === "close"){ close(); try{ sessionStorage.removeItem(SSRES); }catch(e){} return; }
   if(a === "try"){ close(); window.FJTRY && FJTRY.start(); return; }
+  if(a === "gift-on" || a === "gift-off"){
+    giftMode = a === "gift-on";
+    const inp = $("fjpcode"), v = inp ? inp.value : ""; open(modalState); const i2 = $("fjpcode"); if(i2) i2.value = v;
+    return;
+  }
+  if(a === "invite"){
+    const url = inviteLink(); if(!url) return;
+    const text = "تعال جرّب فنجان، لعبة الجمعات العُمانية ☕ أول لعبة مجانية:";
+    if(navigator.share){ try{ await navigator.share({title: "فنجان", text, url}); }catch(e){} return; }
+    try{ await navigator.clipboard.writeText(text + " " + url); toast("✓ انسخ رابط الدعوة، أرسله لصديقك"); }
+    catch(e){ prompt("انسخ رابط الدعوة:", url); }
+    return;
+  }
   if(a === "go"){ close(); try{ sessionStorage.removeItem(SSRES); }catch(e){} if(ui.pickCats.length === 6) startGame(); return; }
   if(a === "google"){
     try{
@@ -325,6 +360,38 @@ startLetters = async function(){
   } finally { lbusy = false; }
 };
 
+/* ---------- a gift link (?gift=) or an invite link (?ref=) ---------- */
+function readLinks(){
+  let u; try{ u = new URL(location.href); }catch(e){ return; }
+  const g = u.searchParams.get("gift"), r = u.searchParams.get("ref");
+  if(!g && !r) return;
+  if(g && /^[A-Za-z0-9-]{6,24}$/.test(g)) lsSet(LSGIFT, g.toUpperCase());
+  if(r && /^[A-Za-z0-9]{4,12}$/.test(r) && !lsGet(LSREF)) lsSet(LSREF, r.toUpperCase());
+  u.searchParams.delete("gift"); u.searchParams.delete("ref");
+  history.replaceState(null, "", u.pathname + (u.search || "") + u.hash);
+}
+async function pending(){
+  if(!me) return false;
+  const ref = lsGet(LSREF);
+  if(ref){
+    try{ await rpc("fj_ref_claim", {p_code: ref}); lsSet(LSREF, null); }
+    catch(e){ if(/fj_ref_claim|function/i.test(e.message)) lsSet(LSREF, null); }     // keep it only after a network error
+  }
+  const gift = lsGet(LSGIFT);
+  if(!gift) return false;
+  let r; try{ r = await rpc("fj_redeem", {p_code: gift}); }catch(e){ return false; }
+  lsSet(LSGIFT, null);
+  if(r.ok) me.credits = r.credits;
+  chip(); open("account");
+  const m = $("fjpmsg");
+  if(m){
+    m.className = "fjp-msg " + (r.ok ? "ok" : "bad");
+    m.textContent = r.ok ? `🎁 تفعّلت الهدية! انضاف لرصيدكم ${r.added} ${r.added === 1 ? "لعبة" : r.added === 2 ? "لعبتين" : "لعبات"}`
+      : r.reason === "used" ? "كود الهدية هذا مستخدم من قبل" : r.reason === "wait" ? "محاولات كثيرة، جرّب بعد ساعة" : "كود الهدية غلط";
+  }
+  return true;
+}
+
 window.FJPAY = { open, close, signedIn: () => !!(me || hasToken()), get me(){ return me; } };
 
 /* ---------- styles ---------- */
@@ -363,6 +430,14 @@ css.textContent = `
 .fjp-pk{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.07);border:1.5px solid rgba(229,182,85,.45);color:inherit;text-decoration:none}
 .fjp-pk.best{border-color:#e9a92a;background:rgba(233,169,42,.16)}
 .fjp-pn{font-weight:700;text-align:start}.fjp-pn i{font-style:normal;font-size:11px;background:#e9a92a;color:#4a1508;border-radius:999px;padding:1px 7px;margin-inline-start:4px}
+.fjp-pn{display:flex;flex-wrap:wrap;align-items:center;gap:3px 0}.fjp-pn>span{white-space:nowrap}.fjp-pn i{white-space:nowrap}
+.fjp-pn em{font-style:normal;font-size:11px;background:#1f8f4e;color:#eafff2;border-radius:999px;padding:1px 7px;margin-inline-start:4px;white-space:nowrap}
+.fjp-tabs{display:flex;gap:4px;background:rgba(74,12,21,.6);border:1.5px solid rgba(229,182,85,.5);border-radius:999px;padding:3px;margin:6px 0 2px}
+.fjp-tabs button{background:none;border:0;color:#ffe7b0;border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px;cursor:pointer}
+.fjp-tabs button[aria-selected="true"]{background:linear-gradient(180deg,#ffe089,#e9a92a);color:#4a1508}
+.fjp-corp{display:block;margin-top:6px;color:#ffe7b0;font-size:13.5px;font-weight:700}
+.fjp-inv{display:grid;gap:6px;justify-items:center;margin:10px 0 4px;padding:10px;border:1.5px solid rgba(127,224,168,.6);border-radius:14px;background:rgba(31,143,78,.14)}
+.fjp-inv small{opacity:.9;line-height:1.6}.fjp-inv .fjp-gold{font-size:15px;padding:7px 20px}
 .fjp-pg{opacity:.85;font-size:14px}.fjp-pp{color:#ffd97a;white-space:nowrap}
 .fjp-mail{opacity:.85;font-size:13px;margin-top:-4px}
 .fjp-bal{display:flex;gap:10px;justify-content:center;margin:6px 0 10px}
@@ -383,8 +458,9 @@ document.head.appendChild(css);
   let returning = false, hasSession = false;
   try{ returning = new URLSearchParams(location.search).has("code"); }catch(e){}
   try{ hasSession = Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k)); }catch(e){}
+  readLinks();
   chip();
-  if(!returning && !hasSession) return;
+  if(!returning && !hasSession){ if(lsGet(LSGIFT)){ open("gift"); loadSB().catch(() => {}); } return; }
   try{
     await loadSB();
     if(returning){ for(let i = 0; i < 20 && !(await session()); i++) await new Promise(r => setTimeout(r, 150)); }
@@ -397,8 +473,10 @@ document.head.appendChild(css);
         ui.pickCats = res.cats; ui.fjPacks = res.packs || {}; ui.teamA = res.a || ui.teamA; ui.teamB = res.b || ui.teamB; if(res.secs) ui.seconds = res.secs;
         ui.fjs = "teams"; render(); open("resume");
       }
-      else if(me) toast(me.free ? "🎁 أهلاً! عندكم لعبة مجانية" : `🎟️ أهلاً! رصيدكم ${me.credits}`);
+      else if(me && !lsGet(LSGIFT)) toast(me.free ? "🎁 أهلاً! عندكم لعبة مجانية" : `🎟️ أهلاً! رصيدكم ${me.credits}`);
     }
+    if(!me && lsGet(LSGIFT)) open("gift");
+    await pending();
     render();
   }catch(e){}
 })();

@@ -18,6 +18,8 @@ section{background:linear-gradient(180deg,#7f1b29,#5a101a);border:3px solid var(
 label{display:inline-flex;flex-direction:column;gap:3px;font-size:13px;margin:0 0 8px 8px}
 input{border:2px solid var(--gold);border-radius:10px;padding:7px 10px;font-size:15px;background:var(--cream);color:var(--ink);min-width:0}
 input[type=number]{width:90px}
+select{border:2px solid var(--gold);border-radius:10px;padding:7px 8px;font-size:15px;background:var(--cream);color:var(--ink)}
+.tag{display:inline-block;font-size:11.5px;border-radius:999px;padding:0 7px;background:rgba(229,182,85,.25);white-space:nowrap}
 button{background:linear-gradient(180deg,#ffe089,#e9a92a);color:#4a1508;border:2px solid #fff2c4;border-radius:999px;padding:7px 18px;font-weight:700;font-size:15px;cursor:pointer}
 button.sec{background:#5e1019;color:#ffe7b0;border-color:var(--gold)}
 button:disabled{opacity:.5;cursor:default}
@@ -40,12 +42,34 @@ td.c{font-family:ui-monospace,monospace;direction:ltr;text-align:left;white-spac
 
   <section><h2>🎟️ توليد أكواد</h2>
     <div class="row">
-      <label>عدد الأكواد<input type="number" id="cn" value="10" min="1" max="200"></label>
-      <label>لعبات لكل كود<input type="number" id="cg" value="3" min="1" max="100"></label>
+      <label>الباقة<select id="cpk">
+        <option value="1|1.000">لعبة وحدة • 1.000</option>
+        <option value="3|2.500" selected>باقة الفنجان (3) • 2.500</option>
+        <option value="6|4.500">باقة اللمة (6) • 4.500</option>
+        <option value="12|8.000">باقة المجلس (12) • 8.000</option>
+        <option value="">مخصصة</option>
+      </select></label>
+      <label>النوع<select id="ck">
+        <option value="sale">بيع</option>
+        <option value="gift">هدية (الزبون يهديها لغيره)</option>
+        <option value="corp">جهة (مدرسة / شركة / فعالية)</option>
+        <option value="promo">مجاني (مسابقة / مؤثر)</option>
+        <option value="service">خدمة عملاء</option>
+      </select></label>
+      <label>عدد الأكواد<input type="number" id="cn" value="1" min="1" max="200"></label>
+      <label>لعبات لكل كود<input type="number" id="cg" value="3" min="1" max="1000"></label>
+      <label>السعر لكل كود (ر.ع)<input type="number" id="cp" value="2.500" min="0" step="0.1" style="width:100px"></label>
       <label style="flex:1">ملاحظة (مثلاً: دفعة 1 / مقهى فلان)<input id="cnote" maxlength="80"></label>
       <button id="cmake" style="margin-bottom:8px">ولّد</button>
     </div>
-    <div id="cout" hidden><textarea id="clist" readonly></textarea><div class="row" style="margin-top:6px"><button id="ccopy">نسخ الكل</button><span id="ccmsg" class="ok"></span></div></div>
+    <div id="cout" hidden><textarea id="clist" readonly></textarea><div class="row" style="margin-top:6px"><button id="ccopy">نسخ الأكواد</button><button id="cmsgs" class="sec">نسخ رسالة جاهزة للزبون</button><span id="ccmsg" class="ok"></span></div>
+    <p class="muted" style="margin:6px 0 0">الرسالة الجاهزة فيها رابط يفتح فنجان والكود مكتوب، والزبون بس يضغط «فعّل».</p></div>
+  </section>
+
+  <section><h2>💰 المبيعات</h2>
+    <p class="muted" style="margin-top:0">كل كود ينحسب بسعره في الشهر اللي انولّد فيه. الأكواد المجانية سعرها صفر.</p>
+    <div class="stats" id="sales"></div>
+    <div class="wrap" style="margin-top:10px"><table><thead><tr><th>الشهر</th><th>المبلغ</th><th>بيع</th><th>هدايا</th><th>جهات</th><th>أكواد</th><th>لعبات</th></tr></thead><tbody id="stab"></tbody></table></div>
   </section>
 
   <section><h2>🎁 إضافة لعبات يدوياً (خدمة العملاء)</h2>
@@ -57,7 +81,7 @@ td.c{font-family:ui-monospace,monospace;direction:ltr;text-align:left;white-spac
     <p class="muted" style="margin:0">اللاعب لازم يكون دخل فنجان مرة وحدة على الأقل.</p>
   </section>
 
-  <section><h2>📋 آخر الأكواد</h2><div class="wrap"><table><thead><tr><th>الكود</th><th>لعبات</th><th>ملاحظة</th><th>الحالة</th></tr></thead><tbody id="ctab"></tbody></table></div></section>
+  <section><h2>📋 آخر الأكواد</h2><div class="wrap"><table><thead><tr><th>الكود</th><th>لعبات</th><th>السعر</th><th>ملاحظة</th><th>الحالة</th></tr></thead><tbody id="ctab"></tbody></table></div></section>
 
   <section><h2>⬆️ رفع الأسئلة المدفوعة</h2>
     <p class="muted" style="margin-top:0">اختر ملف <b>paid-questions.json</b> اللي جهّزه Claude. يرفعها على دفعات، والرفع مرة ثانية يحدّث الأسئلة نفسها بدون تكرار.</p>
@@ -83,7 +107,29 @@ async function boot(){
   let me; try{ me = await rpc("fj_me", {p_device: "admin-page"}); }catch(e){ $("gmsg").textContent = "خطأ: " + e.message; $("gout").hidden = false; return; }
   if(!me.admin){ $("gmsg").textContent = "الحساب " + (me.email || "") + " مب حساب المالك. ادخل بـ fenjan.om@gmail.com"; $("gout").hidden = false; return; }
   $("gate").hidden = true; $("panel").hidden = false;
-  stats(); codes();
+  stats(); codes(); sales();
+}
+const KIND = {sale: "بيع", gift: "هدية", corp: "جهة", promo: "مجاني", service: "خدمة"};
+const SITE = new URL("./", location.href).href;
+const omr = v => (+v || 0).toFixed(3);
+let NEWV2 = true;      // false until the database update 2026-12-09-money.sql is run
+async function sales(){
+  let s; try{ s = await rpc("fj_admin_sales"); }catch(e){ NEWV2 = false; $("sales").innerHTML = `<div style="grid-column:1/-1" class="bad">شغّل ملف تحديث قاعدة البيانات <b dir="ltr">2026-12-09-money.sql</b> في Supabase عشان يشتغل سجل المبيعات.</div>`; return; }
+  const m0 = s.months[0], now = new Date().toISOString().slice(0, 7), thisM = m0 && m0.month === now ? m0 : null;
+  $("sales").innerHTML = [[omr(thisM ? thisM.money : 0) + " ر.ع", "هذا الشهر"], [omr(s.total) + " ر.ع", "من البداية"], [s.refs, "صديق انضم بدعوة"]]
+    .map(([v, t]) => `<div><b style="font-size:20px">${v}</b><small>${t}</small></div>`).join("");
+  $("stab").innerHTML = s.months.length ? s.months.map(m => `<tr><td dir="ltr" style="white-space:nowrap">${esc(m.month)}</td><td><b>${omr(m.money)}</b></td><td>${omr(m.sale)}</td><td>${omr(m.gift)}</td><td>${omr(m.corp)}</td><td>${m.codes}${m.free_codes ? ` <span class="muted">(${m.free_codes} مجاني)</span>` : ""}</td><td>${m.games}</td></tr>`).join("") : `<tr><td colspan="7" class="muted">ما في مبيعات بعد</td></tr>`;
+}
+function syncPk(){ const v = $("cpk").value; if(!v) return; const [g, p] = v.split("|"); $("cg").value = g; $("cp").value = ["promo", "service"].includes($("ck").value) ? "0" : p; }
+$("cpk").onchange = syncPk;
+$("ck").onchange = () => { if(["promo", "service"].includes($("ck").value)) $("cp").value = "0"; else syncPk(); };
+$("cg").oninput = $("cp").oninput = () => { $("cpk").value = ""; };
+let lastMade = {codes: [], games: 0, kind: "sale"};
+const gw = g => g === 1 ? "لعبة وحدة" : g === 2 ? "لعبتين" : g <= 10 ? g + " لعبات" : g + " لعبة";
+function message(code, games, kind){
+  const url = SITE + "?gift=" + encodeURIComponent(code);
+  if(kind === "gift") return `🎁 وصلتك هدية من فنجان!\n${gw(games)} في لعبة الجمعات العُمانية ☕\n\nافتح الرابط وسجّل دخولك، والكود يتفعّل لك:\n${url}\n\nالكود: ${code}`;
+  return `شكراً لشرائك من فنجان ☕\nكودك: ${code} (${gw(games)})\n\nافتح الرابط وسجّل دخولك، والكود يتفعّل لك:\n${url}`;
 }
 async function stats(){
   const s = await rpc("fj_admin_stats");
@@ -92,20 +138,26 @@ async function stats(){
 }
 async function codes(){
   const l = await rpc("fj_admin_codes");
-  $("ctab").innerHTML = l.length ? l.map(c => `<tr><td class="c">${esc(c.code)}</td><td>${c.games}</td><td>${esc(c.note || "")}</td><td>${c.used ? `<span class="bad">مستخدم</span> <span class="muted" dir="ltr">${esc(c.by || "")}</span><br><span class="muted">${day(c.used)}</span>` : `<span class="ok">جديد</span>`}</td></tr>`).join("") : `<tr><td colspan="4" class="muted">ما في أكواد بعد</td></tr>`;
+  $("ctab").innerHTML = l.length ? l.map(c => `<tr><td class="c">${esc(c.code)}</td><td>${c.games}</td><td>${c.price != null ? omr(c.price) : ""}${c.kind ? `<br><span class="tag">${esc(KIND[c.kind] || c.kind)}</span>` : ""}</td><td>${esc(c.note || "")}</td><td>${c.used ? `<span class="bad">مستخدم</span> <span class="muted" dir="ltr">${esc(c.by || "")}</span><br><span class="muted">${day(c.used)}</span>` : `<span class="ok">جديد</span>`}</td></tr>`).join("") : `<tr><td colspan="5" class="muted">ما في أكواد بعد</td></tr>`;
 }
 $("glogin").onclick = () => sb.auth.signInWithOAuth({provider: "google", options: {redirectTo: location.origin + location.pathname, queryParams: {prompt: "select_account"}}});
 $("gout").onclick = $("out").onclick = async () => { await sb.auth.signOut(); location.reload(); };
 $("cmake").onclick = async () => {
   const b = $("cmake"); b.disabled = true;
   try{
-    const l = await rpc("fj_admin_make_codes", {p_n: +$("cn").value, p_games: +$("cg").value, p_note: $("cnote").value});
-    $("clist").value = l.join("\n"); $("cout").hidden = false; $("ccmsg").textContent = "";
-    stats(); codes();
+    const args = {p_n: +$("cn").value, p_games: +$("cg").value, p_note: $("cnote").value};
+    const l = NEWV2 ? await rpc("fj_admin_make_codes2", {...args, p_price: +$("cp").value || 0, p_kind: $("ck").value}) : await rpc("fj_admin_make_codes", args);
+    lastMade = {codes: l, games: args.p_games, kind: $("ck").value};
+    $("clist").value = l.join("\n"); $("cout").hidden = false; $("ccmsg").textContent = ""; $("ccmsg").className = "ok";
+    stats(); codes(); sales();
   }catch(e){ alertBox(e.message); }
   b.disabled = false;
 };
 $("ccopy").onclick = async () => { try{ await navigator.clipboard.writeText($("clist").value); $("ccmsg").textContent = "✓ انسخت"; }catch(e){ $("clist").select(); $("ccmsg").textContent = "اضغط نسخ من لوحة المفاتيح"; } };
+$("cmsgs").onclick = async () => {
+  const t = lastMade.codes.map(c => message(c, lastMade.games, lastMade.kind)).join("\n\n————\n\n");
+  try{ await navigator.clipboard.writeText(t); $("ccmsg").textContent = "✓ انسخت الرسالة، الصقها في واتساب"; }catch(e){ $("clist").value = t; $("clist").select(); $("ccmsg").textContent = "انسخ من المربع"; }
+};
 $("ggive").onclick = async () => {
   const m = $("gmsg2");
   try{ const r = await rpc("fj_admin_give", {p_email: $("gemail").value, p_games: +$("ggames").value}); m.textContent = r.ok ? "✓ رصيده الحين " + r.credits : "ما لقينا لاعب بهذا الإيميل"; m.className = r.ok ? "ok" : "bad"; stats(); }
