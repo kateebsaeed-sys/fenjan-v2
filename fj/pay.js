@@ -123,9 +123,12 @@ startGame = function(){
   prepare(cur);
 };
 
+function hasToken(){ try{ return Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k)); }catch(e){ return false; } }
 async function prepare(cur){
   if(busy) return; busy = true;
   try{
+    /* not signed in on this device: show the Google button straight away, and load the sign-in library behind it */
+    if(!sb && !hasToken()){ keepSetup(); open("login"); loadSB().catch(() => {}); return; }
     open("loading");
     let s; try{ s = await session(); }catch(e){ return open("neterr"); }
     if(!s){ keepSetup(); return open("login"); }
@@ -166,6 +169,11 @@ function chip(){
   const show = ui.view === "home";
   c.hidden = !show;
   if(!show) return;
+  /* sit inside the screen's own top bar, next to the menu and settings buttons, so it never covers them and scrolls with the page */
+  const host = document.querySelector("#app .pnav-e") || document.querySelector("#app .topbar .row");
+  if(!sb && !sbP && (ui.fjs === "teams" || ui.fjs === "sections")) setTimeout(() => loadSB().catch(() => {}), 400);   // ready before "ابدأ"
+  if(host){ if(c.parentNode !== host) host.appendChild(c); c.classList.add("in"); }
+  else { if(c.parentNode !== document.body) document.body.appendChild(c); c.classList.remove("in"); }
   if(!me) c.innerHTML = `<span>👤</span><b>دخول</b>`;
   else c.innerHTML = me.free ? `<span>🎁</span><b>لعبة مجانية</b>` : `<span>🎟️</span><b>${me.credits}</b><small>${me.credits === 1 ? "لعبة" : me.credits === 2 ? "لعبتين" : "لعبات"}</small>`;
 }
@@ -173,6 +181,7 @@ const _render = render;
 render = function(){ const r = _render.apply(this, arguments); try{ chip(); }catch(e){} return r; };
 
 async function openAccount(){
+  if(!sb && !hasToken()){ open("login"); loadSB().catch(() => {}); return; }
   open("loading");
   let s; try{ s = await session(); }catch(e){ return open("neterr"); }
   if(!s) return open("login");
@@ -289,6 +298,10 @@ css.textContent = `
 #fjacct{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 12px);inset-inline-end:10px;display:flex;align-items:center;gap:5px;
   background:linear-gradient(180deg,#8d1b2a,#5e1019);color:#ffe7b0;border:2px solid var(--goldline,#e5b655);border-radius:999px;padding:5px 12px;
   font:700 14px var(--display,inherit);box-shadow:0 3px 0 var(--bur3,#4a0c15);cursor:pointer}
+#fjacct.in{position:static;box-shadow:0 3px 0 var(--bur3,#4a0c15);padding:4px 11px;height:40px;white-space:nowrap;flex:none;font-size:13px}
+#fjacct.in b{font-size:14px}
+.pnav:has(#fjacct.in){margin-inline-end:0!important}
+#fjacct[hidden]{display:none}
 #fjacct b{font-size:16px}#fjacct small{font-size:12px;opacity:.85}
 #fjpay{position:fixed;inset:0;z-index:200;background:rgba(30,4,8,.72);display:grid;place-items:center;padding:16px}
 #fjpay[hidden]{display:none}

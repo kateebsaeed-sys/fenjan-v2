@@ -161,7 +161,9 @@ function inkVisible(wrap){
   if(!on("fxMagic")) return;
   const vis = single() ? [turned] : [2*turned, 2*turned + 1];
   vis.forEach(p => wrap.querySelectorAll(`.pface[data-p="${p}"] .pin > h3, .pface[data-p="${p}"] .pin > p`).forEach((el, k) => {
-    el.classList.remove("pink"); void el.offsetWidth; el.style.setProperty("--k", k); el.classList.add("pink"); }));
+    el.classList.remove("pink"); void el.offsetWidth; el.style.setProperty("--k", k); el.classList.add("pink");
+    el.addEventListener("animationend", () => el.classList.remove("pink"), {once:true});
+    setTimeout(() => el.classList.remove("pink"), 2600 + k*180); }));   // the text stays on the page after it is written
 }
 const turnTo = i => { const before = turned; turned = clamp(i, 0, total()); if(turned !== before){ paintBook(false); window.FJMAGIC && FJMAGIC.flip(turned > before); } };
 window.FJFX = { book, turnTo };
