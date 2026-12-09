@@ -1,0 +1,135 @@
+/* Fenjan V2 home (9 Dec 2026): compact hero, free-trial button, 3D game deck. Loaded after pro.css and fx.css. */
+@property --hxa{syntax:"<angle>";inherits:false;initial-value:0deg}
+
+.hx{display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;justify-items:center;text-align:center;gap:clamp(8px,1.4vh,14px);padding:clamp(2px,1vh,14px) 0 4px;position:relative}
+.hx-top{position:relative;display:flex;align-items:flex-end;justify-content:center}
+.hx-logo{position:relative;width:clamp(168px,44vw,290px);aspect-ratio:720/602}
+.hx-logo>img{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 18px rgba(30,4,8,.45));animation:hxfloat 6s ease-in-out infinite}
+.hx-logo .pshine{animation:psweep 1.4s var(--p-ease) 1.1s both}
+.hx-logo:hover .pshine{animation:psweep 1.1s var(--p-ease)}
+.hx-mini{position:absolute;inset-inline-start:calc(100% - 2px);bottom:-6px;width:clamp(70px,19vw,118px);transform-origin:50% 100%;animation:fjidle 3.2s ease-in-out infinite,hxpeek .9s var(--p-spring) 1.3s both;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+@keyframes hxfloat{50%{transform:translateY(-5px) rotate(-.6deg)}}
+@keyframes hxpeek{from{opacity:0;transform:translateX(-30px) scale(.6) rotate(-14deg)}}
+
+.hx-tag{margin:0;font-family:var(--display);font-size:clamp(17px,2.2vw,26px);line-height:1.3;color:#fff4dc;background:linear-gradient(180deg,#8d1b2a,#5e1019);
+  border:2px solid var(--goldline);border-radius:16px;padding:3px 20px 5px;box-shadow:0 4px 0 var(--bur3),0 10px 22px rgba(30,4,8,.35)}
+.hx-tag span{display:inline-block}
+.hx-first .hx-logo{animation:pdrop 1s var(--p-spring) .1s both}
+.hx-first .hx-tag span{animation:pword .7s var(--p-ease) both;animation-delay:calc(.55s + var(--i)*.08s)}
+.hx-first .hx-try{animation:hxpop .8s var(--p-spring) .9s both}
+@keyframes hxpop{from{opacity:0;transform:scale(.6) translateY(14px)}}
+
+/* ---------- free trial button: turning gold border, shine, sparks ---------- */
+.hx-try{position:relative;display:flex;align-items:center;gap:12px;width:min(460px,92vw);padding:10px 18px;border-radius:20px;direction:rtl;text-align:start;cursor:pointer;
+  color:#fff;background:linear-gradient(100deg,#21a35a,#137040);border:0;isolation:isolate;box-shadow:0 5px 0 #0b4426,0 14px 30px rgba(10,60,30,.45);
+  transition:transform .25s var(--p-spring)}
+.hx-try::before{content:"";position:absolute;inset:-3px;z-index:0;border-radius:23px;padding:3px;pointer-events:none;background:conic-gradient(from var(--hxa),#fff3c2,#f2b632,#1f8f4e 30%,#f2b632 55%,#fff3c2 70%,#1f8f4e 85%,#fff3c2);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:hxspin 3s linear infinite}
+.hx-try::after{content:"";position:absolute;inset:0;z-index:0;border-radius:20px;pointer-events:none;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);background-size:250% 100%;animation:hxshine 2.8s ease-in-out infinite}
+.hx-try>*{position:relative;z-index:1}
+.hx-try:hover{transform:translateY(-2px) scale(1.02)}.hx-try:active{transform:scale(.97)}
+.hx-gift{font-size:34px;line-height:1;animation:hxgift 1.8s ease-in-out infinite;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.hx-tt{flex:1;display:grid}.hx-tt b{font-family:var(--display);font-weight:400;font-size:clamp(19px,4.8vw,23px);line-height:1.25}.hx-tt small{opacity:.92;font-size:13px}
+.hx-try>i{font-style:normal;font-size:18px;animation:hxnudge 1.4s ease-in-out infinite}
+.hx-spark{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hx-spark s{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff6c8;box-shadow:0 0 8px #ffd35a;opacity:0;animation:hxsp 2.6s ease-out infinite}
+.hx-spark s:nth-child(1){left:8%;top:20%}.hx-spark s:nth-child(2){left:24%;top:90%;animation-delay:.4s}.hx-spark s:nth-child(3){left:44%;top:6%;animation-delay:.9s}
+.hx-spark s:nth-child(4){left:62%;top:94%;animation-delay:1.3s}.hx-spark s:nth-child(5){left:80%;top:12%;animation-delay:1.7s}.hx-spark s:nth-child(6){left:94%;top:70%;animation-delay:2.1s}
+.hx-spark s:nth-child(7){left:4%;top:80%;animation-delay:1.1s}.hx-spark s:nth-child(8){left:52%;top:50%;animation-delay:2.3s}
+@keyframes hxspin{to{--hxa:360deg}}
+@keyframes hxshine{0%,35%{background-position:130% 0}75%,100%{background-position:-30% 0}}
+@keyframes hxgift{0%,100%{transform:rotate(0)}10%{transform:rotate(-14deg) scale(1.1)}20%{transform:rotate(12deg) scale(1.1)}30%{transform:rotate(-6deg)}40%{transform:none}}
+@keyframes hxnudge{50%{transform:translateX(-5px)}}
+@keyframes hxsp{0%{opacity:0;transform:scale(.3)}20%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-22px) scale(.2)}}
+
+/* ---------- the deck ---------- */
+.hx-deck{position:relative;width:100%;min-width:0;max-width:1240px;margin-top:2px}
+.hx-track{display:flex;gap:0;overflow-x:auto;position:relative;scroll-snap-type:x mandatory;scrollbar-width:none;padding:22px calc(50% - var(--cw)/2) 26px;perspective:1100px;
+  --cw:clamp(196px,58vw,250px);-webkit-overflow-scrolling:touch}
+.hx-track::-webkit-scrollbar{display:none}
+.hx-card{flex:0 0 var(--cw);scroll-snap-align:center;position:relative;border:0;background:none;padding:0 6px;color:inherit;text-decoration:none;cursor:pointer;
+  perspective:900px;-webkit-tap-highlight-color:transparent}
+.hx-flow{display:block;transform:rotateY(calc(var(--d,0)*-30deg)) scale(calc(1 - var(--ad,0)*.14));opacity:calc(1 - var(--ad,0)*.25);transform-origin:50% 50%}
+.hx-in{display:block;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--p-ease)}
+.hx-in.tilt{transition:transform .08s linear}
+.hx-face{position:relative;display:grid;justify-items:center;align-content:center;gap:8px;aspect-ratio:4/5;padding:30px 12px 14px;border-radius:26px;overflow:hidden;isolation:isolate;
+  color:#fff4dc;border:3px solid var(--goldline);box-shadow:0 0 0 2px var(--bur3),0 16px 30px rgba(20,3,6,.45);animation:hxbreath 5s ease-in-out infinite;animation-delay:calc(var(--i)*-.9s)}
+.k-cat .hx-face{background:radial-gradient(circle at 50% 22%,#c42634,#6b1420 72%)}
+.k-let .hx-face{background:radial-gradient(circle at 50% 22%,#2f5bb0,#12285a 72%)}
+.k-trk .hx-face{background:radial-gradient(circle at 50% 22%,#8f37a6,#3a0f47 72%)}
+.k-tour .hx-face{background:radial-gradient(circle at 50% 22%,#1e9a5a,#0d4a2c 72%)}
+.k-prv .hx-face{background:radial-gradient(circle at 50% 22%,#5a4636,#22160f 72%)}
+@keyframes hxbreath{50%{box-shadow:0 0 0 2px var(--bur3),0 20px 38px rgba(20,3,6,.5),0 0 26px rgba(255,200,90,.22)}}
+
+/* moving gold ring around the card */
+.hx-ring{position:absolute;inset:-3px;z-index:-1;border-radius:inherit;padding:3px;background:conic-gradient(from var(--hxa),transparent 0 62%,#fff3c2 74%,#f2b632 82%,transparent 92%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:hxspin 4s linear infinite;animation-delay:calc(var(--i)*-.8s)}
+/* Omani star pattern, drifting */
+.hx-pat{position:absolute;inset:0;z-index:-1;opacity:.13;background-image:
+  radial-gradient(circle at 50% 50%,transparent 9px,#ffd877 10px,transparent 11px),linear-gradient(45deg,transparent 46%,#ffd877 47% 53%,transparent 54%),linear-gradient(-45deg,transparent 46%,#ffd877 47% 53%,transparent 54%);
+  background-size:34px 34px;animation:hxpat 22s linear infinite}
+@keyframes hxpat{to{background-position:34px 68px,34px 68px,34px 68px}}
+.hx-glare{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--gx,50%) var(--gy,30%),rgba(255,240,190,.38),transparent 48%)}
+.hx-in.tilt .hx-glare{opacity:1}
+/* bubbles rising from the bottom */
+.hx-bub{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hx-bub i{position:absolute;bottom:-12px;width:8px;height:8px;border-radius:50%;background:rgba(255,231,160,.55);animation:hxbub 6s linear infinite}
+.hx-bub i:nth-child(1){left:12%}.hx-bub i:nth-child(2){left:30%;animation-delay:-2s;width:5px;height:5px}.hx-bub i:nth-child(3){left:52%;animation-delay:-4s}
+.hx-bub i:nth-child(4){left:70%;animation-delay:-1s;width:6px;height:6px}.hx-bub i:nth-child(5){left:86%;animation-delay:-3s;width:4px;height:4px}.hx-bub i:nth-child(6){left:42%;animation-delay:-5s;width:4px;height:4px}
+@keyframes hxbub{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-330px) translateX(12px);opacity:0}}
+
+.hx-badge{position:absolute;top:10px;inset-inline-start:50%;translate:50% 0;z-index:4;font-style:normal;white-space:nowrap;font-size:12px;font-weight:800;color:#4a1508;
+  background:linear-gradient(180deg,#ffe9a6,#f2b632);border:1.5px solid #fff4cf;border-radius:999px;padding:2px 10px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.hx-logo2{width:92%;height:auto;transform:translateZ(50px);filter:drop-shadow(0 8px 12px rgba(0,0,0,.45));transition:transform .4s var(--p-spring)}
+.hx-art{width:56%;aspect-ratio:1;display:block;transform:translateZ(50px);transition:transform .4s var(--p-spring)}
+.hx-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));animation:hxfloat 4s ease-in-out infinite}
+.k-prv .hx-art img{border-radius:50%;object-fit:cover;border:3px solid var(--goldline)}
+.hx-t{font-family:var(--display);font-weight:400;font-size:clamp(26px,6.4vw,34px);line-height:1;color:#ffd877;text-shadow:0 3px 0 #7d4a05,0 6px 14px rgba(0,0,0,.4);transform:translateZ(40px)}
+.hx-d{font-size:13px;line-height:1.5;opacity:.95;max-width:26ch;transform:translateZ(30px)}
+.hx-go{font-size:17px!important;padding:5px 22px!important;transform:translateZ(40px);position:relative;overflow:hidden}
+.hx-go::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);transform:translateX(120%);animation:hxgo 3.5s ease-in-out infinite;animation-delay:calc(var(--i)*.5s)}
+@keyframes hxgo{70%,100%{transform:translateX(-120%)}}
+.hx-card:hover .hx-logo2,.hx-card:hover .hx-art{transform:translateZ(70px) scale(1.06) rotate(-2deg)}
+
+/* the middle card on a phone glows */
+.hx-card.hx-mid .hx-face{box-shadow:0 0 0 2px var(--bur3),0 18px 36px rgba(20,3,6,.5),0 0 34px rgba(255,205,100,.35)}
+
+/* dots */
+.hx-dots{display:flex;gap:8px;justify-content:center;margin-top:-10px}
+.hx-dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(255,231,176,.45);transition:width .3s var(--p-ease),background .3s}
+.hx-dots button.on{width:24px;background:var(--p-gold)}
+
+/* gold dust floating behind the deck */
+.hx-dust{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hx-dust i{position:absolute;bottom:0;width:4px;height:4px;border-radius:50%;background:#ffe39a;box-shadow:0 0 10px #ffc94a;opacity:0;animation:hxdust 9s linear infinite}
+.hx-dust i:nth-child(odd){width:3px;height:3px}
+.hx-dust i:nth-child(1){left:4%}.hx-dust i:nth-child(2){left:11%;animation-delay:-1.3s}.hx-dust i:nth-child(3){left:19%;animation-delay:-5s}.hx-dust i:nth-child(4){left:26%;animation-delay:-2.6s}
+.hx-dust i:nth-child(5){left:33%;animation-delay:-7s}.hx-dust i:nth-child(6){left:41%;animation-delay:-3.9s}.hx-dust i:nth-child(7){left:48%;animation-delay:-.6s}.hx-dust i:nth-child(8){left:56%;animation-delay:-6.1s}
+.hx-dust i:nth-child(9){left:63%;animation-delay:-4.4s}.hx-dust i:nth-child(10){left:71%;animation-delay:-8.2s}.hx-dust i:nth-child(11){left:78%;animation-delay:-2s}.hx-dust i:nth-child(12){left:85%;animation-delay:-5.6s}
+.hx-dust i:nth-child(13){left:91%;animation-delay:-3.2s}.hx-dust i:nth-child(14){left:97%;animation-delay:-7.7s}
+@keyframes hxdust{0%{transform:translateY(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-420px) translateX(20px);opacity:0}}
+
+/* deal: the cards fly out of the deck one after the other */
+.hx-deal .hx-in{animation:hxdeal .85s var(--p-spring) both;animation-delay:calc(.45s + var(--i)*.14s)}
+@keyframes hxdeal{0%{opacity:0;transform:translate(calc((var(--i) - 0)*-40px),240px) rotate(calc(-30deg + var(--i)*14deg)) scale(.35)}60%{opacity:1}100%{opacity:1;transform:none}}
+.hx-burst{position:absolute;z-index:200;width:0;height:0;pointer-events:none}
+.hx-burst i{position:absolute;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#fff1b8;box-shadow:0 0 10px #ffc94a;animation:hxburst .9s ease-out forwards}
+@keyframes hxburst{from{transform:rotate(var(--a)) translateX(0) scale(var(--s));opacity:1}to{transform:rotate(var(--a)) translateX(var(--r)) scale(0);opacity:0}}
+
+/* ---------- wide screens: a fanned hand of cards ---------- */
+@media (min-width:900px){
+  .hx-track{overflow:visible;justify-content:center;padding:30px 20px 40px;--cw:220px}
+  .hx-card{margin:0 -8px;transform:rotate(calc((var(--i) - 2)*5deg)) translateY(calc(var(--i) * (4 - var(--i)) * -7px + 28px));opacity:1;
+    transition:transform .45s var(--p-spring);transform-origin:50% 120%}
+  .hx-card:hover,.hx-card:focus-visible{transform:translateY(-26px) scale(1.07);z-index:20}
+  .hx-track:hover .hx-card:not(:hover){filter:brightness(.82) saturate(.9)}
+  .hx-flow{transform:none;opacity:1}
+  .hx-dots{display:none}
+  .hx-mini{width:120px}
+}
+
+/* calm motion / no effects */
+html.fj-calm .hx *,html.fj-calm .hx *::before,html.fj-calm .hx *::after{animation:none!important}
+html.fj-nofx .hx-dust,html.fj-nofx .hx-bub,html.fj-nofx .hx-spark{display:none}
+@media (prefers-reduced-motion:reduce){.hx *,.hx *::before,.hx *::after{animation:none!important}.hx-card{transition:none}}
+html.fj-dark .hx-face{border-color:#c9a14a}

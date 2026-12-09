@@ -22,6 +22,14 @@ create table if not exists public.fj_devices (
   free_at     timestamptz not null default now()
 );
 
+-- letters (9 Dec 2026): the first letters game of an account is free, once per account and per device
+alter table public.fj_players add column if not exists lfree_used boolean not null default false;
+create table if not exists public.fj_ldevices (
+  device_id   text primary key,
+  user_id     uuid references auth.users(id) on delete set null,
+  at          timestamptz not null default now()
+);
+
 create table if not exists public.fj_codes (
   code        text primary key,
   games       int  not null check (games > 0),
@@ -80,6 +88,8 @@ alter table public.fj_plays        enable row level security;
 alter table public.fj_tours        enable row level security;
 alter table public.fj_games        enable row level security;
 alter table public.fj_redeem_fails enable row level security;
+alter table public.fj_ldevices     enable row level security;
+revoke all on public.fj_ldevices from anon, authenticated;
 revoke all on public.fj_players, public.fj_devices, public.fj_codes, public.fj_questions,
   public.fj_plays, public.fj_tours, public.fj_games, public.fj_redeem_fails from anon, authenticated;
 
@@ -115,10 +125,12 @@ begin
   return jsonb_build_object(
     'email', p.email, 'credits', p.credits,
     'free', (not p.free_used) and not exists (select 1 from fj_devices where device_id = p_device),
+    'lfree', (not p.lfree_used) and not exists (select 1 from fj_ldevices where device_id = p_device),
     'plays', fj_plays_of(p.id), 'admin', fj_is_admin());
 end $$;
 
 -- start a game: uses the free game, or 1 credit, or 2 credits for a whole tournament (first match only).
+-- p_kind 'letters': a letters game (its questions are in the page): free once, then 1 credit; p_cats is empty.
 -- p_packs: {"cat": pack number or null for "next unplayed pack"}. Returns the questions of the chosen packs.
 create or replace function public.fj_start(p_device text, p_kind text, p_cats text[], p_packs jsonb, p_tour text)
 returns jsonb language plpgsql security definer set search_path = public as $$
@@ -128,9 +140,25 @@ declare
 begin
   p := fj_player(); uid := p.id;
   select * into p from fj_players where id = uid for update;
-  if p_kind not in ('game', 'tour') then raise exception 'kind'; end if;
-  if coalesce(array_length(p_cats, 1), 0) not between 1 and 6 then raise exception 'cats'; end if;
+  if p_kind not in ('game', 'tour', 'letters') then raise exception 'kind'; end if;
   if p_device is null or length(p_device) < 8 or length(p_device) > 80 then raise exception 'device'; end if;
+
+  if p_kind = 'letters' then
+    if not p.lfree_used and not exists (select 1 from fj_ldevices where device_id = p_device) then
+      update fj_players set lfree_used = true where id = uid;
+      insert into fj_ldevices(device_id, user_id) values (p_device, uid) on conflict (device_id) do nothing;
+      insert into fj_games(user_id, kind, mode, cost, cats) values (uid, 'letters', 'free', 0, '{}');
+      return jsonb_build_object('ok', true, 'mode', 'free', 'cost', 0, 'credits', p.credits, 'qs', '[]'::jsonb);
+    end if;
+    if p.credits < 1 then
+      return jsonb_build_object('ok', false, 'reason', 'credits', 'credits', p.credits, 'need', 1);
+    end if;
+    update fj_players set credits = credits - 1 where id = uid;
+    insert into fj_games(user_id, kind, mode, cost, cats) values (uid, 'letters', 'paid', 1, '{}');
+    return jsonb_build_object('ok', true, 'mode', 'paid', 'cost', 1, 'credits', p.credits - 1, 'qs', '[]'::jsonb);
+  end if;
+
+  if coalesce(array_length(p_cats, 1), 0) not between 1 and 6 then raise exception 'cats'; end if;
 
   if p_kind = 'game' and not p.free_used and not exists (select 1 from fj_devices where device_id = p_device) then
     v_mode := 'free';

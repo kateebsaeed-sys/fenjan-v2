@@ -212,16 +212,23 @@ function body(st){
     case "neterr": return `<h3>ما قدرنا نتصل 😕</h3><p>تأكدوا من الإنترنت وجربوا مرة ثانية.</p><button class="fjp-gold" data-fjp="close">تمام</button>`;
     case "login": return `<h3>سجّل دخولك عشان تبدأ</h3><p>🎁 أول لعبة <b>مجانية</b> لكل حساب.</p>
       <button class="fjp-google" data-fjp="google">${G_ICON}<span>ادخل بحساب Google</span></button>
-      <small class="fjp-note">نستخدم حسابك بس عشان نحفظ رصيدك والأسئلة اللي لعبتوها.</small>`;
-    case "credits": case "credits-tour": return `<h3>${st === "credits-tour" ? "البطولة تحتاج لعبتين من رصيدكم" : "خلصت لعباتكم 🎟️"}</h3>
-      <p>${st === "credits-tour" ? "البطولة كاملة بكل مبارياتها تنحسب لعبتين بس." : "اللعبة المجانية انلعبت، وكل لعبة جديدة تحتاج رصيد."} رصيدكم الحين: <b>${n}</b></p>
+      <small class="fjp-note">نستخدم حسابك بس عشان نحفظ رصيدك والأسئلة اللي لعبتوها.</small>
+      <button class="fjp-try" data-fjp="try">🎮 أو جرّبوا لعبة جاهزة الحين بدون تسجيل</button>`;
+    case "trialdone": return `<div class="fjp-big">🎉</div><h3>عجبتكم التجربة؟</h3><p>سجّلوا دخولكم وخذوا <b>لعبة فئات كاملة مجانية</b> تختارون فئاتها بنفسكم من أكثر من ١٥٠ فئة، و<b>لعبة حروف مجانية</b> بعد.</p>
+      <button class="fjp-google" data-fjp="google">${G_ICON}<span>ادخل بحساب Google</span></button>
+      <button class="fjp-link" data-fjp="close">لاحقاً</button>`;
+    case "letters": return `<h3>لعبة الحروف 🔤</h3><p>سجّل دخولك وخذ <b>أول لعبة حروف مجانية</b>، وبعدها كل لعبة من رصيدك.</p>
+      <button class="fjp-google" data-fjp="google">${G_ICON}<span>ادخل بحساب Google</span></button>
+      <button class="fjp-try" data-fjp="try">🎮 أو جرّبوا لعبة الفئات التجريبية بدون تسجيل</button>`;
+    case "credits": case "credits-tour": case "credits-letters": return `<h3>${st === "credits-tour" ? "البطولة تحتاج لعبتين من رصيدكم" : st === "credits-letters" ? "لعبة الحروف المجانية انلعبت 🔤" : "خلصت لعباتكم 🎟️"}</h3>
+      <p>${st === "credits-tour" ? "البطولة كاملة بكل مبارياتها تنحسب لعبتين بس." : st === "credits-letters" ? "الرصيد واحد لكل الألعاب: لعبة الحروف بلعبة من رصيدكم." : "اللعبة المجانية انلعبت، وكل لعبة جديدة تحتاج رصيد."} رصيدكم الحين: <b>${n}</b></p>
       ${codeHTML()}${buyHTML()}<button class="fjp-link" data-fjp="close">رجوع</button>`;
     case "tourfull": return `<h3>البطولة خلصت مبارياتها</h3><p>ابدأوا بطولة جديدة من شاشة البطولة.</p><button class="fjp-gold" data-fjp="close">تمام</button>`;
     case "resume": return `<h3>أهلاً ${e_((me && me.email || "").split("@")[0])} 👋</h3>
       <p>${me && me.free ? "🎁 عندكم لعبة مجانية جاهزة." : `رصيدكم: <b>${n}</b>`}</p>
       <p class="fjp-msg" id="fjpmsg" role="status"></p><button class="fjp-gold" data-fjp="go">ابدأ اللعب ▶</button><button class="fjp-link" data-fjp="close">لاحقاً</button>`;
     case "account": return `<h3>حسابي</h3><p class="fjp-mail" dir="ltr">${e_(me.email || "")}</p>
-      <div class="fjp-bal"><div><b>${n}</b><small>لعبات في رصيدك</small></div>${me.free ? `<div><b>🎁</b><small>لعبة مجانية جاهزة</small></div>` : ""}</div>
+      <div class="fjp-bal"><div><b>${n}</b><small>لعبات في رصيدك</small></div>${me.free ? `<div><b>🎁</b><small>لعبة فئات مجانية</small></div>` : ""}${me.lfree ? `<div><b>🔤</b><small>لعبة حروف مجانية</small></div>` : ""}</div>
       <p class="fjp-sub">عندك كود؟ اكتبه هنا:</p>${codeHTML()}${buyHTML()}
       <div class="fjp-row">${me.admin ? `<a class="fjp-link" href="admin.html">⚙️ صفحة المالك</a>` : ""}<button class="fjp-link" data-fjp="signout">تسجيل خروج</button><button class="fjp-link" data-fjp="close">إغلاق</button></div>`;
   }
@@ -248,6 +255,7 @@ async function onModal(ev){
   ev.preventDefault(); ev.stopPropagation();
   if(a === "bg"){ if(modalState !== "loading") close(); return; }
   if(a === "close"){ close(); try{ sessionStorage.removeItem(SSRES); }catch(e){} return; }
+  if(a === "try"){ close(); window.FJTRY && FJTRY.start(); return; }
   if(a === "go"){ close(); try{ sessionStorage.removeItem(SSRES); }catch(e){} if(ui.pickCats.length === 6) startGame(); return; }
   if(a === "google"){
     try{
@@ -292,6 +300,33 @@ window.addEventListener("click", e => {
   if(me.plays) delete me.plays[c];
 }, true);
 
+/* ---------- letters: one shared balance for every game; the first letters game on an account is free ---------- */
+let lbusy = false;
+const _sl = startLetters;
+startLetters = async function(){
+  if(lbusy) return;
+  if(!sb && !hasToken()){ open("letters"); loadSB().catch(() => {}); return; }
+  lbusy = true; open("loading");
+  try{
+    let s; try{ s = await session(); }catch(e){ return open("neterr"); }
+    if(!s) return open("letters");
+    let r;
+    try{ r = await rpc("fj_start", {p_device: device(), p_kind: "letters", p_cats: [], p_packs: {}, p_tour: null}); }
+    catch(e){
+      if(e.message === "login") return open("letters");
+      if(/kind/.test(e.message)){ close(); return _sl(); }     // server not updated yet: letters stay open
+      return open("neterr");
+    }
+    if(me){ me.credits = r.credits; }
+    if(!r.ok){ if(!me) await refreshMe(); chip(); return open("credits-letters"); }
+    if(r.mode === "free" && me) me.lfree = false;
+    close(); chip(); _sl();
+    toast(r.mode === "free" ? "🎁 هذي لعبة الحروف المجانية، استمتعوا!" : `🎟️ انخصمت لعبة • باقي في رصيدكم ${r.credits}`);
+  } finally { lbusy = false; }
+};
+
+window.FJPAY = { open, close, signedIn: () => !!(me || hasToken()), get me(){ return me; } };
+
 /* ---------- styles ---------- */
 const css = document.createElement("style");
 css.textContent = `
@@ -315,6 +350,9 @@ css.textContent = `
 .fjp-google{background:#fff;color:#3c4043;border:2px solid #fff2c4;padding:11px 22px;font-size:17px;box-shadow:0 4px 0 #8a5a10;width:100%;max-width:300px}
 .fjp-btn{background:#1f8f4e;color:#fff;border:2px solid #b9f0cf;padding:8px 18px;margin-top:8px}
 .fjp-link{background:none;border:0;color:#ffe7b0;text-decoration:underline;cursor:pointer;padding:8px 10px;font-size:14px}
+.fjp-try{display:block;margin:12px auto 0;background:rgba(31,143,78,.22);color:#d9ffe8;border:1.5px solid #7fe0a8;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;cursor:pointer}
+.fjp-big{font-size:46px;line-height:1;animation:fjpbig .9s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes fjpbig{from{transform:scale(.2) rotate(-30deg);opacity:0}}
 .fjp-note{display:block;margin-top:12px;opacity:.8;font-size:12.5px;line-height:1.6}
 .fjp-code{display:flex;gap:8px;justify-content:center;margin:6px 0 2px}
 .fjp-code input{flex:1;min-width:0;max-width:220px;border:2px solid var(--goldline,#e5b655);border-radius:14px;padding:9px 12px;font:700 17px ui-monospace,monospace;text-align:center;letter-spacing:1px;background:#fff4dc;color:#4a1508}
