@@ -21,7 +21,7 @@ const plus = n => `<span dir="ltr" class="plus">+${arNum(n)}</span>`;
 
 /* ---------- الأسئلة ---------- */
 const CATS = window.TK_CATS || [];
-const Q = {}; CATS.forEach(c => c.qs.forEach((x, i) => { const id = c.id + "-" + i; Q[id] = {id, cat:c.id, q:x[0], a:x[1], alt:x[2] || [], img:x[3] || ""}; }));
+const Q = {}; CATS.forEach(c => c.qs.forEach((x, i) => { const id = c.id + "-" + i; Q[id] = {id, cat:c.id, q:x[0], a:x[1], alt:x[2] || [], img:x[3] || "", exp:x[4] || ""}; }));
 const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
 function norm(s){
   return String(s || "").toLowerCase()
@@ -538,7 +538,7 @@ function startWrite(catId){
   const left = c.qs.map((_, i) => c.id + "-" + i).filter(id => !used.has(id));
   const qid = left[Math.floor(Math.random() * left.length)];
   g.used.push(qid); g.cat = c.id;
-  g.q = {t:Q[qid].q, img:Q[qid].img, h:kindHint(qid)};
+  g.q = {t:Q[qid].q, img:Q[qid].img, h:kindHint(qid), e:Q[qid].exp};
   S.sec = {qid};
   S.sub = []; g.bad = {};
   setPhase(g, "write", g.wt * 1000 + INTRO);      // صفحة «الجولة N» لحالها أول، وبعدها السؤال بوقته كامل
@@ -825,16 +825,17 @@ function qrSVG(text){
 
 /* --- أقسام الفئات وأغلفتها (مثل «كلك»: أقسام ملونة بأيقونة، وكل فئة لها غلاف) --- */
 const SECS = [
-  {id:"oman", n:"عُمان والأمثال", ic:"🇴🇲", c:"#c0202d", cats:["tom","tprov"]},
-  {id:"mix", n:"منوعات", ic:"❓", c:"#e0528a", cats:["tgk","twrd","tword"]},
-  {id:"geo", n:"دول وجغرافيا", ic:"🗺️", c:"#e8792b", cats:["tflagimg","tgeo"]},
+  {id:"oman", n:"عُمان والأمثال", ic:"🇴🇲", c:"#c0202d", cats:["tom","tomsec","tprov"]},
+  {id:"odd", n:"غرائب وعجائب", ic:"🤯", c:"#b07a12", cats:["twrd","trec","tlaws","tinv","tcust"]},
+  {id:"mix", n:"منوعات", ic:"❓", c:"#e0528a", cats:["tgk","tword"]},
+  {id:"geo", n:"دول وجغرافيا", ic:"🗺️", c:"#e8792b", cats:["tflagimg","tgeo","tcity"]},
   {id:"hist", n:"تاريخ وإسلاميات", ic:"📜", c:"#178a48", cats:["tisl","thist"]},
-  {id:"sci", n:"علوم وطبيعة", ic:"🔬", c:"#7b2c8f", cats:["tani","tbody","tspace"]},
-  {id:"fun", n:"رياضة وترفيه", ic:"⚽", c:"#2d5bb8", cats:["tfoot","tsp","tfood"]}
+  {id:"sci", n:"علوم وطبيعة", ic:"🔬", c:"#7b2c8f", cats:["tani","tzoo","tbody","tspace"]},
+  {id:"fun", n:"رياضة وترفيه", ic:"⚽", c:"#2d5bb8", cats:["tfoot","tfootx","tnick","tsp","tfood","tdish"]}
 ];
 CATS.forEach(c => { if(!SECS.some(s => s.cats.includes(c.id))) SECS[1].cats.push(c.id); });
 const secOf = id => SECS.find(s => s.cats.includes(id)) || SECS[1];
-const COVERS = Object.fromEntries("tgeo tflagimg tisl tani tgk tsp twrd thist tfood tbody tfoot tword tspace tom tprov".split(" ").map(k => [k, 1]));   // أغلفة مرسومة (بالتعاون مع ChatGPT) في fj/cv/<id>.webp
+const COVERS = Object.fromEntries("tgeo tflagimg tisl tani tgk tsp twrd thist tfood tbody tfoot tword tspace tom tprov tomsec trec tlaws tinv tcust tzoo tdish tcity tfootx tnick".split(" ").map(k => [k, 1]));   // أغلفة مرسومة (بالتعاون مع ChatGPT) في fj/cv/<id>.webp
 function cover(id, cls){
   const c = CAT[id] || {}, col = catCol(id);
   const art = COVERS[id] ? `<img src="fj/cv/${id}.webp" alt="" draggable="false">` : `<span class="cvemo">${c.icon || "❓"}</span>`;
@@ -1003,7 +1004,7 @@ function revealView(tv){
   const voted = new Set(rv.items.flatMap(x => x.vs));
   const late = order(g).filter(id => !voted.has(id) && rv.at && rv.at.includes(id));
   const ban = `<div class="truthban ${tv ? "big" : ""}"><small>الإجابة هي</small><b>${esc(truth.t)}</b>${picHTML(g.q.img)}
-      <div class="tvoters">${truth.vs.map((id, j) => voterAv(id, j, false)).join("")}</div>${truth.vs.length ? `<span class="tpts">${plus(2)}</span>` : ""}</div>`;
+      <div class="tvoters">${truth.vs.map((id, j) => voterAv(id, j, false)).join("")}</div>${truth.vs.length ? `<span class="tpts">${plus(2)}</span>` : ""}${g.q.e ? `<p class="texp">💡 ${esc(g.q.e)}</p>` : ""}</div>`;
   const list = `<div class="fakes ${tv ? "big" : ""}">${fakes.map((it, k) => {
       const self = it.vs.filter(v => it.by.includes(v)), gain = it.vs.length - self.length;
       return `<div class="fk" style="--k:${k}"><span class="ftag">${it.by.map(nm).join(" و ")}</span><div class="ft">${esc(it.t)}</div>
