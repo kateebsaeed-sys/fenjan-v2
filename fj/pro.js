@@ -118,7 +118,7 @@ vHome = function(){
     <div class="pcenter"><button class="gbtn" data-fj="sections">تصفّح كل الفئات ▶</button></div>
   </section>` : ""}
 
-  <footer class="pfoot"><img src="fj/logo-s.webp" alt="فنجان"><span>لعبة الجمعات العُمانية</span><button data-pro="settings">الإعدادات</button><button data-pro="menu">كل الألعاب</button></footer>
+  <footer class="pfoot"><img src="fj/logo-s.webp" alt="فنجان"><span>لعبة الجمعات العُمانية</span><button data-pro="settings">الإعدادات</button><button data-pro="menu">كل الألعاب</button><a class="plegal" href="privacy.html">الخصوصية</a><a class="plegal" href="terms.html">الشروط</a></footer>
   </div>`;
 };
 

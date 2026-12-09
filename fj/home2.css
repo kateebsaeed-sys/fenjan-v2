@@ -133,3 +133,5 @@ html.fj-calm .hx *,html.fj-calm .hx *::before,html.fj-calm .hx *::after{animatio
 html.fj-nofx .hx-dust,html.fj-nofx .hx-bub,html.fj-nofx .hx-spark{display:none}
 @media (prefers-reduced-motion:reduce){.hx *,.hx *::before,.hx *::after{animation:none!important}.hx-card{transition:none}}
 html.fj-dark .hx-face{border-color:#c9a14a}
+
+.pfoot .plegal{color:#ffe7b0;text-decoration:underline;font-size:13px;opacity:.85;padding:4px 8px}

@@ -212,7 +212,7 @@ function body(st){
     case "neterr": return `<h3>ما قدرنا نتصل 😕</h3><p>تأكدوا من الإنترنت وجربوا مرة ثانية.</p><button class="fjp-gold" data-fjp="close">تمام</button>`;
     case "login": return `<h3>سجّل دخولك عشان تبدأ</h3><p>🎁 أول لعبة <b>مجانية</b> لكل حساب.</p>
       <button class="fjp-google" data-fjp="google">${G_ICON}<span>ادخل بحساب Google</span></button>
-      <small class="fjp-note">نستخدم حسابك بس عشان نحفظ رصيدك والأسئلة اللي لعبتوها.</small>
+      <small class="fjp-note">نستخدم حسابك بس عشان نحفظ رصيدك والأسئلة اللي لعبتوها. <a href="privacy.html" style="color:#ffe7b0">سياسة الخصوصية</a> • <a href="terms.html" style="color:#ffe7b0">الشروط</a></small>
       <button class="fjp-try" data-fjp="try">🎮 أو جرّبوا لعبة جاهزة الحين بدون تسجيل</button>`;
     case "trialdone": return `<div class="fjp-big">🎉</div><h3>عجبتكم التجربة؟</h3><p>سجّلوا دخولكم وخذوا <b>لعبة فئات كاملة مجانية</b> تختارون فئاتها بنفسكم من أكثر من ١٥٠ فئة، و<b>لعبة حروف مجانية</b> بعد.</p>
       <button class="fjp-google" data-fjp="google">${G_ICON}<span>ادخل بحساب Google</span></button>
