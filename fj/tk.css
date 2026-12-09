@@ -356,10 +356,10 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.25}
 .ctile.on{transform:translateY(-2px)}
 .ctile .ck{position:absolute;top:-6px;inset-inline-end:-6px;z-index:3;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .ctile:disabled{cursor:default}
-.cover{--cc:#7b2c8f;position:relative;display:block;width:100%;aspect-ratio:1;border-radius:18px;overflow:hidden;border:3px solid rgba(255,255,255,.92);
+.cover{--cc:#7b2c8f;position:relative;display:block;width:100%;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:3px solid rgba(255,255,255,.92);
   background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--cc) 55%,#fff),var(--cc) 60%,color-mix(in srgb,var(--cc) 60%,#000));box-shadow:0 4px 0 color-mix(in srgb,var(--cc) 55%,#000),0 6px 14px rgba(0,0,0,.25);transition:box-shadow .2s}
-.cover::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 38%);pointer-events:none}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.2),transparent 34%);pointer-events:none}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 .cover .cvemo{position:absolute;inset:0 0 22% 0;display:grid;place-items:center;font-size:clamp(40px,10vw,56px);filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
 .cover .cvt{position:absolute;inset:auto 0 0 0;z-index:2;padding:20px 5px 8px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-family:var(--display);font-weight:400;font-size:16px;line-height:1.12;text-align:center;text-shadow:0 2px 4px rgba(0,0,0,.75)}
 .cover.mini{width:64px;flex:none;border-width:2px}.cover.mini .cvt{display:none}.cover.mini .cvemo{inset:0;font-size:32px}.cover.mini::before{display:none}
