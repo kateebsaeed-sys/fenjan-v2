@@ -64,6 +64,19 @@ td.c{font-family:ui-monospace,monospace;direction:ltr;text-align:left;white-spac
     <div class="row"><input type="file" id="qfile" accept=".json,application/json"><button id="qup">ارفع</button></div>
     <p id="qmsg" class="muted" role="status"></p>
   </section>
+
+  <section><h2>💰 الأسعار والباقات</h2>
+    <p class="muted" style="margin-top:0">اللي تحفظه هنا يظهر على طول في الصفحة الرئيسية ونافذة الشراء وشاشة النهاية. «لعبات 0» يعني لعب مفتوح (مثل باقة رمضان). شيل علامة «ظاهرة» عشان تخفي باقة.</p>
+    <div class="wrap"><table><thead><tr><th>المعرّف</th><th>الاسم</th><th>لعبات</th><th>السعر ر.ع</th><th>سطر تحت الاسم</th><th>شارة</th><th>الترتيب</th><th>ظاهرة</th><th></th></tr></thead><tbody id="ptab"></tbody></table></div>
+    <div class="row" style="margin-top:8px"><button class="sec" id="padd">＋ باقة جديدة</button></div>
+    <p id="pmsg" class="muted" role="status"></p>
+  </section>
+
+  <section><h2>🚩 بلاغات الأسئلة</h2>
+    <div class="row" style="margin-bottom:6px"><label style="flex-direction:row;align-items:center;gap:6px;margin:0"><input type="checkbox" id="rall"> اعرض اللي خلصت بعد</label></div>
+    <div class="wrap"><table><thead><tr><th>الوقت</th><th>السؤال</th><th>المشكلة</th><th></th></tr></thead><tbody id="rtab"></tbody></table></div>
+    <p id="rmsg" class="muted" role="status"></p>
+  </section>
 </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
@@ -83,7 +96,7 @@ async function boot(){
   let me; try{ me = await rpc("fj_me", {p_device: "admin-page"}); }catch(e){ $("gmsg").textContent = "خطأ: " + e.message; $("gout").hidden = false; return; }
   if(!me.admin){ $("gmsg").textContent = "الحساب " + (me.email || "") + " مب حساب المالك. ادخل بـ fenjan.om@gmail.com"; $("gout").hidden = false; return; }
   $("gate").hidden = true; $("panel").hidden = false;
-  stats(); codes();
+  stats(); codes(); prices(); reports();
 }
 async function stats(){
   const s = await rpc("fj_admin_stats");
@@ -128,5 +141,41 @@ $("qup").onclick = async () => {
 };
 function alertBox(t){ const m = $("ccmsg"); $("cout").hidden = false; m.textContent = t; m.className = "bad"; }
 boot();
+/* ---------- prices (supabase/home.sql) ---------- */
+let PL = [];
+function prow(p, i){
+  return `<tr data-i="${i}"><td><input data-k="id" value="${esc(p.id)}" style="width:80px;direction:ltr" ${p.saved ? "readonly" : ""}></td><td><input data-k="name" value="${esc(p.name)}" style="width:120px"></td>
+    <td><input data-k="games" type="number" min="0" value="${esc(p.games)}" style="width:64px"></td><td><input data-k="price" type="number" min="0" step="0.05" value="${esc(p.price)}" style="width:80px"></td>
+    <td><input data-k="note" value="${esc(p.note)}" style="width:150px"></td><td><input data-k="badge" value="${esc(p.badge)}" style="width:100px"></td>
+    <td><input data-k="sort" type="number" value="${esc(p.sort)}" style="width:56px"></td><td><input data-k="active" type="checkbox" ${p.active ? "checked" : ""}></td>
+    <td><button data-save="${i}">حفظ</button></td></tr>`;
+}
+async function prices(){
+  try{ PL = (await rpc("fj_admin_prices")).map(p => Object.assign(p, {saved: true})); }
+  catch(e){ $("pmsg").textContent = "ما قدرنا نقرأ الأسعار. شغّلت supabase/home.sql؟ (" + e.message + ")"; $("pmsg").className = "bad"; return; }
+  $("ptab").innerHTML = PL.map(prow).join("");
+}
+$("padd").onclick = () => { PL.push({id: "", name: "", games: 3, price: 0.5, note: "", badge: "", sort: PL.length + 1, active: true}); $("ptab").innerHTML = PL.map(prow).join(""); };
+$("ptab").addEventListener("click", async e => {
+  const b = e.target.closest("[data-save]"); if(!b) return;
+  const tr = b.closest("tr"), p = {};
+  tr.querySelectorAll("[data-k]").forEach(i => p[i.dataset.k] = i.type === "checkbox" ? i.checked : i.type === "number" ? +i.value : i.value.trim());
+  if(!/^[a-z0-9_-]{1,20}$/.test(p.id) || !p.name){ $("pmsg").textContent = "المعرّف حروف إنجليزية صغيرة وأرقام (مثل p50)، والاسم لازم"; $("pmsg").className = "bad"; return; }
+  b.disabled = true;
+  try{ PL = (await rpc("fj_admin_set_price", {p})).map(x => Object.assign(x, {saved: true})); $("ptab").innerHTML = PL.map(prow).join(""); $("pmsg").textContent = "✓ انحفظت " + p.name; $("pmsg").className = "ok"; }
+  catch(err){ $("pmsg").textContent = "خطأ: " + err.message; $("pmsg").className = "bad"; b.disabled = false; }
+});
+
+/* ---------- question reports ---------- */
+async function reports(){
+  let l;
+  try{ l = await rpc("fj_admin_reports", {p_all: $("rall").checked}); }
+  catch(e){ $("rmsg").textContent = "ما قدرنا نقرأ البلاغات. شغّلت supabase/home.sql؟"; $("rmsg").className = "bad"; return; }
+  $("rmsg").textContent = l.length ? "" : "ما فيه بلاغات جديدة 👌"; $("rmsg").className = "muted";
+  $("rtab").innerHTML = l.map(r => `<tr><td>${day(r.at)}</td><td><b>${esc(r.q)}</b><br><span class="muted">الجواب: ${esc(r.a)} · <span dir="ltr">${esc(r.qid)}</span></span></td>
+    <td>${esc(r.reason)}${r.note ? `<br><span class="muted">${esc(r.note)}</span>` : ""}</td><td>${r.status === "new" ? `<button class="sec" data-done="${r.id}">تم ✓</button>` : `<span class="ok">خلص</span>`}</td></tr>`).join("");
+}
+$("rall").onchange = reports;
+$("rtab").addEventListener("click", async e => { const b = e.target.closest("[data-done]"); if(!b) return; b.disabled = true; try{ await rpc("fj_admin_report_done", {p_id: +b.dataset.done}); reports(); }catch(err){ b.disabled = false; } });
 </script>
 </body></html>

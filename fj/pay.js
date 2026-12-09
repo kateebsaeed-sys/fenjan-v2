@@ -159,10 +159,14 @@ function chip(){
   }
   const show = ui.view === "home";
   c.hidden = !show;
+  meChanged();
   if(!show) return;
   if(!me) c.innerHTML = `<span>👤</span><b>دخول</b>`;
   else c.innerHTML = me.free ? `<span>🎁</span><b>لعبة مجانية</b>` : `<span>🎟️</span><b>${me.credits}</b><small>${me.credits === 1 ? "لعبة" : me.credits === 2 ? "لعبتين" : "لعبات"}</small>`;
 }
+/* fj/home.js listens to this to refresh the side menu and the welcome bar */
+let lastMe = "";
+function meChanged(){ const k = JSON.stringify(me); if(k === lastMe) return; lastMe = k; try{ document.dispatchEvent(new CustomEvent("fj:me")); }catch(e){} }
 const _render = render;
 render = function(){ const r = _render.apply(this, arguments); try{ chip(); }catch(e){} return r; };
 
@@ -177,8 +181,10 @@ async function openAccount(){
 /* ---------- modal ---------- */
 const G_ICON = `<svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
 function buyHTML(){
-  const wa = BUY.wa ? `<a class="fjp-btn" href="https://wa.me/${e_(BUY.wa)}?text=${encodeURIComponent("أبغى أشتري كود فنجان")}" target="_blank" rel="noopener">💬 اشترِ كود عبر واتساب</a>` : "";
-  return `<div class="fjp-buy"><b>🎟️ ${e_(BUY.price)}</b>${wa || `<small>للشراء تواصل معنا: <span dir="ltr">${e_(BUY.mail)}</span></small>`}</div>`;
+  /* fj/home.js (when loaded) gives the WhatsApp number and the cheapest package from the prices table */
+  const C = window.FJCFG || {}, waN = BUY.wa || C.wa || "", line = (C.priceLine && C.priceLine()) || BUY.price;
+  const wa = waN ? `<a class="fjp-btn" href="https://wa.me/${e_(waN)}?text=${encodeURIComponent("أبغى أشتري كود فنجان")}" target="_blank" rel="noopener">💬 اشترِ كود عبر واتساب</a>` : "";
+  return `<div class="fjp-buy"><b>🎟️ ${e_(line)}</b>${wa || `<small>للشراء تواصل معنا: <span dir="ltr">${e_(C.mail || BUY.mail)}</span></small>`}</div>`;
 }
 function codeHTML(){
   return `<form class="fjp-code" data-fjp="redeem"><input id="fjpcode" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="FJ-XXXX-XXXX" aria-label="كود التفعيل"><button class="fjp-gold" type="submit">فعّل</button></form><p class="fjp-msg" id="fjpmsg" role="status"></p>`;
@@ -308,6 +314,14 @@ css.textContent = `
 #fjptoast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.fjp-spin{animation:none}#fjptoast{transition:none}}`;
 document.head.appendChild(css);
+
+/* ---------- for fj/home.js: landing page, side menu, end-screen offer ---------- */
+window.FJPAY = {
+  get me(){ return me; },
+  login(){ keepSetup(); open("login"); },
+  account: openAccount,
+  refresh: refreshMe
+};
 
 /* ---------- start up ---------- */
 (async function boot(){
