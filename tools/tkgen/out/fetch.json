@@ -1,0 +1,122 @@
+[
+ {
+  "stem": "tomsec-cave",
+  "term": "cave large cavern dark",
+  "cat": "tomsec",
+  "qidx": 2
+ },
+ {
+  "stem": "tomsec-desert",
+  "term": "empty quarter sand dunes desert",
+  "cat": "tomsec",
+  "qidx": 3
+ },
+ {
+  "stem": "tomsec-rose",
+  "term": "pink damask rose garden",
+  "cat": "tomsec",
+  "qidx": 8
+ },
+ {
+  "stem": "tinv-bubble",
+  "term": "bubble wrap plastic",
+  "cat": "tinv",
+  "qidx": 0
+ },
+ {
+  "stem": "tinv-cola",
+  "term": "glass of cola soda",
+  "cat": "tinv",
+  "qidx": 2
+ },
+ {
+  "stem": "tinv-micro",
+  "term": "microwave oven kitchen",
+  "cat": "tinv",
+  "qidx": 3
+ },
+ {
+  "stem": "tinv-sticky",
+  "term": "sticky notes colorful",
+  "cat": "tinv",
+  "qidx": 4
+ },
+ {
+  "stem": "tinv-corn",
+  "term": "corn flakes cereal bowl",
+  "cat": "tinv",
+  "qidx": 10
+ },
+ {
+  "stem": "tinv-jeans",
+  "term": "blue denim jeans fabric",
+  "cat": "tinv",
+  "qidx": 12
+ },
+ {
+  "stem": "tinv-chips",
+  "term": "potato chips crisps",
+  "cat": "tinv",
+  "qidx": 13
+ },
+ {
+  "stem": "tinv-cone",
+  "term": "ice cream cone",
+  "cat": "tinv",
+  "qidx": 14
+ },
+ {
+  "stem": "tdish-tikka",
+  "term": "chicken tikka masala curry",
+  "cat": "tdish",
+  "qidx": 0
+ },
+ {
+  "stem": "tdish-ftoast",
+  "term": "french toast breakfast",
+  "cat": "tdish",
+  "qidx": 1
+ },
+ {
+  "stem": "tdish-fortune",
+  "term": "fortune cookie",
+  "cat": "tdish",
+  "qidx": 2
+ },
+ {
+  "stem": "tdish-burger",
+  "term": "hamburger burger",
+  "cat": "tdish",
+  "qidx": 3
+ },
+ {
+  "stem": "tdish-danish",
+  "term": "danish pastry",
+  "cat": "tdish",
+  "qidx": 4
+ },
+ {
+  "stem": "tdish-shawarma",
+  "term": "shawarma doner meat",
+  "cat": "tdish",
+  "qidx": 5
+ },
+ {
+  "stem": "tdish-tempura",
+  "term": "tempura fried japanese",
+  "cat": "tdish",
+  "qidx": 6
+ },
+ {
+  "stem": "tdish-margherita",
+  "term": "margherita pizza",
+  "cat": "tdish",
+  "qidx": 9
+ },
+ {
+  "stem": "tdish-fondue",
+  "term": "cheese fondue pot",
+  "cat": "tdish",
+  "qidx": 18
+ }
+]

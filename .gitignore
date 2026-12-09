@@ -1,2 +1,4 @@
 tools/paywall/out/
 paid-questions*.json
+tools/tktest/__pycache__/
+tools/tkgen/__pycache__/
