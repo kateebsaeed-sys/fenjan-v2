@@ -9,7 +9,13 @@
 const SB_URL = "https://mjvocaygevxjzwnyedii.supabase.co";
 const SB_KEY = "sb_publishable_cKks6wymjk90-y0BFQ41Og_GYP7q9GC";          // public "publishable" key, safe in the page
 const SB_JS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";
-const BUY = {price: "نصف ريال = 3 لعبات", wa: "", mail: "fenjan.om@gmail.com"};   // wa: WhatsApp number like 9689xxxxxxx
+/* prices (9 Dec 2026): one game = 1 OMR. Codes are sold by hand on WhatsApp until the Thawani gateway is live. */
+const BUY = {wa: "96876915234", mail: "fenjan.om@gmail.com", packs: [
+  {n: "لعبة وحدة", g: 1, p: "1.000"},
+  {n: "باقة الفنجان", g: 3, p: "2.500"},
+  {n: "باقة اللمة", g: 6, p: "4.500", best: true},
+  {n: "باقة المجلس", g: 12, p: "8.000"}
+]};
 const LSPQ = "fj_pq", LSDEV = "fj_dev", SSRES = "fj_resume", PQ_MAX = 400;
 
 let sb = null, sbP = null, me = null, busy = false, prepared = null, forced = null, startTour = false, modalState = null;
@@ -177,8 +183,15 @@ async function openAccount(){
 /* ---------- modal ---------- */
 const G_ICON = `<svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
 function buyHTML(){
-  const wa = BUY.wa ? `<a class="fjp-btn" href="https://wa.me/${e_(BUY.wa)}?text=${encodeURIComponent("أبغى أشتري كود فنجان")}" target="_blank" rel="noopener">💬 اشترِ كود عبر واتساب</a>` : "";
-  return `<div class="fjp-buy"><b>🎟️ ${e_(BUY.price)}</b>${wa || `<small>للشراء تواصل معنا: <span dir="ltr">${e_(BUY.mail)}</span></small>`}</div>`;
+  const gw = g => g === 1 ? "لعبة" : g === 2 ? "لعبتين" : g <= 10 ? g + " لعبات" : g + " لعبة";
+  const row = k => {
+    const t = `أبغى أشتري ${k.n} (${gw(k.g)} بـ${k.p} ر.ع) من فنجان`;
+    const inner = `<span class="fjp-pn">${e_(k.n)}${k.best ? ' <i>الأكثر طلباً</i>' : ""}</span><span class="fjp-pg">${e_(gw(k.g))}</span><b class="fjp-pp">${e_(k.p)} ر.ع</b>`;
+    return BUY.wa ? `<a class="fjp-pk${k.best ? " best" : ""}" href="https://wa.me/${e_(BUY.wa)}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="fjp-pk">${inner}</div>`;
+  };
+  return `<div class="fjp-buy"><b>🎟️ اشترِ رصيد لعبات</b><div class="fjp-pks">${BUY.packs.map(row).join("")}</div>
+    <small>${BUY.wa ? "اضغط الباقة وتوصلك رسالة واتساب، وبعد الدفع يوصلك كود تفعّله هنا." : `للشراء تواصل معنا: <span dir="ltr">${e_(BUY.mail)}</span>`}</small>
+    <small>الرصيد ما ينتهي • البطولة كاملة = لعبتين</small></div>`;
 }
 function codeHTML(){
   return `<form class="fjp-code" data-fjp="redeem"><input id="fjpcode" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="FJ-XXXX-XXXX" aria-label="كود التفعيل"><button class="fjp-gold" type="submit">فعّل</button></form><p class="fjp-msg" id="fjpmsg" role="status"></p>`;
@@ -295,6 +308,11 @@ css.textContent = `
 .fjp-msg{min-height:22px;margin:4px 0 6px;font-size:14px}.fjp-msg.ok{color:#9ff0bf}.fjp-msg.bad{color:#ffb3a8}
 .fjp-buy{display:grid;gap:4px;justify-items:center;margin:8px 0 4px;padding:10px;border:1.5px dashed rgba(229,182,85,.7);border-radius:14px}
 .fjp-buy small{opacity:.85}
+.fjp-pks{display:grid;gap:6px;width:100%;margin:6px 0}
+.fjp-pk{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.07);border:1.5px solid rgba(229,182,85,.45);color:inherit;text-decoration:none}
+.fjp-pk.best{border-color:#e9a92a;background:rgba(233,169,42,.16)}
+.fjp-pn{font-weight:700;text-align:start}.fjp-pn i{font-style:normal;font-size:11px;background:#e9a92a;color:#4a1508;border-radius:999px;padding:1px 7px;margin-inline-start:4px}
+.fjp-pg{opacity:.85;font-size:14px}.fjp-pp{color:#ffd97a;white-space:nowrap}
 .fjp-mail{opacity:.85;font-size:13px;margin-top:-4px}
 .fjp-bal{display:flex;gap:10px;justify-content:center;margin:6px 0 10px}
 .fjp-bal div{display:grid;background:rgba(74,12,21,.7);border:2px solid var(--goldline,#e5b655);border-radius:16px;padding:8px 18px;min-width:110px}
