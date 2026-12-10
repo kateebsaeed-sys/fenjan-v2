@@ -97,6 +97,9 @@ def main():
         hl_ids.append(c["id"])
 
     for c in cats:
+        texts = [q[1] for q in c["qs"]]
+        for t in sorted(set(x for x in texts if texts.count(x) > 1)):
+            problems.append(f'{c["id"]}: two questions share the text «{t}» (the game treats them as one, so a 600/400 tile goes missing)')
         lv = [q[0] for q in c["qs"]]
         if len(lv) < 6 or not all(lv.count(k) >= 2 for k in (1, 2, 3)):
             problems.append(f'{c["id"]}: needs at least 6 questions with 2 of each level (has {lv})')
