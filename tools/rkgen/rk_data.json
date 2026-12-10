@@ -1,0 +1,2046 @@
+{
+ "rank": [
+  {
+   "id": "rk-football",
+   "name": "رتب كرة القدم",
+   "icon": "⚽",
+   "questions": [
+    {
+     "level": 1,
+     "q": "رتّبوا الأندية من الأكثر تتويجاً بدوري أبطال أوروبا إلى الأقل",
+     "unit": "لقب",
+     "dec": 0,
+     "order": "desc",
+     "items": [
+      {
+       "n": "ريال مدريد",
+       "v": 15,
+       "img": "club-real-madrid",
+       "find": "Real Madrid crest logo",
+       "kind": "logo"
+      },
+      {
+       "n": "ميلان",
+       "v": 7,
+       "img": "club-ac-milan",
+       "find": "AC Milan logo",
+       "kind": "logo"
+      },
+      {
+       "n": "برشلونة",
+       "v": 5,
+       "img": "club-barcelona",
+       "find": "FC Barcelona logo",
+       "kind": "logo"
+      },
+      {
+       "n": "إنتر ميلان",
+       "v": 3,
+       "img": "club-inter",
+       "find": "Inter Milan logo",
+       "kind": "logo"
+      },
+      {
+       "n": "باريس سان جيرمان",
+       "v": 2,
+       "img": "club-psg",
+       "find": "Paris Saint-Germain logo",
+       "kind": "logo"
+      }
+     ],
+     "asof": "حتى نهاية موسم 2025-26",
+     "src": "ويكيبيديا / UEFA"
+    },
+    {
+     "level": 1,
+     "q": "رتّبوا المنتخبات من الأكثر تتويجاً بكأس العالم إلى الأقل",
+     "unit": "لقب",
+     "dec": 0,
+     "order": "desc",
+     "items": [
+      {
+       "n": "البرازيل",
+       "v": 5,
+       "img": "flag-brazil",
+       "find": "Brazil national football team crest",
+       "kind": "logo"
+      },
+      {
+       "n": "ألمانيا",
+       "v": 4,
+       "img": "flag-germany",
+       "find": "Germany national football team crest",
+       "kind": "logo"
+      },
+      {
+       "n": "الأرجنتين",
+       "v": 3,
+       "img": "flag-argentina",
+       "find": "Argentina national football team crest",
+       "kind": "logo"
+      },
+      {
+       "n": "إسبانيا",
+       "v": 2,
+       "img": "flag-spain",
+       "find": "Spain national football team crest",
+       "kind": "logo"
+      },
+      {
+       "n": "إنجلترا",
+       "v": 1,
+       "img": "flag-england",
+       "find": "England national football team crest",
+       "kind": "logo"
+      }
+     ],
+     "asof": "بعد مونديال 2026",
+     "src": "ويكيبيديا / FIFA"
+    },
+    {
+     "level": 2,
+     "q": "رتّبوا اللاعبين من الأكثر فوزاً بالكرة الذهبية إلى الأقل",
+     "unit": "كرة ذهبية",
+     "dec": 0,
+     "order": "desc",
+     "items": [
+      {
+       "n": "ليونيل ميسي",
+       "v": 8,
+       "img": "player-messi",
+       "find": "Lionel Messi",
+       "kind": "photo"
+      },
+      {
+       "n": "كريستيانو رونالدو",
+       "v": 5,
+       "img": "player-ronaldo",
+       "find": "Cristiano Ronaldo",
+       "kind": "photo"
+      },
+      {
+       "n": "ميشيل بلاتيني",
+       "v": 3,
+       "img": "player-platini",
+       "find": "Michel Platini",
+       "kind": "photo"
+      },
+      {
+       "n": "رونالدو (البرازيلي)",
+       "v": 2,
+       "img": "player-ronaldo-nazario",
+       "find": "Ronaldo Nazario",
+       "kind": "photo"
+      },
+      {
+       "n": "هاري كين",
+       "v": 1,
+       "img": "player-kane",
+       "find": "Harry Kane",
+       "kind": "photo"
+      }
+     ],
+     "asof": "حفل 2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 2,
+     "q": "رتّبوا الأندية من الأكثر تتويجاً بالدوري الإنجليزي الممتاز إلى الأقل",
+     "unit": "لقب",
+     "dec": 0,
+     "order": "desc",
+     "items": [
+      {
+       "n": "مانشستر يونايتد",
+       "v": 20,
+       "img": "club-man-utd",
+       "find": "Manchester United FC crest logo",
+       "kind": "logo"
+      },
+      {
+       "n": "أرسنال",
+       "v": 14,
+       "img": "club-arsenal",
+       "find": "Arsenal FC logo",
+       "kind": "logo"
+      },
+      {
+       "n": "مانشستر سيتي",
+       "v": 10,
+       "img": "club-man-city",
+       "find": "Manchester City logo",
+       "kind": "logo"
+      },
+      {
+       "n": "إيفرتون",
+       "v": 9,
+       "img": "club-everton",
+       "find": "Everton FC logo",
+       "kind": "logo"
+      },
+      {
+       "n": "تشيلسي",
+       "v": 6,
+       "img": "club-chelsea",
+       "find": "Chelsea FC logo",
+       "kind": "logo"
+      }
+     ],
+     "asof": "حتى موسم 2025-26",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 3,
+     "q": "رتّبوا اللاعبين من الأكثر تسجيلاً للأهداف في تاريخ كأس العالم إلى الأقل",
+     "unit": "هدف",
+     "dec": 0,
+     "order": "desc",
+     "items": [
+      {
+       "n": "كيليان مبابي",
+       "v": 22,
+       "img": "player-mbappe",
+       "find": "Kylian Mbappé",
+       "kind": "photo"
+      },
+      {
+       "n": "ليونيل ميسي",
+       "v": 21,
+       "img": "player-messi",
+       "find": "Lionel Messi",
+       "kind": "photo"
+      },
+      {
+       "n": "ميروسلاف كلوزه",
+       "v": 16,
+       "img": "player-klose",
+       "find": "Miroslav Klose",
+       "kind": "photo"
+      },
+      {
+       "n": "رونالدو (البرازيلي)",
+       "v": 15,
+       "img": "player-ronaldo-nazario",
+       "find": "Ronaldo Nazario",
+       "kind": "photo"
+      },
+      {
+       "n": "جيرد مولر",
+       "v": 14,
+       "img": "player-gerd-muller",
+       "find": "Gerd Müller",
+       "kind": "photo"
+      }
+     ],
+     "asof": "بعد مونديال 2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 3,
+     "q": "رتّبوا الأندية من الأكثر تتويجاً بدوري أبطال أوروبا إلى الأقل (الفروق صغيرة)",
+     "unit": "لقب",
+     "dec": 0,
+     "order": "desc",
+     "items": [
+      {
+       "n": "ميلان",
+       "v": 7,
+       "img": "club-ac-milan",
+       "find": "AC Milan logo",
+       "kind": "logo"
+      },
+      {
+       "n": "ليفربول",
+       "v": 6,
+       "img": "club-liverpool",
+       "find": "Liverpool FC logo",
+       "kind": "logo"
+      },
+      {
+       "n": "برشلونة",
+       "v": 5,
+       "img": "club-barcelona",
+       "find": "FC Barcelona logo",
+       "kind": "logo"
+      },
+      {
+       "n": "أياكس",
+       "v": 4,
+       "img": "club-ajax",
+       "find": "AFC Ajax logo",
+       "kind": "logo"
+      },
+      {
+       "n": "مانشستر يونايتد",
+       "v": 3,
+       "img": "club-man-utd",
+       "find": "Manchester United FC crest logo",
+       "kind": "logo"
+      }
+     ],
+     "asof": "حتى نهاية موسم 2025-26",
+     "src": "ويكيبيديا / UEFA"
+    }
+   ]
+  },
+  {
+   "id": "rk-geo",
+   "name": "رتب الدول والجغرافيا",
+   "icon": "🌍",
+   "questions": [
+    {
+     "level": 1,
+     "q": "رتّبوا الدول من الأكبر مساحة إلى الأصغر",
+     "unit": "مليون كم²",
+     "dec": 1,
+     "order": "desc",
+     "items": [
+      {
+       "n": "روسيا",
+       "v": 17.1,
+       "img": "flag-russia",
+       "find": "Flag of Russia",
+       "kind": "flag"
+      },
+      {
+       "n": "كندا",
+       "v": 10.0,
+       "img": "flag-canada",
+       "find": "Flag of Canada",
+       "kind": "flag"
+      },
+      {
+       "n": "البرازيل",
+       "v": 8.5,
+       "img": "flag-brazil-f",
+       "find": "Flag of Brazil",
+       "kind": "flag"
+      },
+      {
+       "n": "أستراليا",
+       "v": 7.7,
+       "img": "flag-australia",
+       "find": "Flag of Australia",
+       "kind": "flag"
+      },
+      {
+       "n": "الهند",
+       "v": 3.3,
+       "img": "flag-india",
+       "find": "Flag of India",
+       "kind": "flag"
+      }
+     ],
+     "asof": "تقريبي",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 1,
+     "q": "رتّبوا الدول من الأكثر سكاناً إلى الأقل",
+     "unit": "مليون نسمة",
+     "dec": 0,
+     "order": "desc",
+     "items": [
+      {
+       "n": "الهند",
+       "v": 1450,
+       "img": "flag-india",
+       "find": "Flag of India",
+       "kind": "flag"
+      },
+      {
+       "n": "الولايات المتحدة",
+       "v": 345,
+       "img": "flag-usa",
+       "find": "Flag of the United States",
+       "kind": "flag"
+      },
+      {
+       "n": "إندونيسيا",
+       "v": 283,
+       "img": "flag-indonesia",
+       "find": "Flag of Indonesia",
+       "kind": "flag"
+      },
+      {
+       "n": "البرازيل",
+       "v": 212,
+       "img": "flag-brazil-f",
+       "find": "Flag of Brazil",
+       "kind": "flag"
+      },
+      {
+       "n": "اليابان",
+       "v": 124,
+       "img": "flag-japan",
+       "find": "Flag of Japan",
+       "kind": "flag"
+      }
+     ],
+     "asof": "تقديرات 2025 (تقريبية)",
+     "src": "الأمم المتحدة"
+    },
+    {
+     "level": 2,
+     "q": "رتّبوا دول الخليج من الأكبر مساحة إلى الأصغر",
+     "unit": "ألف كم²",
+     "dec": 1,
+     "order": "desc",
+     "items": [
+      {
+       "n": "السعودية",
+       "v": 2150,
+       "img": "flag-saudi",
+       "find": "Flag of Saudi Arabia",
+       "kind": "flag"
+      },
+      {
+       "n": "عُمان",
+       "v": 310,
+       "img": "flag-oman",
+       "find": "Flag of Oman",
+       "kind": "flag"
+      },
+      {
+       "n": "الإمارات",
+       "v": 83.6,
+       "img": "flag-uae",
+       "find": "Flag of the United Arab Emirates",
+       "kind": "flag"
+      },
+      {
+       "n": "الكويت",
+       "v": 17.8,
+       "img": "flag-kuwait",
+       "find": "Flag of Kuwait",
+       "kind": "flag"
+      },
+      {
+       "n": "البحرين",
+       "v": 0.8,
+       "img": "flag-bahrain",
+       "find": "Flag of Bahrain",
+       "kind": "flag"
+      }
+     ],
+     "asof": "تقريبي",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 2,
+     "q": "رتّبوا الجبال من الأعلى إلى الأقل ارتفاعاً",
+     "unit": "متر",
+     "dec": 0,
+     "order": "desc",
+     "items": [
+      {
+       "n": "إيفرست",
+       "v": 8849,
+       "img": "mt-everest",
+       "find": "Mount Everest",
+       "kind": "photo"
+      },
+      {
+       "n": "كي 2",
+       "v": 8611,
+       "img": "mt-k2",
+       "find": "K2 mountain",
+       "kind": "photo"
+      },
+      {
+       "n": "كلمنجارو",
+       "v": 5895,
+       "img": "mt-kilimanjaro",
+       "find": "Mount Kilimanjaro",
+       "kind": "photo"
+      },
+      {
+       "n": "مون بلان",
+       "v": 4806,
+       "img": "mt-mont-blanc",
+       "find": "Mont Blanc",
+       "kind": "photo"
+      },
+      {
+       "n": "جبل شمس (عُمان)",
+       "v": 3009,
+       "img": "mt-jebel-shams",
+       "find": "Jebel Shams Oman",
+       "kind": "photo"
+      }
+     ],
+     "asof": "تقريبي",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 3,
+     "q": "رتّبوا الأنهار من الأطول إلى الأقصر",
+     "unit": "كم",
+     "dec": 0,
+     "order": "desc",
+     "items": [
+      {
+       "n": "النيل",
+       "v": 6650,
+       "img": "river-nile",
+       "find": "Nile river",
+       "kind": "photo"
+      },
+      {
+       "n": "اليانغتسي",
+       "v": 6300,
+       "img": "river-yangtze",
+       "find": "Yangtze river",
+       "kind": "photo"
+      },
+      {
+       "n": "النهر الأصفر",
+       "v": 5464,
+       "img": "river-yellow",
+       "find": "Yellow River China",
+       "kind": "photo"
+      },
+      {
+       "n": "الكونغو",
+       "v": 4700,
+       "img": "river-congo",
+       "find": "Congo river",
+       "kind": "photo"
+      },
+      {
+       "n": "الدانوب",
+       "v": 2850,
+       "img": "river-danube",
+       "find": "Danube river",
+       "kind": "photo"
+      }
+     ],
+     "asof": "تقريبي",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 3,
+     "q": "رتّبوا الدول العربية من الأكبر مساحة إلى الأصغر",
+     "unit": "ألف كم²",
+     "dec": 0,
+     "order": "desc",
+     "items": [
+      {
+       "n": "الجزائر",
+       "v": 2382,
+       "img": "flag-algeria",
+       "find": "Flag of Algeria",
+       "kind": "flag"
+      },
+      {
+       "n": "السعودية",
+       "v": 2150,
+       "img": "flag-saudi",
+       "find": "Flag of Saudi Arabia",
+       "kind": "flag"
+      },
+      {
+       "n": "السودان",
+       "v": 1861,
+       "img": "flag-sudan",
+       "find": "Flag of Sudan",
+       "kind": "flag"
+      },
+      {
+       "n": "ليبيا",
+       "v": 1760,
+       "img": "flag-libya",
+       "find": "Flag of Libya",
+       "kind": "flag"
+      },
+      {
+       "n": "مصر",
+       "v": 1002,
+       "img": "flag-egypt",
+       "find": "Flag of Egypt",
+       "kind": "flag"
+      }
+     ],
+     "asof": "تقريبي",
+     "src": "ويكيبيديا"
+    }
+   ]
+  },
+  {
+   "id": "rk-cars",
+   "name": "رتب السيارات",
+   "icon": "🚗",
+   "questions": [
+    {
+     "level": 1,
+     "q": "رتّبوا السيارات من الأكثر مبيعاً عبر التاريخ إلى الأقل",
+     "unit": "مليون سيارة",
+     "dec": 0,
+     "order": "desc",
+     "items": [
+      {
+       "n": "تويوتا كورولا",
+       "v": 50,
+       "img": "car-corolla",
+       "find": "Toyota Corolla car",
+       "kind": "photo"
+      },
+      {
+       "n": "فورد إف-سيريز",
+       "v": 43,
+       "img": "car-f-series",
+       "find": "Ford F-150 truck",
+       "kind": "photo"
+      },
+      {
+       "n": "فولكس فاجن جولف",
+       "v": 37,
+       "img": "car-golf",
+       "find": "Volkswagen Golf car",
+       "kind": "photo"
+      },
+      {
+       "n": "هوندا سيفيك",
+       "v": 28,
+       "img": "car-civic",
+       "find": "Honda Civic car",
+       "kind": "photo"
+      },
+      {
+       "n": "تويوتا كامري",
+       "v": 22,
+       "img": "car-camry",
+       "find": "Toyota Camry car",
+       "kind": "photo"
+      }
+     ],
+     "asof": "2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 1,
+     "q": "رتّبوا السيارات من الأسرع إلى الأبطأ (أعلى سرعة مسجّلة)",
+     "unit": "كم/س",
+     "dec": 0,
+     "order": "desc",
+     "items": [
+      {
+       "n": "بوجاتي شيرون سوبر سبورت 300+",
+       "v": 490,
+       "img": "car-chiron",
+       "find": "Bugatti Chiron Super Sport 300+",
+       "kind": "photo"
+      },
+      {
+       "n": "كوينيجسيج أجيرا RS",
+       "v": 447,
+       "img": "car-agera",
+       "find": "Koenigsegg Agera RS",
+       "kind": "photo"
+      },
+      {
+       "n": "بوجاتي فيرون سوبر سبورت",
+       "v": 431,
+       "img": "car-veyron",
+       "find": "Bugatti Veyron Super Sport",
+       "kind": "photo"
+      },
+      {
+       "n": "مكلارين F1",
+       "v": 386,
+       "img": "car-mclaren-f1",
+       "find": "McLaren F1 supercar 1990s",
+       "kind": "photo"
+      },
+      {
+       "n": "فيراري لافيراري",
+       "v": 350,
+       "img": "car-laferrari",
+       "find": "Ferrari LaFerrari",
+       "kind": "photo"
+      }
+     ],
+     "asof": "تقريبي (سرعات مسجّلة أو معلنة)",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 2,
+     "q": "رتّبوا السيارات من الأكثر مبيعاً عبر التاريخ إلى الأقل",
+     "unit": "مليون سيارة",
+     "dec": 1,
+     "order": "desc",
+     "items": [
+      {
+       "n": "فولكس فاجن باسات",
+       "v": 34,
+       "img": "car-passat",
+       "find": "Volkswagen Passat car",
+       "kind": "photo"
+      },
+      {
+       "n": "هوندا سيفيك",
+       "v": 28,
+       "img": "car-civic",
+       "find": "Honda Civic car",
+       "kind": "photo"
+      },
+      {
+       "n": "تويوتا كامري",
+       "v": 22,
+       "img": "car-camry",
+       "find": "Toyota Camry car",
+       "kind": "photo"
+      },
+      {
+       "n": "فولكس فاجن بيتل",
+       "v": 21.5,
+       "img": "car-beetle",
+       "find": "Volkswagen Beetle car",
+       "kind": "photo"
+      },
+      {
+       "n": "هوندا أكورد",
+       "v": 19.5,
+       "img": "car-accord",
+       "find": "Honda Accord car",
+       "kind": "photo"
+      }
+     ],
+     "asof": "2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 2,
+     "q": "رتّبوا السيارات من الأقدم إنتاجاً إلى الأحدث (سنة بدء الإنتاج)",
+     "unit": "",
+     "dec": 0,
+     "order": "asc",
+     "items": [
+      {
+       "n": "فولكس فاجن بيتل",
+       "v": 1938,
+       "img": "car-beetle",
+       "find": "Volkswagen Beetle car",
+       "kind": "photo"
+      },
+      {
+       "n": "فورد إف-سيريز",
+       "v": 1948,
+       "img": "car-f-series",
+       "find": "Ford F-150 truck",
+       "kind": "photo"
+      },
+      {
+       "n": "تويوتا كورولا",
+       "v": 1966,
+       "img": "car-corolla",
+       "find": "Toyota Corolla car",
+       "kind": "photo"
+      },
+      {
+       "n": "هوندا سيفيك",
+       "v": 1972,
+       "img": "car-civic",
+       "find": "Honda Civic car",
+       "kind": "photo"
+      },
+      {
+       "n": "فولكس فاجن جولف",
+       "v": 1974,
+       "img": "car-golf",
+       "find": "Volkswagen Golf car",
+       "kind": "photo"
+      }
+     ],
+     "src": "ويكيبيديا",
+     "raw": true
+    },
+    {
+     "level": 3,
+     "q": "رتّبوا السيارات من الأكثر مبيعاً في العالم عام 2024 إلى الأقل",
+     "unit": "سيارة",
+     "dec": 0,
+     "order": "desc",
+     "items": [
+      {
+       "n": "تويوتا RAV4",
+       "v": 1187000,
+       "img": "car-rav4",
+       "find": "Toyota RAV4 car",
+       "kind": "photo"
+      },
+      {
+       "n": "تسلا موديل Y",
+       "v": 1185000,
+       "img": "car-model-y",
+       "find": "Tesla Model Y 2024 SUV",
+       "kind": "photo"
+      },
+      {
+       "n": "تويوتا كورولا كروس",
+       "v": 859000,
+       "img": "car-corolla-cross",
+       "find": "Toyota Corolla Cross",
+       "kind": "photo"
+      },
+      {
+       "n": "تويوتا كورولا",
+       "v": 697000,
+       "img": "car-corolla",
+       "find": "Toyota Corolla car",
+       "kind": "photo"
+      },
+      {
+       "n": "تويوتا هايلكس",
+       "v": 617000,
+       "img": "car-hilux",
+       "find": "Toyota Hilux",
+       "kind": "photo"
+      }
+     ],
+     "asof": "2024 (JATO Dynamics)",
+     "src": "JATO Dynamics"
+    },
+    {
+     "level": 3,
+     "q": "رتّبوا الشركات من الأقدم تأسيساً إلى الأحدث",
+     "unit": "",
+     "dec": 0,
+     "order": "asc",
+     "items": [
+      {
+       "n": "فورد",
+       "v": 1903,
+       "img": "brand-ford",
+       "find": "Ford logo",
+       "kind": "logo"
+      },
+      {
+       "n": "فيراري",
+       "v": 1947,
+       "img": "brand-ferrari",
+       "find": "Ferrari logo",
+       "kind": "logo"
+      },
+      {
+       "n": "هوندا",
+       "v": 1948,
+       "img": "brand-honda",
+       "find": "Honda logo",
+       "kind": "logo"
+      },
+      {
+       "n": "لامبورغيني",
+       "v": 1963,
+       "img": "brand-lamborghini",
+       "find": "Lamborghini logo",
+       "kind": "logo"
+      },
+      {
+       "n": "تسلا",
+       "v": 2003,
+       "img": "brand-tesla",
+       "find": "Tesla logo",
+       "kind": "logo"
+      }
+     ],
+     "src": "ويكيبيديا",
+     "raw": true
+    }
+   ]
+  },
+  {
+   "id": "rk-tech",
+   "name": "رتب التقنية والإنترنت",
+   "icon": "💻",
+   "questions": [
+    {
+     "level": 1,
+     "q": "رتّبوا قنوات يوتيوب من الأكثر اشتراكاً إلى الأقل",
+     "unit": "مليون مشترك",
+     "dec": 0,
+     "order": "desc",
+     "items": [
+      {
+       "n": "مستر بيست",
+       "v": 527,
+       "img": "yt-mrbeast",
+       "find": "MrBeast YouTube channel logo",
+       "kind": "logo"
+      },
+      {
+       "n": "تي-سيريز",
+       "v": 316,
+       "img": "yt-tseries",
+       "find": "T-Series YouTube logo",
+       "kind": "logo"
+      },
+      {
+       "n": "كوكوميلون",
+       "v": 203,
+       "img": "yt-cocomelon",
+       "find": "Cocomelon YouTube logo",
+       "kind": "logo"
+      },
+      {
+       "n": "SET India",
+       "v": 190,
+       "img": "yt-setindia",
+       "find": "SET India logo",
+       "kind": "logo"
+      },
+      {
+       "n": "Kids Diana Show",
+       "v": 138,
+       "img": "yt-kidsdiana",
+       "find": "Kids Diana Show YouTube logo",
+       "kind": "logo"
+      }
+     ],
+     "asof": "ديسمبر 2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 1,
+     "q": "رتّبوا ألعاب الفيديو من الأكثر مبيعاً إلى الأقل",
+     "unit": "مليون نسخة",
+     "dec": 0,
+     "order": "desc",
+     "items": [
+      {
+       "n": "ماين كرافت",
+       "v": 425,
+       "img": "game-minecraft",
+       "find": "Minecraft game cover",
+       "kind": "poster"
+      },
+      {
+       "n": "جراند ثفت أوتو 5",
+       "v": 230,
+       "img": "game-gta5",
+       "find": "Grand Theft Auto V cover",
+       "kind": "poster"
+      },
+      {
+       "n": "ريد ديد ريدمبشن 2",
+       "v": 87,
+       "img": "game-rdr2",
+       "find": "Red Dead Redemption 2 cover",
+       "kind": "poster"
+      },
+      {
+       "n": "ببجي",
+       "v": 75,
+       "img": "game-pubg",
+       "find": "PUBG Battlegrounds logo",
+       "kind": "poster"
+      },
+      {
+       "n": "سكايريم",
+       "v": 65,
+       "img": "game-skyrim",
+       "find": "The Elder Scrolls V Skyrim cover",
+       "kind": "poster"
+      }
+     ],
+     "asof": "2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 2,
+     "q": "رتّبوا التطبيقات من الأكثر تحميلاً في العالم عام 2025 إلى الأقل",
+     "unit": "مليون تحميل",
+     "dec": 0,
+     "order": "desc",
+     "items": [
+      {
+       "n": "ChatGPT",
+       "v": 845,
+       "img": "app-chatgpt",
+       "find": "ChatGPT app icon",
+       "kind": "logo"
+      },
+      {
+       "n": "إنستغرام",
+       "v": 762,
+       "img": "app-instagram",
+       "find": "Instagram app icon",
+       "kind": "logo"
+      },
+      {
+       "n": "تيك توك",
+       "v": 546,
+       "img": "app-tiktok",
+       "find": "TikTok app icon",
+       "kind": "logo"
+      },
+      {
+       "n": "كاب كت",
+       "v": 501,
+       "img": "app-capcut",
+       "find": "CapCut app icon",
+       "kind": "logo"
+      },
+      {
+       "n": "نتفليكس",
+       "v": 416,
+       "img": "app-netflix",
+       "find": "Netflix app icon",
+       "kind": "logo"
+      }
+     ],
+     "asof": "2025",
+     "src": "AppTweak"
+    },
+    {
+     "level": 2,
+     "q": "رتّبوا الشركات من الأعلى قيمة سوقية وصلت لها إلى الأقل",
+     "unit": "ترليون دولار",
+     "dec": 2,
+     "order": "desc",
+     "items": [
+      {
+       "n": "إنفيديا",
+       "v": 5.78,
+       "img": "co-nvidia",
+       "find": "Nvidia logo",
+       "kind": "logo"
+      },
+      {
+       "n": "آبل",
+       "v": 5.18,
+       "img": "co-apple",
+       "find": "Apple logo",
+       "kind": "logo"
+      },
+      {
+       "n": "ألفابت (جوجل)",
+       "v": 4.23,
+       "img": "co-alphabet",
+       "find": "Google logo",
+       "kind": "logo"
+      },
+      {
+       "n": "أمازون",
+       "v": 3.06,
+       "img": "co-amazon",
+       "find": "Amazon logo",
+       "kind": "logo"
+      },
+      {
+       "n": "تسلا",
+       "v": 1.71,
+       "img": "co-tesla",
+       "find": "Tesla logo",
+       "kind": "logo"
+      }
+     ],
+     "asof": "أعلى قيمة سوقية بلغتها كل شركة حتى 2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 3,
+     "q": "رتّبوا فيديوهات يوتيوب من الأكثر مشاهدة إلى الأقل",
+     "unit": "مليار مشاهدة",
+     "dec": 2,
+     "order": "desc",
+     "items": [
+      {
+       "n": "Baby Shark Dance",
+       "v": 17.28,
+       "img": "vid-babyshark",
+       "find": "Baby Shark Dance Pinkfong",
+       "kind": "photo"
+      },
+      {
+       "n": "Despacito",
+       "v": 9.11,
+       "img": "vid-despacito",
+       "find": "Despacito Luis Fonsi",
+       "kind": "photo"
+      },
+      {
+       "n": "See You Again",
+       "v": 7.08,
+       "img": "vid-seeyouagain",
+       "find": "See You Again Wiz Khalifa",
+       "kind": "photo"
+      },
+      {
+       "n": "Shape of You",
+       "v": 6.79,
+       "img": "vid-shapeofyou",
+       "find": "Shape of You Ed Sheeran",
+       "kind": "photo"
+      },
+      {
+       "n": "Gangnam Style",
+       "v": 6.05,
+       "img": "vid-gangnam",
+       "find": "Gangnam Style Psy",
+       "kind": "photo"
+      }
+     ],
+     "asof": "30 أغسطس 2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 3,
+     "q": "رتّبوا التطبيقات من الأكثر تحميلاً في العالم عام 2025 إلى الأقل (الفروق صغيرة)",
+     "unit": "مليون تحميل",
+     "dec": 1,
+     "order": "desc",
+     "items": [
+      {
+       "n": "ChatGPT",
+       "v": 845.3,
+       "img": "app-chatgpt",
+       "find": "ChatGPT app icon",
+       "kind": "logo"
+      },
+      {
+       "n": "إنستغرام",
+       "v": 762.3,
+       "img": "app-instagram",
+       "find": "Instagram app icon",
+       "kind": "logo"
+      },
+      {
+       "n": "تيك توك",
+       "v": 545.8,
+       "img": "app-tiktok",
+       "find": "TikTok app icon",
+       "kind": "logo"
+      },
+      {
+       "n": "واتساب",
+       "v": 541.4,
+       "img": "app-whatsapp",
+       "find": "WhatsApp app icon",
+       "kind": "logo"
+      },
+      {
+       "n": "كاب كت",
+       "v": 501.1,
+       "img": "app-capcut",
+       "find": "CapCut app icon",
+       "kind": "logo"
+      }
+     ],
+     "asof": "2025",
+     "src": "AppTweak"
+    }
+   ]
+  },
+  {
+   "id": "rk-movies",
+   "name": "رتب الأفلام",
+   "icon": "🎬",
+   "questions": [
+    {
+     "level": 1,
+     "q": "رتّبوا الأفلام من الأعلى إيرادات في التاريخ إلى الأقل",
+     "unit": "مليار دولار",
+     "dec": 2,
+     "order": "desc",
+     "items": [
+      {
+       "n": "أفاتار",
+       "v": 2.92,
+       "img": "film-avatar",
+       "find": "Avatar 2009 movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "المنتقمون: نهاية اللعبة",
+       "v": 2.8,
+       "img": "film-endgame",
+       "find": "Avengers Endgame movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "تايتانيك",
+       "v": 2.26,
+       "img": "film-titanic",
+       "find": "Titanic 1997 movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "حرب النجوم: The Force Awakens",
+       "v": 2.07,
+       "img": "film-sw7",
+       "find": "Star Wars The Force Awakens movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "سبايدرمان: لا طريق للعودة",
+       "v": 1.92,
+       "img": "film-spidernwh",
+       "find": "Spider-Man No Way Home movie poster",
+       "kind": "poster"
+      }
+     ],
+     "asof": "حتى ديسمبر 2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 1,
+     "q": "رتّبوا أفلام الأنيميشن من الأعلى إيرادات إلى الأقل",
+     "unit": "مليار دولار",
+     "dec": 2,
+     "order": "desc",
+     "items": [
+      {
+       "n": "نه جا 2",
+       "v": 2.22,
+       "img": "film-nezha2",
+       "find": "Ne Zha 2 movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "زوتوبيا 2",
+       "v": 1.87,
+       "img": "film-zootopia2",
+       "find": "Zootopia 2 movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "إنسايد أوت 2",
+       "v": 1.7,
+       "img": "film-insideout2",
+       "find": "Inside Out 2 movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "الأسد الملك (2019)",
+       "v": 1.66,
+       "img": "film-lionking2019",
+       "find": "The Lion King 2019 movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "فروزن 2",
+       "v": 1.45,
+       "img": "film-frozen2",
+       "find": "Frozen II movie poster",
+       "kind": "poster"
+      }
+     ],
+     "asof": "حتى ديسمبر 2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 2,
+     "q": "رتّبوا الأفلام من الأعلى إيرادات إلى الأقل",
+     "unit": "مليار دولار",
+     "dec": 2,
+     "order": "desc",
+     "items": [
+      {
+       "n": "أفاتار",
+       "v": 2.92,
+       "img": "film-avatar",
+       "find": "Avatar 2009 movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "سبايدرمان: برَند نيو داي",
+       "v": 2.45,
+       "img": "film-spiderbnd",
+       "find": "Spider-Man Brand New Day movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "تايتانيك",
+       "v": 2.26,
+       "img": "film-titanic",
+       "find": "Titanic 1997 movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "نه جا 2",
+       "v": 2.22,
+       "img": "film-nezha2",
+       "find": "Ne Zha 2 movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "المنتقمون: حرب اللانهاية",
+       "v": 2.05,
+       "img": "film-infinitywar",
+       "find": "Avengers Infinity War movie poster",
+       "kind": "poster"
+      }
+     ],
+     "asof": "حتى ديسمبر 2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 2,
+     "q": "رتّبوا الأفلام من الأعلى تقييماً على IMDb إلى الأقل",
+     "unit": "تقييم IMDb",
+     "dec": 1,
+     "order": "desc",
+     "items": [
+      {
+       "n": "The Shawshank Redemption",
+       "v": 9.3,
+       "img": "film-shawshank",
+       "find": "The Shawshank Redemption 1994 official theatrical poster",
+       "kind": "poster"
+      },
+      {
+       "n": "The Godfather",
+       "v": 9.2,
+       "img": "film-godfather",
+       "find": "The Godfather 1972 movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "The Dark Knight",
+       "v": 9.1,
+       "img": "film-darkknight",
+       "find": "The Dark Knight 2008 movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "Forrest Gump",
+       "v": 8.8,
+       "img": "film-forrestgump",
+       "find": "Forrest Gump movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "Titanic",
+       "v": 7.9,
+       "img": "film-titanic",
+       "find": "Titanic 1997 movie poster",
+       "kind": "poster"
+      }
+     ],
+     "asof": "تقريبي 2026",
+     "src": "IMDb"
+    },
+    {
+     "level": 3,
+     "q": "رتّبوا الأفلام من الأعلى إيرادات إلى الأقل (الفروق صغيرة)",
+     "unit": "مليار دولار",
+     "dec": 2,
+     "order": "desc",
+     "items": [
+      {
+       "n": "أفاتار",
+       "v": 2.92,
+       "img": "film-avatar",
+       "find": "Avatar 2009 movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "المنتقمون: نهاية اللعبة",
+       "v": 2.8,
+       "img": "film-endgame",
+       "find": "Avengers Endgame movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "سبايدرمان: برَند نيو داي",
+       "v": 2.45,
+       "img": "film-spiderbnd",
+       "find": "Spider-Man Brand New Day movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "أفاتار: طريق الماء",
+       "v": 2.33,
+       "img": "film-avatar2",
+       "find": "Avatar The Way of Water movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "تايتانيك",
+       "v": 2.26,
+       "img": "film-titanic",
+       "find": "Titanic 1997 movie poster",
+       "kind": "poster"
+      }
+     ],
+     "asof": "حتى ديسمبر 2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 3,
+     "q": "رتّبوا الأفلام من الأعلى إيرادات إلى الأقل",
+     "unit": "مليار دولار",
+     "dec": 2,
+     "order": "desc",
+     "items": [
+      {
+       "n": "المنتقمون: حرب اللانهاية",
+       "v": 2.05,
+       "img": "film-infinitywar",
+       "find": "Avengers Infinity War movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "سبايدرمان: لا طريق للعودة",
+       "v": 1.92,
+       "img": "film-spidernwh",
+       "find": "Spider-Man No Way Home movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "زوتوبيا 2",
+       "v": 1.87,
+       "img": "film-zootopia2",
+       "find": "Zootopia 2 movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "إنسايد أوت 2",
+       "v": 1.7,
+       "img": "film-insideout2",
+       "find": "Inside Out 2 movie poster",
+       "kind": "poster"
+      },
+      {
+       "n": "الأوديسة",
+       "v": 1.68,
+       "img": "film-odyssey",
+       "find": "The Odyssey 2026 Nolan movie poster",
+       "kind": "poster"
+      }
+     ],
+     "asof": "حتى ديسمبر 2026",
+     "src": "ويكيبيديا"
+    }
+   ]
+  }
+ ],
+ "hl": [
+  {
+   "id": "hl-anime",
+   "name": "تقييمات الأنمي",
+   "icon": "🍥",
+   "unit": "تقييم MyAnimeList",
+   "dec": 2,
+   "questions": [
+    {
+     "level": 1,
+     "a": {
+      "n": "ناروتو",
+      "v": 8.03,
+      "img": "anime-naruto",
+      "find": "Naruto anime poster",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "ديث نوت",
+      "v": 8.62,
+      "img": "anime-deathnote",
+      "find": "Death Note anime poster",
+      "kind": "poster"
+     },
+     "asof": "ديسمبر 2026",
+     "src": "MyAnimeList"
+    },
+    {
+     "level": 1,
+     "a": {
+      "n": "ون بيس",
+      "v": 8.72,
+      "img": "anime-onepiece",
+      "find": "One Piece anime poster",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "سورد آرت أونلاين",
+      "v": 7.23,
+      "img": "anime-sao",
+      "find": "Sword Art Online anime poster",
+      "kind": "poster"
+     },
+     "asof": "ديسمبر 2026",
+     "src": "MyAnimeList"
+    },
+    {
+     "level": 2,
+     "a": {
+      "n": "جوجوتسو كايسن",
+      "v": 8.48,
+      "img": "anime-jjk",
+      "find": "Jujutsu Kaisen anime poster",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "قاتل الشياطين",
+      "v": 8.39,
+      "img": "anime-demonslayer",
+      "find": "Demon Slayer Kimetsu no Yaiba anime poster",
+      "kind": "poster"
+     },
+     "asof": "ديسمبر 2026",
+     "src": "MyAnimeList"
+    },
+    {
+     "level": 2,
+     "a": {
+      "n": "هنتر × هنتر (2011)",
+      "v": 9.03,
+      "img": "anime-hxh",
+      "find": "Hunter x Hunter 2011 anime poster",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "فولمتال ألكيميست: برذرهود",
+      "v": 9.11,
+      "img": "anime-fmab",
+      "find": "Fullmetal Alchemist Brotherhood anime poster",
+      "kind": "poster"
+     },
+     "asof": "ديسمبر 2026",
+     "src": "MyAnimeList"
+    },
+    {
+     "level": 3,
+     "a": {
+      "n": "ديث نوت",
+      "v": 8.62,
+      "img": "anime-deathnote",
+      "find": "Death Note anime poster",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "هجوم العمالقة (الموسم الأول)",
+      "v": 8.58,
+      "img": "anime-aot",
+      "find": "Shingeki no Kyojin season 1 key visual poster",
+      "kind": "poster"
+     },
+     "asof": "ديسمبر 2026",
+     "src": "MyAnimeList"
+    },
+    {
+     "level": 3,
+     "a": {
+      "n": "ون بيس",
+      "v": 8.72,
+      "img": "anime-onepiece",
+      "find": "One Piece anime poster",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "كاوبوي بيباب",
+      "v": 8.75,
+      "img": "anime-bebop",
+      "find": "Cowboy Bebop anime poster",
+      "kind": "poster"
+     },
+     "asof": "ديسمبر 2026",
+     "src": "MyAnimeList"
+    }
+   ]
+  },
+  {
+   "id": "hl-movies",
+   "name": "تقييمات الأفلام",
+   "icon": "🎬",
+   "unit": "تقييم IMDb",
+   "dec": 1,
+   "questions": [
+    {
+     "level": 1,
+     "a": {
+      "n": "Titanic",
+      "v": 7.9,
+      "img": "film-titanic",
+      "find": "Titanic 1997 movie poster",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "The Shawshank Redemption",
+      "v": 9.3,
+      "img": "film-shawshank",
+      "find": "The Shawshank Redemption 1994 official theatrical poster",
+      "kind": "poster"
+     },
+     "asof": "تقريبي 2026",
+     "src": "IMDb"
+    },
+    {
+     "level": 1,
+     "a": {
+      "n": "The Godfather",
+      "v": 9.2,
+      "img": "film-godfather",
+      "find": "The Godfather 1972 movie poster",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "Twilight",
+      "v": 5.3,
+      "img": "film-twilight",
+      "find": "Twilight 2008 movie poster",
+      "kind": "poster"
+     },
+     "asof": "تقريبي 2026",
+     "src": "IMDb"
+    },
+    {
+     "level": 2,
+     "a": {
+      "n": "Inception",
+      "v": 8.8,
+      "img": "film-inception",
+      "find": "Inception 2010 movie poster",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "Interstellar",
+      "v": 8.7,
+      "img": "film-interstellar",
+      "find": "Interstellar 2014 movie poster",
+      "kind": "poster"
+     },
+     "asof": "تقريبي 2026",
+     "src": "IMDb"
+    },
+    {
+     "level": 2,
+     "a": {
+      "n": "Gladiator",
+      "v": 8.5,
+      "img": "film-gladiator",
+      "find": "Gladiator 2000 movie poster",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "Titanic",
+      "v": 7.9,
+      "img": "film-titanic",
+      "find": "Titanic 1997 movie poster",
+      "kind": "poster"
+     },
+     "asof": "تقريبي 2026",
+     "src": "IMDb"
+    },
+    {
+     "level": 3,
+     "a": {
+      "n": "The Dark Knight",
+      "v": 9.1,
+      "img": "film-darkknight",
+      "find": "The Dark Knight 2008 movie poster",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "The Godfather",
+      "v": 9.2,
+      "img": "film-godfather",
+      "find": "The Godfather 1972 movie poster",
+      "kind": "poster"
+     },
+     "asof": "تقريبي 2026",
+     "src": "IMDb"
+    },
+    {
+     "level": 3,
+     "a": {
+      "n": "Pulp Fiction",
+      "v": 8.8,
+      "img": "film-pulpfiction",
+      "find": "Pulp Fiction 1994 movie poster",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "The Matrix",
+      "v": 8.7,
+      "img": "film-matrix",
+      "find": "The Matrix 1999 movie poster",
+      "kind": "poster"
+     },
+     "asof": "تقريبي 2026",
+     "src": "IMDb"
+    }
+   ]
+  },
+  {
+   "id": "hl-series",
+   "name": "تقييمات المسلسلات",
+   "icon": "📺",
+   "unit": "تقييم IMDb",
+   "dec": 1,
+   "questions": [
+    {
+     "level": 1,
+     "a": {
+      "n": "Breaking Bad",
+      "v": 9.5,
+      "img": "tv-breakingbad",
+      "find": "Breaking Bad TV series poster",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "Squid Game",
+      "v": 8.0,
+      "img": "tv-squidgame",
+      "find": "Squid Game TV series poster",
+      "kind": "poster"
+     },
+     "asof": "تقريبي 2026",
+     "src": "IMDb"
+    },
+    {
+     "level": 1,
+     "a": {
+      "n": "Friends",
+      "v": 8.9,
+      "img": "tv-friends",
+      "find": "Friends TV series poster",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "Chernobyl",
+      "v": 9.3,
+      "img": "tv-chernobyl",
+      "find": "Chernobyl 2019 TV series poster",
+      "kind": "poster"
+     },
+     "asof": "تقريبي 2026",
+     "src": "IMDb"
+    },
+    {
+     "level": 2,
+     "a": {
+      "n": "Game of Thrones",
+      "v": 9.2,
+      "img": "tv-got",
+      "find": "Game of Thrones TV series poster",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "Arcane",
+      "v": 9.0,
+      "img": "tv-arcane",
+      "find": "Arcane League of Legends TV series poster",
+      "kind": "poster"
+     },
+     "asof": "تقريبي 2026",
+     "src": "IMDb"
+    },
+    {
+     "level": 2,
+     "a": {
+      "n": "Stranger Things",
+      "v": 8.6,
+      "img": "tv-strangerthings",
+      "find": "Stranger Things TV series poster",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "Friends",
+      "v": 8.9,
+      "img": "tv-friends",
+      "find": "Friends TV series poster",
+      "kind": "poster"
+     },
+     "asof": "تقريبي 2026",
+     "src": "IMDb"
+    },
+    {
+     "level": 3,
+     "a": {
+      "n": "The Big Bang Theory",
+      "v": 8.1,
+      "img": "tv-bigbang",
+      "find": "The Big Bang Theory TV series poster",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "Squid Game",
+      "v": 8.0,
+      "img": "tv-squidgame",
+      "find": "Squid Game TV series poster",
+      "kind": "poster"
+     },
+     "asof": "تقريبي 2026",
+     "src": "IMDb"
+    },
+    {
+     "level": 3,
+     "a": {
+      "n": "Chernobyl",
+      "v": 9.3,
+      "img": "tv-chernobyl",
+      "find": "Chernobyl 2019 TV series poster",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "Game of Thrones",
+      "v": 9.2,
+      "img": "tv-got",
+      "find": "Game of Thrones TV series poster",
+      "kind": "poster"
+     },
+     "asof": "تقريبي 2026",
+     "src": "IMDb"
+    }
+   ]
+  },
+  {
+   "id": "hl-games",
+   "name": "مبيعات الألعاب",
+   "icon": "🎮",
+   "unit": "مبيعات (مليون نسخة)",
+   "dec": 0,
+   "questions": [
+    {
+     "level": 1,
+     "a": {
+      "n": "جراند ثفت أوتو 5",
+      "v": 230,
+      "img": "game-gta5",
+      "find": "Grand Theft Auto V video game cover",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "ماين كرافت",
+      "v": 425,
+      "img": "game-minecraft",
+      "find": "Minecraft video game cover",
+      "kind": "poster"
+     },
+     "asof": "2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 1,
+     "a": {
+      "n": "سكايريم",
+      "v": 65,
+      "img": "game-skyrim",
+      "find": "The Elder Scrolls V Skyrim video game cover",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "أنيمال كروسنج",
+      "v": 50,
+      "img": "game-acnh",
+      "find": "Animal Crossing New Horizons video game cover",
+      "kind": "poster"
+     },
+     "asof": "2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 2,
+     "a": {
+      "n": "ببجي",
+      "v": 75,
+      "img": "game-pubg",
+      "find": "PUBG Battlegrounds video game cover",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "تيراريا",
+      "v": 70,
+      "img": "game-terraria",
+      "find": "Terraria video game cover",
+      "kind": "poster"
+     },
+     "asof": "2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 2,
+     "a": {
+      "n": "ريد ديد ريدمبشن 2",
+      "v": 87,
+      "img": "game-rdr2",
+      "find": "Red Dead Redemption 2 video game cover",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "ويي سبورتس",
+      "v": 83,
+      "img": "game-wiisports",
+      "find": "Wii Sports video game cover",
+      "kind": "poster"
+     },
+     "asof": "2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 3,
+     "a": {
+      "n": "ماريو كارت 8",
+      "v": 80,
+      "img": "game-mk8",
+      "find": "Mario Kart 8 Deluxe video game cover",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "ويي سبورتس",
+      "v": 83,
+      "img": "game-wiisports",
+      "find": "Wii Sports video game cover",
+      "kind": "poster"
+     },
+     "asof": "2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 3,
+     "a": {
+      "n": "ماريو بروس",
+      "v": 58,
+      "img": "game-smb",
+      "find": "Super Mario Bros video game cover",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "أنيمال كروسنج",
+      "v": 50,
+      "img": "game-acnh",
+      "find": "Animal Crossing New Horizons video game cover",
+      "kind": "poster"
+     },
+     "asof": "2026",
+     "src": "ويكيبيديا"
+    }
+   ]
+  },
+  {
+   "id": "hl-youtube",
+   "name": "أرقام يوتيوب",
+   "icon": "▶️",
+   "unit": "مشاهدات أو مشتركين",
+   "dec": 0,
+   "sq": true,
+   "questions": [
+    {
+     "level": 1,
+     "a": {
+      "n": "T-Series",
+      "v": 316,
+      "img": "yt-tseries",
+      "find": "T-Series YouTube logo",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "MrBeast",
+      "v": 527,
+      "img": "yt-mrbeast",
+      "find": "MrBeast YouTube channel logo",
+      "kind": "poster"
+     },
+     "unit": "مشترك بالمليون",
+     "asof": "ديسمبر 2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 1,
+     "a": {
+      "n": "Despacito",
+      "v": 9.11,
+      "img": "vid-despacito",
+      "find": "Despacito Luis Fonsi",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "Baby Shark Dance",
+      "v": 17.28,
+      "img": "vid-babyshark",
+      "find": "Baby Shark Dance Pinkfong",
+      "kind": "poster"
+     },
+     "unit": "مشاهدة بالمليار",
+     "dec": 2,
+     "asof": "30 أغسطس 2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 2,
+     "a": {
+      "n": "Cocomelon",
+      "v": 203,
+      "img": "yt-cocomelon",
+      "find": "Cocomelon YouTube logo",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "SET India",
+      "v": 190,
+      "img": "yt-setindia",
+      "find": "SET India logo",
+      "kind": "poster"
+     },
+     "unit": "مشترك بالمليون",
+     "asof": "ديسمبر 2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 2,
+     "a": {
+      "n": "Shape of You",
+      "v": 6.79,
+      "img": "vid-shapeofyou",
+      "find": "Shape of You Ed Sheeran",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "Gangnam Style",
+      "v": 6.05,
+      "img": "vid-gangnam",
+      "find": "Gangnam Style Psy",
+      "kind": "poster"
+     },
+     "unit": "مشاهدة بالمليار",
+     "dec": 2,
+     "asof": "30 أغسطس 2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 3,
+     "a": {
+      "n": "See You Again",
+      "v": 7.08,
+      "img": "vid-seeyouagain",
+      "find": "See You Again Wiz Khalifa",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "Shape of You",
+      "v": 6.79,
+      "img": "vid-shapeofyou",
+      "find": "Shape of You Ed Sheeran",
+      "kind": "poster"
+     },
+     "unit": "مشاهدة بالمليار",
+     "dec": 2,
+     "asof": "30 أغسطس 2026",
+     "src": "ويكيبيديا"
+    },
+    {
+     "level": 3,
+     "a": {
+      "n": "WWE",
+      "v": 114,
+      "img": "yt-wwe",
+      "find": "WWE YouTube channel logo",
+      "kind": "poster"
+     },
+     "b": {
+      "n": "Zee Music Company",
+      "v": 123,
+      "img": "yt-zeemusic",
+      "find": "Zee Music Company YouTube logo",
+      "kind": "poster"
+     },
+     "unit": "مشترك بالمليون",
+     "asof": "ديسمبر 2026",
+     "src": "ويكيبيديا"
+    }
+   ]
+  }
+ ]
+}

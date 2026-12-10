@@ -58,6 +58,7 @@ const LN = {
 /* ---------- groups (same lists as the original home page) ---------- */
 const OMAN = ["history","geo","places","heritage","people","omecon","ompolitics","omproverbs","omfood","omsports","omnumbers"], ISL = ["surah","reciters","qcomplete","qsaid","qwords","prophets","sahaba","seerah","qwomen","qnums"], FOOT = ["whoami","transfers","guessclub","wc","fbrules","fbnick","fbnums","stadiums","gulfball","fbk-general","fbk-nation","fbk-ksa","fbk-crests","fbk-retired","fbk-afc","fbk-coach","fbk-youth","fbk-laliga","fbk-kuwait","fbk-missing","fbk-epl","fbk-clasico","fbk-egypt","fbk-caf","fbk-afcon","fbk-numbers","fbk-natkits","fbk-ucl","fbk-seriea","fbk-career","fbk-jordan","fbk-wc26","fbk-copa","fbk-real","fbk-bio","fbk-clubkits","fbk-celeb","fbk-euro","fbk-barca"], GEOG = ["dg-passport", "dg-landmark", "dg-wonders", "flags", "dg-world", "dg-maps", "dg-ksa", "dg-kw", "dg-sy", "dg-jo", "dg-capcur", "dg-bh", "dg-us", "dg-currency", "dg-eg", "dg-airport", "dg-ly", "dg-levant", "dg-leaders", "dg-om", "dg-europe", "dg-iq", "dg-dress", "dg-oldflags", "dg-lb", "dg-city", "dg-kwareas", "dg-qa", "dg-ps", "dg-flagdesc", "dg-ae", "anthem"], MIND = ["mind-riddles","mind-logic","mind-math","mind-seq","mind-words","mind-emoji","mind-trick","mind-odd"], PICS = ["pics","pics-anime","pics-oman","pics-tribes"], WK = ["wk-football","wk-anime","wk-heritage","wk-jobs","wk-daily","wk-animals","wk-sports","wk-ramadan","wk-spacetoon","wk-shows","wk-celebs"], LANG = ["lang-fr","lang-es","lang-tr","lang-ja","lang-hi"], ENG = ["en-jobs","en-fruits","en-veg","en-animals","en-birds","en-food","en-clothes","en-vehicles","en-objects","en-tech","en-body","en-nature","en-sports","en-places","en-feelings","en-actions","en-colors","en-family","en-opposites","en-phrases","en-idioms","en-grammar","en-vocab"], FAME = ["fm-leaders","fm-genius","fm-legends","fm-actors","fm-singers","fm-sports","fm-social"];
 const isGen = c => ["gk","econ","politics"].includes(c.id) || (!ENG.includes(c.id) && /شاعر/.test(c.name));
+const RKS = window.RK_IDS || [], HLS = window.HL_IDS || [];
 const GROUPS = [
   {k:"private", h:"برايفت 🔒", f:c=>!!c.priv},
   {k:"oman", h:"فئات عُمان", f:c=>OMAN.includes(c.id)},
@@ -71,7 +72,9 @@ const GROUPS = [
   {k:"mind", h:"ألعاب العقل", f:c=>MIND.includes(c.id)},
   {k:"pics", h:"تحدي الصور", f:c=>PICS.includes(c.id)},
   {k:"wk", h:"ولا كلمة", f:c=>WK.includes(c.id)},
-  {k:"group", h:"فئات القروب", f:c=>![...OMAN,...ISL,...FOOT,...GEOG,...MIND,...PICS,...WK,...LANG,...ENG,...FAME].includes(c.id) && !isGen(c) && !c.priv}
+  {k:"rank", h:"رتب 🏆", f:c=>RKS.includes(c.id), sort:(a,b)=>RKS.indexOf(a.id)-RKS.indexOf(b.id)},
+  {k:"hl", h:"التقييمات ⭐", f:c=>HLS.includes(c.id), sort:(a,b)=>HLS.indexOf(a.id)-HLS.indexOf(b.id)},
+  {k:"group", h:"فئات القروب", f:c=>![...OMAN,...ISL,...FOOT,...GEOG,...MIND,...PICS,...WK,...LANG,...ENG,...FAME,...RKS,...HLS].includes(c.id) && !isGen(c) && !c.priv}
 ];
 const groupCats = g => { const l = allCats().filter(g.f); return g.sort ? l.sort(g.sort) : l; };
 window.FJ_GROUPS = GROUPS; window.FJ_groupCats = groupCats;
