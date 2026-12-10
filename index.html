@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}html:not(.fjready){background:#3a0d12}html:not(.fjready) body{background:#3a0d12}html:not(.fjready) #app{visibility:hidden}</style><script>setTimeout(function(){document.documentElement.classList.add("fjready")},5000)</script>
+<!doctype html><html lang="ar"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}html:not(.fjready){background:#3a0d12}html:not(.fjready) body{background:#3a0d12}html:not(.fjready) #app{visibility:hidden}</style><script>setTimeout(function(){document.documentElement.classList.add("fjready")},5000)</script><script>/* sign-in: fetch the sign-in library as the page starts, and say "signing in" on the way back from Google (fj/pay.js) */(function(){var d=document.documentElement,r=/[?&]code=/.test(location.search),t=false;try{t=Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)})}catch(e){}if(r||t){var l=document.createElement("link");l.rel="preload";l.as="script";l.href="fj/supabase.js?v=2.120.0";document.head.appendChild(l)}if(r){d.classList.add("fjsignin");setTimeout(function(){d.classList.remove("fjsignin")},15000)}})()</script><style>html.fjsignin body::after{content:"⏳ لحظة… نسجّل دخولكم";position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;background:rgba(58,13,18,.94);color:#ffd877;font:700 20px -apple-system,BlinkMacSystemFont,sans-serif;direction:rtl}</style>
 <title>فنجان · لعبة الجمعات العُمانية</title>
 <link rel="icon" type="image/png" sizes="64x64" href="fj/icon-64.png">
 <link rel="icon" type="image/png" sizes="32x32" href="fj/icon-32.png">
@@ -7405,7 +7405,7 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 <script src="fj/packmap.js?v=1"></script>
 <script src="fj/packs.js?v=3"></script>
 <script src="fj/tour.js?v=1"></script>
-<script src="fj/pay.js?v=8"></script>
+<script src="fj/pay.js?v=9"></script>
 <script src="fj/trial.js?v=2"></script>
 <link rel="stylesheet" href="fj/pro.css?v=2">
 <script src="fj/pro.js?v=3"></script>

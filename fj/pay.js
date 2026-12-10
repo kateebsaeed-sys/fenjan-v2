@@ -8,7 +8,7 @@
 {
 const SB_URL = "https://mjvocaygevxjzwnyedii.supabase.co";
 const SB_KEY = "sb_publishable_cKks6wymjk90-y0BFQ41Og_GYP7q9GC";          // public "publishable" key, safe in the page
-const SB_JS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";
+const SB_JS = "fj/supabase.js?v=2.120.0";   // on this site, not a CDN: one less server to reach while signing in
 /* prices (9 Dec 2026): one game = 1 OMR. Codes are sold by hand on WhatsApp until the Thawani gateway is live. */
 const BUY = {wa: "96876915234", mail: "fenjan.om@gmail.com", packs: [
   {n: "لعبة وحدة", g: 1, p: "1.000"},
@@ -480,9 +480,11 @@ document.head.appendChild(css);
       }
       else if(me && !lsGet(LSGIFT)) toast(me.free ? "🎁 أهلاً! عندكم لعبة مجانية" : `🎟️ أهلاً! رصيدكم ${me.credits}`);
     }
+    document.documentElement.classList.remove("fjsignin");
     if(!me && lsGet(LSGIFT)) open("gift");
     await pending();
     render();
   }catch(e){}
+  finally{ document.documentElement.classList.remove("fjsignin"); }   // the "signing in" cover from index.html
 })();
 }
