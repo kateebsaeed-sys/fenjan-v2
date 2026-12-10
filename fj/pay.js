@@ -108,7 +108,10 @@ function keepSetup(){
 function sig(kind, cats, packs){ return kind + "|" + cats.join(",") + "|" + JSON.stringify(packs); }
 function current(){
   const kind = startTour ? "tour" : "game";
-  const cats = ui.pickCats.filter(c => PACKN[c]);
+  /* every built-in category needs a sign-in and a game from the balance, even one whose questions are still only in the page
+     (رتب / التقييمات, 10 Dec 2026); only the players' own private categories (برايفت) stay outside */
+  const BIDS = typeof BUILTIN_IDS !== "undefined" ? BUILTIN_IDS : new Set();
+  const cats = ui.pickCats.filter(c => PACKN[c] || BIDS.has(c));
   const P = ui.fjPacks || {}, packs = {};
   cats.forEach(c => { packs[c] = P[c] == null ? null : P[c]; });
   return {kind, cats, packs, s: sig(kind, cats, packs)};
