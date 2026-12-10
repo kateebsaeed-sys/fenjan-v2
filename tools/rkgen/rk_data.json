@@ -48,7 +48,7 @@
        "kind": "logo"
       }
      ],
-     "asof": "حتى نهاية موسم 2025-26",
+     "asof": "بعد نهائي 2026 (باريس سان جيرمان)",
      "src": "ويكيبيديا / UEFA"
     },
     {
@@ -94,8 +94,8 @@
        "kind": "logo"
       }
      ],
-     "asof": "بعد مونديال 2026",
-     "src": "ويكيبيديا / FIFA"
+     "asof": "بعد مونديال 2026 (إسبانيا بطلة)",
+     "src": "FIFA"
     },
     {
      "level": 2,
@@ -140,12 +140,12 @@
        "kind": "photo"
       }
      ],
-     "asof": "حفل 2026",
+     "asof": "بعد حفل أكتوبر 2026 (هاري كين)",
      "src": "ويكيبيديا"
     },
     {
      "level": 2,
-     "q": "رتّبوا الأندية من الأكثر تتويجاً بالدوري الإنجليزي الممتاز إلى الأقل",
+     "q": "رتّبوا الأندية من الأكثر تتويجاً بلقب الدوري الإنجليزي (الدرجة الأولى) عبر التاريخ إلى الأقل",
      "unit": "لقب",
      "dec": 0,
      "order": "desc",
@@ -186,8 +186,8 @@
        "kind": "logo"
       }
      ],
-     "asof": "حتى موسم 2025-26",
-     "src": "ويكيبيديا"
+     "asof": "بعد موسم 2025-26",
+     "src": "الدوري الإنجليزي الممتاز / ويكيبيديا"
     },
     {
      "level": 3,
@@ -278,7 +278,7 @@
        "kind": "logo"
       }
      ],
-     "asof": "حتى نهاية موسم 2025-26",
+     "asof": "بعد نهائي 2026 (باريس سان جيرمان)",
      "src": "ويكيبيديا / UEFA"
     }
    ]
@@ -300,35 +300,40 @@
        "v": 17.1,
        "img": "flag-russia",
        "find": "Flag of Russia",
-       "kind": "flag"
+       "kind": "flag",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Russia.svg?width=512"
       },
       {
        "n": "كندا",
        "v": 10.0,
        "img": "flag-canada",
        "find": "Flag of Canada",
-       "kind": "flag"
+       "kind": "flag",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Canada.svg?width=512"
       },
       {
        "n": "البرازيل",
        "v": 8.5,
        "img": "flag-brazil-f",
        "find": "Flag of Brazil",
-       "kind": "flag"
+       "kind": "flag",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Brazil.svg?width=512"
       },
       {
        "n": "أستراليا",
        "v": 7.7,
        "img": "flag-australia",
        "find": "Flag of Australia",
-       "kind": "flag"
+       "kind": "flag",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Australia.svg?width=512"
       },
       {
        "n": "الهند",
        "v": 3.3,
        "img": "flag-india",
        "find": "Flag of India",
-       "kind": "flag"
+       "kind": "flag",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_India.svg?width=512"
       }
      ],
      "asof": "تقريبي",
@@ -343,42 +348,47 @@
      "items": [
       {
        "n": "الهند",
-       "v": 1450,
+       "v": 1464,
        "img": "flag-india",
        "find": "Flag of India",
-       "kind": "flag"
+       "kind": "flag",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_India.svg?width=512"
       },
       {
        "n": "الولايات المتحدة",
-       "v": 345,
+       "v": 347,
        "img": "flag-usa",
        "find": "Flag of the United States",
-       "kind": "flag"
+       "kind": "flag",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_United_States.svg?width=512"
       },
       {
        "n": "إندونيسيا",
-       "v": 283,
+       "v": 286,
        "img": "flag-indonesia",
        "find": "Flag of Indonesia",
-       "kind": "flag"
+       "kind": "flag",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Indonesia.svg?width=512"
       },
       {
        "n": "البرازيل",
-       "v": 212,
+       "v": 213,
        "img": "flag-brazil-f",
        "find": "Flag of Brazil",
-       "kind": "flag"
+       "kind": "flag",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Brazil.svg?width=512"
       },
       {
        "n": "اليابان",
-       "v": 124,
+       "v": 123,
        "img": "flag-japan",
        "find": "Flag of Japan",
-       "kind": "flag"
+       "kind": "flag",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Japan.svg?width=512"
       }
      ],
-     "asof": "تقديرات 2025 (تقريبية)",
-     "src": "الأمم المتحدة"
+     "asof": "تقديرات 2025",
+     "src": "الأمم المتحدة (WPP 2024)"
     },
     {
      "level": 2,
@@ -392,35 +402,40 @@
        "v": 2150,
        "img": "flag-saudi",
        "find": "Flag of Saudi Arabia",
-       "kind": "flag"
+       "kind": "flag",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Saudi_Arabia.svg?width=512"
       },
       {
        "n": "عُمان",
        "v": 310,
        "img": "flag-oman",
        "find": "Flag of Oman",
-       "kind": "flag"
+       "kind": "flag",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Oman.svg?width=512"
       },
       {
        "n": "الإمارات",
        "v": 83.6,
        "img": "flag-uae",
        "find": "Flag of the United Arab Emirates",
-       "kind": "flag"
+       "kind": "flag",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_United_Arab_Emirates.svg?width=512"
       },
       {
        "n": "الكويت",
        "v": 17.8,
        "img": "flag-kuwait",
        "find": "Flag of Kuwait",
-       "kind": "flag"
+       "kind": "flag",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Kuwait.svg?width=512"
       },
       {
        "n": "البحرين",
        "v": 0.8,
        "img": "flag-bahrain",
        "find": "Flag of Bahrain",
-       "kind": "flag"
+       "kind": "flag",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Bahrain.svg?width=512"
       }
      ],
      "asof": "تقريبي",
@@ -530,35 +545,40 @@
        "v": 2382,
        "img": "flag-algeria",
        "find": "Flag of Algeria",
-       "kind": "flag"
+       "kind": "flag",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Algeria.svg?width=512"
       },
       {
        "n": "السعودية",
        "v": 2150,
        "img": "flag-saudi",
        "find": "Flag of Saudi Arabia",
-       "kind": "flag"
+       "kind": "flag",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Saudi_Arabia.svg?width=512"
       },
       {
        "n": "السودان",
        "v": 1861,
        "img": "flag-sudan",
        "find": "Flag of Sudan",
-       "kind": "flag"
+       "kind": "flag",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Sudan.svg?width=512"
       },
       {
        "n": "ليبيا",
        "v": 1760,
        "img": "flag-libya",
        "find": "Flag of Libya",
-       "kind": "flag"
+       "kind": "flag",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Libya.svg?width=512"
       },
       {
        "n": "مصر",
        "v": 1002,
        "img": "flag-egypt",
        "find": "Flag of Egypt",
-       "kind": "flag"
+       "kind": "flag",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Egypt.svg?width=512"
       }
      ],
      "asof": "تقريبي",
@@ -897,8 +917,8 @@
        "kind": "logo"
       }
      ],
-     "asof": "ديسمبر 2026",
-     "src": "ويكيبيديا"
+     "asof": "نوفمبر 2026",
+     "src": "vidIQ"
     },
     {
      "level": 1,
@@ -909,21 +929,21 @@
      "items": [
       {
        "n": "ماين كرافت",
-       "v": 425,
+       "v": 420,
        "img": "game-minecraft",
        "find": "Minecraft game cover",
        "kind": "poster"
       },
       {
        "n": "جراند ثفت أوتو 5",
-       "v": 230,
+       "v": 235,
        "img": "game-gta5",
        "find": "Grand Theft Auto V cover",
        "kind": "poster"
       },
       {
        "n": "ريد ديد ريدمبشن 2",
-       "v": 87,
+       "v": 89,
        "img": "game-rdr2",
        "find": "Red Dead Redemption 2 cover",
        "kind": "poster"
@@ -943,7 +963,7 @@
        "kind": "poster"
       }
      ],
-     "asof": "2026",
+     "asof": "نوفمبر 2026 (تقريبي)",
      "src": "ويكيبيديا"
     },
     {
@@ -1035,7 +1055,7 @@
        "kind": "logo"
       }
      ],
-     "asof": "أعلى قيمة سوقية بلغتها كل شركة حتى 2026",
+     "asof": "أعلى قيمة بلغتها كل شركة حتى أواخر 2026 (تقريبي)",
      "src": "ويكيبيديا"
     },
     {
@@ -1287,7 +1307,8 @@
        "v": 9.3,
        "img": "film-shawshank",
        "find": "The Shawshank Redemption 1994 official theatrical poster",
-       "kind": "poster"
+       "kind": "poster",
+       "url": "https://en.wikipedia.org/wiki/Special:FilePath/ShawshankRedemptionMoviePoster.jpg"
       },
       {
        "n": "The Godfather",
@@ -1447,7 +1468,7 @@
      "level": 1,
      "a": {
       "n": "ون بيس",
-      "v": 8.72,
+      "v": 8.73,
       "img": "anime-onepiece",
       "find": "One Piece anime poster",
       "kind": "poster"
@@ -1511,7 +1532,7 @@
      },
      "b": {
       "n": "هجوم العمالقة (الموسم الأول)",
-      "v": 8.58,
+      "v": 8.57,
       "img": "anime-aot",
       "find": "Shingeki no Kyojin season 1 key visual poster",
       "kind": "poster"
@@ -1523,7 +1544,7 @@
      "level": 3,
      "a": {
       "n": "ون بيس",
-      "v": 8.72,
+      "v": 8.73,
       "img": "anime-onepiece",
       "find": "One Piece anime poster",
       "kind": "poster"
@@ -1561,7 +1582,8 @@
       "v": 9.3,
       "img": "film-shawshank",
       "find": "The Shawshank Redemption 1994 official theatrical poster",
-      "kind": "poster"
+      "kind": "poster",
+      "url": "https://en.wikipedia.org/wiki/Special:FilePath/ShawshankRedemptionMoviePoster.jpg"
      },
      "asof": "تقريبي 2026",
      "src": "IMDb"
@@ -1646,7 +1668,7 @@
      "level": 3,
      "a": {
       "n": "Pulp Fiction",
-      "v": 8.8,
+      "v": 8.9,
       "img": "film-pulpfiction",
       "find": "Pulp Fiction 1994 movie poster",
       "kind": "poster"
@@ -1750,7 +1772,7 @@
      "level": 3,
      "a": {
       "n": "The Big Bang Theory",
-      "v": 8.1,
+      "v": 8.2,
       "img": "tv-bigbang",
       "find": "The Big Bang Theory TV series poster",
       "kind": "poster"
@@ -1797,20 +1819,20 @@
      "level": 1,
      "a": {
       "n": "جراند ثفت أوتو 5",
-      "v": 230,
+      "v": 235,
       "img": "game-gta5",
       "find": "Grand Theft Auto V video game cover",
       "kind": "poster"
      },
      "b": {
       "n": "ماين كرافت",
-      "v": 425,
+      "v": 420,
       "img": "game-minecraft",
       "find": "Minecraft video game cover",
       "kind": "poster"
      },
-     "asof": "2026",
-     "src": "ويكيبيديا"
+     "asof": "2026 (تقريبي)",
+     "src": "الناشرون / ويكيبيديا"
     },
     {
      "level": 1,
@@ -1828,8 +1850,8 @@
       "find": "Animal Crossing New Horizons video game cover",
       "kind": "poster"
      },
-     "asof": "2026",
-     "src": "ويكيبيديا"
+     "asof": "2026 (تقريبي)",
+     "src": "الناشرون / ويكيبيديا"
     },
     {
      "level": 2,
@@ -1847,14 +1869,14 @@
       "find": "Terraria video game cover",
       "kind": "poster"
      },
-     "asof": "2026",
-     "src": "ويكيبيديا"
+     "asof": "2026 (تقريبي)",
+     "src": "الناشرون / ويكيبيديا"
     },
     {
      "level": 2,
      "a": {
       "n": "ريد ديد ريدمبشن 2",
-      "v": 87,
+      "v": 89,
       "img": "game-rdr2",
       "find": "Red Dead Redemption 2 video game cover",
       "kind": "poster"
@@ -1866,8 +1888,8 @@
       "find": "Wii Sports video game cover",
       "kind": "poster"
      },
-     "asof": "2026",
-     "src": "ويكيبيديا"
+     "asof": "2026 (تقريبي)",
+     "src": "الناشرون / ويكيبيديا"
     },
     {
      "level": 3,
@@ -1885,8 +1907,8 @@
       "find": "Wii Sports video game cover",
       "kind": "poster"
      },
-     "asof": "2026",
-     "src": "ويكيبيديا"
+     "asof": "2026 (تقريبي)",
+     "src": "الناشرون / ويكيبيديا"
     },
     {
      "level": 3,
@@ -1904,8 +1926,8 @@
       "find": "Animal Crossing New Horizons video game cover",
       "kind": "poster"
      },
-     "asof": "2026",
-     "src": "ويكيبيديا"
+     "asof": "2026 (تقريبي)",
+     "src": "الناشرون / ويكيبيديا"
     }
    ]
   },
@@ -1913,7 +1935,7 @@
    "id": "hl-youtube",
    "name": "أرقام يوتيوب",
    "icon": "▶️",
-   "unit": "مشاهدات أو مشتركين",
+   "unit": "المشتركين أو المشاهدات",
    "dec": 0,
    "sq": true,
    "questions": [
@@ -1933,9 +1955,10 @@
       "find": "MrBeast YouTube channel logo",
       "kind": "poster"
      },
-     "unit": "مشترك بالمليون",
-     "asof": "ديسمبر 2026",
-     "src": "ويكيبيديا"
+     "unit": "المشتركين (مليون)",
+     "asof": "نوفمبر 2026",
+     "src": "vidIQ",
+     "dec": 0
     },
     {
      "level": 1,
@@ -1953,7 +1976,7 @@
       "find": "Baby Shark Dance Pinkfong",
       "kind": "poster"
      },
-     "unit": "مشاهدة بالمليار",
+     "unit": "المشاهدات (مليار)",
      "dec": 2,
      "asof": "30 أغسطس 2026",
      "src": "ويكيبيديا"
@@ -1974,9 +1997,10 @@
       "find": "SET India logo",
       "kind": "poster"
      },
-     "unit": "مشترك بالمليون",
-     "asof": "ديسمبر 2026",
-     "src": "ويكيبيديا"
+     "unit": "المشتركين (مليون)",
+     "asof": "نوفمبر 2026",
+     "src": "vidIQ",
+     "dec": 0
     },
     {
      "level": 2,
@@ -1994,7 +2018,7 @@
       "find": "Gangnam Style Psy",
       "kind": "poster"
      },
-     "unit": "مشاهدة بالمليار",
+     "unit": "المشاهدات (مليار)",
      "dec": 2,
      "asof": "30 أغسطس 2026",
      "src": "ويكيبيديا"
@@ -2015,7 +2039,7 @@
       "find": "Shape of You Ed Sheeran",
       "kind": "poster"
      },
-     "unit": "مشاهدة بالمليار",
+     "unit": "المشاهدات (مليار)",
      "dec": 2,
      "asof": "30 أغسطس 2026",
      "src": "ويكيبيديا"
@@ -2036,9 +2060,10 @@
       "find": "Zee Music Company YouTube logo",
       "kind": "poster"
      },
-     "unit": "مشترك بالمليون",
-     "asof": "ديسمبر 2026",
-     "src": "ويكيبيديا"
+     "unit": "المشتركين (مليون)",
+     "asof": "نوفمبر 2026",
+     "src": "vidIQ",
+     "dec": 0
     }
    ]
   }

@@ -53,22 +53,28 @@
 .hx-in{display:block;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--p-ease)}
 .hx-in.tilt{transition:transform .08s linear}
 .hx-face{position:relative;display:grid;justify-items:center;align-content:center;gap:8px;aspect-ratio:4/5;padding:30px 12px 14px;border-radius:26px;overflow:hidden;isolation:isolate;
-  color:#fff4dc;border:3px solid var(--goldline);box-shadow:0 0 0 2px var(--bur3),0 16px 30px rgba(20,3,6,.45);animation:hxbreath 5s ease-in-out infinite;animation-delay:calc(var(--i)*-.9s)}
+  color:#fff4dc;border:3px solid var(--goldline);box-shadow:0 0 0 2px var(--bur3),0 16px 30px rgba(20,3,6,.45)}
 .k-cat .hx-face{background:radial-gradient(circle at 50% 22%,#c42634,#6b1420 72%)}
 .k-let .hx-face{background:radial-gradient(circle at 50% 22%,#2f5bb0,#12285a 72%)}
 .k-trk .hx-face{background:radial-gradient(circle at 50% 22%,#8f37a6,#3a0f47 72%)}
 .k-tour .hx-face{background:radial-gradient(circle at 50% 22%,#1e9a5a,#0d4a2c 72%)}
 .k-prv .hx-face{background:radial-gradient(circle at 50% 22%,#5a4636,#22160f 72%)}
-@keyframes hxbreath{50%{box-shadow:0 0 0 2px var(--bur3),0 20px 38px rgba(20,3,6,.5),0 0 26px rgba(255,200,90,.22)}}
+/* breathing glow: a separate layer whose opacity changes (GPU only) instead of repainting the box-shadow every frame */
+.hx-flow{position:relative}
+.hx-flow::before{content:"";position:absolute;inset:0 6px;z-index:-1;border-radius:26px;pointer-events:none;box-shadow:0 4px 38px rgba(255,200,90,.3);opacity:0;
+  animation:hxbreath 5s ease-in-out infinite;animation-delay:calc(var(--i)*-.9s);will-change:opacity}
+@keyframes hxbreath{50%{opacity:1}}
 
 /* moving gold ring around the card */
 .hx-ring{position:absolute;inset:-3px;z-index:-1;border-radius:inherit;padding:3px;background:conic-gradient(from var(--hxa),transparent 0 62%,#fff3c2 74%,#f2b632 82%,transparent 92%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:hxspin 4s linear infinite;animation-delay:calc(var(--i)*-.8s)}
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:hxspin 4s linear infinite;animation-delay:calc(var(--i)*-.8s);animation-play-state:paused;opacity:.75}
+/* the spinning ring repaints every frame, so only the card in focus spins */
+.hx-card.hx-mid .hx-ring,.hx-card:hover .hx-ring,.hx-card:focus-visible .hx-ring{animation-play-state:running;opacity:1}
 /* Omani star pattern, drifting */
 .hx-pat{position:absolute;inset:0;z-index:-1;opacity:.13;background-image:
   radial-gradient(circle at 50% 50%,transparent 9px,#ffd877 10px,transparent 11px),linear-gradient(45deg,transparent 46%,#ffd877 47% 53%,transparent 54%),linear-gradient(-45deg,transparent 46%,#ffd877 47% 53%,transparent 54%);
-  background-size:34px 34px;animation:hxpat 22s linear infinite}
-@keyframes hxpat{to{background-position:34px 68px,34px 68px,34px 68px}}
+  background-size:34px 34px;animation:hxpat 22s linear infinite;inset:-68px;will-change:transform}
+@keyframes hxpat{to{transform:translate(34px,68px)}}  /* moves the layer, not the background: no repaint */
 .hx-glare{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--gx,50%) var(--gy,30%),rgba(255,240,190,.38),transparent 48%)}
 .hx-in.tilt .hx-glare{opacity:1}
 /* bubbles rising from the bottom */
@@ -118,7 +124,7 @@
 
 /* ---------- wide screens: a fanned hand of cards ---------- */
 @media (min-width:900px){
-  .hx-track{overflow:visible;justify-content:center;padding:30px 20px 40px;--cw:220px}
+  .hx-track{overflow:visible;justify-content:center;padding:30px 20px 40px;--cw:min(220px,calc((100% - 40px)/5 + 12px))}  /* the 5 cards always fit beside the side mascot */
   .hx-card{margin:0 -8px;transform:rotate(calc((var(--i) - 2)*5deg)) translateY(calc(var(--i) * (4 - var(--i)) * -7px + 28px));opacity:1;
     transition:transform .45s var(--p-spring);transform-origin:50% 120%}
   .hx-card:hover,.hx-card:focus-visible{transform:translateY(-26px) scale(1.07);z-index:20}
