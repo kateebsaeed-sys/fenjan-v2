@@ -10,7 +10,7 @@ rk_data.json shape
             items:[ {n, v, img, find} ... 5 items ] } ] } ]
         - the game shows the items shuffled; the correct order is by value (desc = biggest first).
   hl:   [ {id, name, icon, unit, dec, sq(optional: square pictures), questions:[ {level, asof, src,
-            a:{n, v, img, find}, b:{n, v, img, find}} ] } ]
+            unit(optional), dec(optional), a:{n, v, img, find}, b:{n, v, img, find}} ] } ]
         - A is shown on the right with its value, B on the left with its value hidden;
           the teams say if B is higher or lower than A.
 Images live in rk/<img>.png|jpg|webp (fetch_rk_images.py downloads them).
@@ -72,11 +72,13 @@ def main():
 
     for c in d.get("hl", []):
         qs = []
-        unit, dec = c["unit"], c.get("dec", 0)
         for qi, q in enumerate(c["questions"]):
             A, B = q["a"], q["b"]
+            unit, dec = q.get("unit", c["unit"]), q.get("dec", c.get("dec", 0))  # a question may override the category's unit/decimals
             if A["v"] == B["v"]:
                 problems.append(f'{c["id"]} #{qi+1}: equal values')
+            elif round(A["v"], dec) == round(B["v"], dec):
+                problems.append(f'{c["id"]} #{qi+1}: values look equal when shown with {dec} decimals')
             for s in (A, B):
                 if s.get("img") and not img_path(s["img"]):
                     missing.add(s["img"])

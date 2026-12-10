@@ -13,9 +13,10 @@ function cards(){
   const me = window.FJPAY && FJPAY.me;
   const lfree = !me || me.lfree;
   return [
-    {k:"cat", at:'data-fj="sections"', img:"fj/logo-cats-s.webp", alt:"لعبة الفئات", d:`${n ? "+" + AR(n) + " فئة" : "فئات كثيرة"}، ٣٦ سؤال، و٣ وسائل مساعدة`, badge:"الأكثر لعباً"},
-    {k:"let", at:'data-act="lettersmenu"', img:"fj/logo-letters-s.webp", alt:"لعبة الحروف", d:"لوحة ٢٥ حرف: جاوب، خذ الخلية، وكمّل طريقك", badge: lfree ? "🎁 أول لعبة مجاناً" : "سرعة وذكاء"},
+    /* order = right to left on screen (RTL): الخدعة on the right, الفئات in the middle */
     {k:"trk", tag:"a", at:'href="trick.html"', img:"fj/logo-trick-s.webp", alt:"لعبة الخدعة", d:"كل واحد من جواله: اكتب جواب مزيّف واخدع الباقين", badge:"📱 من الجوال"},
+    {k:"let", at:'data-act="lettersmenu"', img:"fj/logo-letters-s.webp", alt:"لعبة الحروف", d:"لوحة ٢٥ حرف: جاوب، خذ الخلية، وكمّل طريقك", badge: lfree ? "🎁 أول لعبة مجاناً" : "سرعة وذكاء"},
+    {k:"cat", at:'data-fj="sections"', img:"fj/logo-cats-s.webp", alt:"لعبة الفئات", d:`${n ? "+" + AR(n) + " فئة" : "فئات كثيرة"}، ٣٦ سؤال، و٣ وسائل مساعدة`, badge:"الأكثر لعباً"},
     {k:"tour", at:'data-fj="tour"', art:"fj/tour/trophy.webp", t:"البطولة", d:"من ٣ إلى ٨ فرق، خروج المغلوب، والبطل ياخذ الكأس", badge:"🏆 تحدي كبير"},
     {k:"prv", at:'data-fj="priv"', art:"fj/g/private.webp", t:"برايفت", d:"أسئلتكم الخاصة عن عائلتكم وربعكم، للأعراس والجمعات", badge:"🔒 بالكود"}
   ];
@@ -67,7 +68,7 @@ vHome = function(){
 const wide = () => innerWidth >= 900;
 function flow(deck){
   const tr = deck.querySelector(".hx-track"), cs = [...tr.children];
-  if(wide()){ cs.forEach(c => { c.style.removeProperty("--d"); c.style.removeProperty("--ad"); c.style.zIndex = ""; }); return; }
+  if(wide()){ cs.forEach(c => { c.style.removeProperty("--d"); c.style.removeProperty("--ad"); c.style.zIndex = ""; c.classList.toggle("hx-mid", c.classList.contains("k-cat")); }); return; }
   const r = tr.getBoundingClientRect(), mid = r.left + r.width / 2;
   let best = 0, bd = 1e9;
   cs.forEach((c, i) => {
@@ -100,7 +101,8 @@ function init(){
   const go = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => flow(deck)); };
   tr.addEventListener("scroll", go, {passive: true});
   addEventListener("resize", go);
-  center(deck, 0, false); flow(deck);
+  const mid = Math.max(0, [...tr.children].findIndex(c => c.classList.contains("k-cat")));  /* open on لعبة الفئات */
+  center(deck, mid, false); flow(deck);
   deck.parentNode.querySelectorAll("[data-hxdot]").forEach(x => x.addEventListener("click", () => center(deck, +x.dataset.hxdot, true)));
   /* on a phone, a tap on a side card brings it to the middle first */
   tr.addEventListener("click", e => {
