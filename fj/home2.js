@@ -129,6 +129,7 @@ function init(){
   }
   dealt = true;
 }
+addEventListener("scroll", () => document.documentElement.classList.toggle("fj-scrolled", scrollY > 6), {passive: true});
 const _render = render;
 render = function(){ const r = _render.apply(this, arguments); try{ init(); }catch(e){} return r; };
 if(ui.view === "home" && (ui.fjs || "menu") === "menu") render(); else init();

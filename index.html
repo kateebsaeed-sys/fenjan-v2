@@ -281,10 +281,17 @@ label.check input{width:20px;height:20px;padding:0;accent-color:var(--red)}
 .rka{position:absolute;inset-inline:0;display:flex;align-items:center;gap:12px;background:var(--green);color:#fff;border-radius:16px;padding:0 14px;font-weight:700;font-size:19px;box-shadow:0 4px 12px rgba(0,0,0,.12);will-change:transform}
 .rka b{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center;flex:none;font-variant-numeric:tabular-nums}
 .rka .rklogo{width:56px;height:56px;padding:5px;border-radius:12px;flex:none}
-.rka .nm{flex:1;min-width:0;overflow-wrap:anywhere;text-align:start}
+.rka{overflow:hidden}
+.rka .nm{flex:1;min-width:56px;text-align:start;line-height:1.2;overflow:hidden;overflow-wrap:normal;word-break:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .rka .val{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.2);border-radius:10px;padding:4px 10px;font-size:16px;white-space:nowrap}
 .rka:first-child{background:linear-gradient(100deg,var(--gold-d),var(--gold));color:#2b1d00}
 .rka:first-child b{color:var(--gold-d)}
+@media (max-width:560px){
+  .rka{gap:8px;padding:0 8px;font-size:15px;border-radius:14px}
+  .rka b{width:26px;height:26px;font-size:14px}
+  .rka .rklogo{width:44px;height:44px;padding:3px;border-radius:10px}
+  .rka .val{font-size:13px;padding:3px 7px;white-space:normal;text-align:center;line-height:1.15;max-width:34%}
+}
 .hl{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:980px;align-items:start}
 .hlp{display:grid;justify-items:center;gap:6px;min-width:0}
 .hlimg{width:100%;max-width:230px;aspect-ratio:2/3;border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 22px rgba(0,0,0,.18);display:grid;place-items:center}
@@ -519,7 +526,7 @@ label.check input{width:20px;height:20px;padding:0;accent-color:var(--red)}
 <div id="app" dir="rtl" lang="ar"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-<script src="fj/rkdata.js?v=2"></script>
+<script src="fj/rkdata.js?v=3"></script>
 <script>
 document.documentElement.lang = "ar";
 document.documentElement.dir = "rtl";
@@ -3255,11 +3262,11 @@ const BUILTIN = [
  ]},
  {id:"pics-tribes", name:"صور القبائل", icon:"🐪", qs:[
   [1, "صور القبائل: اقرأوا الصور من اليمين لليسار ⬅️ وخمّنوا القبيلة", "البطاشي (بطة + شاي)", "", {"media": {"id": "pt/pt01-battashi.jpg", "kind": "image"}, "hints": {"h1": "عربي + عربي", "h2": "من اليمين: الأولى طير يسبح، والثانية مشروب حار نقدّمه للضيوف. ركّبوا الصوتين.", "h3": "5 حروف بدون «ال»، تبدأ بـ «بط»", "p2": 100, "p3": 50}}],
-  [1, "صور القبائل: اقرأوا الصور من اليمين لليسار ⬅️ وخمّنوا القبيلة", "الحبسي (حب + Sea)", "", {"media": {"id": "pt/pt02-habsi.jpg", "kind": "image"}, "hints": {"h1": "عربي + إنجليزي", "h2": "من اليمين: الأولى شعور بين اثنين، والثانية بحر بالإنجليزي.", "h3": "4 حروف بدون «ال»، تبدأ بـ «حب»", "p2": 100, "p3": 50}}],
+  [2, "صور القبائل: اقرأوا الصور من اليمين لليسار ⬅️ وخمّنوا القبيلة", "الحبسي (حب + Sea)", "", {"media": {"id": "pt/pt02-habsi.jpg", "kind": "image"}, "hints": {"h1": "عربي + إنجليزي", "h2": "من اليمين: الأولى شعور بين اثنين، والثانية بحر بالإنجليزي.", "h3": "4 حروف بدون «ال»، تبدأ بـ «حب»", "p2": 100, "p3": 50}}],
   [1, "صور القبائل: اقرأوا الصور من اليمين لليسار ⬅️ وخمّنوا القبيلة", "الرحبي (رحّب + Bee)", "", {"media": {"id": "pt/pt03-rahbi.jpg", "kind": "image"}, "hints": {"h1": "عربي + إنجليزي", "h2": "من اليمين: الأولى شخص يستقبل ضيفه بفرح (فعل ماضي)، والثانية الحشرة اللي تسوي العسل بالإنجليزي.", "h3": "4 حروف بدون «ال»، تبدأ بـ «رح»", "p2": 100, "p3": 50}}],
-  [1, "صور القبائل: اقرأوا الصور من اليمين لليسار ⬅️ وخمّنوا القبيلة", "البوسعيدي (بوس + عيد)", "", {"media": {"id": "pt/pt04-busaidi.jpg", "kind": "image"}, "hints": {"h1": "عربي + عربي", "h2": "من اليمين: الأولى قبلة بالعامية، والثانية مناسبة نتبادل فيها الهدايا والعيدية.", "h3": "7 حروف بدون «ال»، تبدأ بـ «بو»", "p2": 100, "p3": 50}}],
-  [1, "صور القبائل: اقرأوا الصور من اليمين لليسار ⬅️ وخمّنوا القبيلة", "الهنائي (هنا + Eye)", "", {"media": {"id": "pt/pt05-hinai.jpg", "kind": "image"}, "hints": {"h1": "عربي + إنجليزي", "h2": "من اليمين: الأولى إصبع يأشر على المكان (عكس «هناك»)، والثانية عين بالإنجليزي.", "h3": "5 حروف بدون «ال»، تبدأ بـ «هن»", "p2": 100, "p3": 50}}],
-  [2, "صور القبائل: اقرأوا الصور من اليمين لليسار ⬅️ وخمّنوا القبيلة", "الشامسي (شمس + Siii صرخة رونالدو)", "", {"media": {"id": "pt/pt06-shamsi.jpg", "kind": "image"}, "hints": {"h1": "عربي + صرخة احتفال", "h2": "من اليمين: الأولى اللي تطلع كل صباح، والثانية صرخة احتفال اللاعب المشهور بعد الهدف.", "h3": "5 حروف بدون «ال»، تبدأ بـ «شا»", "p2": 200, "p3": 100}}]
+  [2, "صور القبائل: اقرأوا الصور من اليمين لليسار ⬅️ وخمّنوا القبيلة", "البوسعيدي (بوس + عيد)", "", {"media": {"id": "pt/pt04-busaidi.jpg", "kind": "image"}, "hints": {"h1": "عربي + عربي", "h2": "من اليمين: الأولى قبلة بالعامية، والثانية مناسبة نتبادل فيها الهدايا والعيدية.", "h3": "7 حروف بدون «ال»، تبدأ بـ «بو»", "p2": 100, "p3": 50}}],
+  [3, "صور القبائل: اقرأوا الصور من اليمين لليسار ⬅️ وخمّنوا القبيلة", "الهنائي (هنا + Eye)", "", {"media": {"id": "pt/pt05-hinai.jpg", "kind": "image"}, "hints": {"h1": "عربي + إنجليزي", "h2": "من اليمين: الأولى إصبع يأشر على المكان (عكس «هناك»)، والثانية عين بالإنجليزي.", "h3": "5 حروف بدون «ال»، تبدأ بـ «هن»", "p2": 100, "p3": 50}}],
+  [3, "صور القبائل: اقرأوا الصور من اليمين لليسار ⬅️ وخمّنوا القبيلة", "الشامسي (شمس + Siii صرخة رونالدو)", "", {"media": {"id": "pt/pt06-shamsi.jpg", "kind": "image"}, "hints": {"h1": "عربي + صرخة احتفال", "h2": "من اليمين: الأولى اللي تطلع كل صباح، والثانية صرخة احتفال اللاعب المشهور بعد الهدف.", "h3": "5 حروف بدون «ال»، تبدأ بـ «شا»", "p2": 200, "p3": 100}}]
  ]},
  {id:"fm-leaders", name:"قادة وملوك", icon:"👑", qs:[
   [1, "من هذه الشخصية؟", "باراك أوباما", "", {"media": {"id": "fm/fm002.jpg", "kind": "image"}, "credit": "الصور من قناة Bee My Guess على يوتيوب — شكراً لهم"}],
@@ -7404,7 +7411,7 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 <script src="fj/pro.js?v=3"></script>
 <link rel="stylesheet" href="fj/fx.css?v=2">
 <script src="fj/fx.js?v=2"></script>
-<link rel="stylesheet" href="fj/home2.css?v=4">
-<script src="fj/home2.js?v=3"></script>
+<link rel="stylesheet" href="fj/home2.css?v=5">
+<script src="fj/home2.js?v=4"></script>
 <script>document.documentElement.classList.add("fjready")</script>
 </body></html>

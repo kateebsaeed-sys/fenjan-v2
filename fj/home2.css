@@ -52,7 +52,7 @@
 .hx-flow{display:block;transform:rotateY(calc(var(--d,0)*-30deg)) scale(calc(1 - var(--ad,0)*.14));opacity:calc(1 - var(--ad,0)*.25);transform-origin:50% 50%}
 .hx-in{display:block;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--p-ease)}
 .hx-in.tilt{transition:transform .08s linear}
-.hx-face{position:relative;display:grid;justify-items:center;align-content:center;gap:8px;aspect-ratio:4/5;padding:30px 12px 14px;border-radius:26px;overflow:hidden;isolation:isolate;
+.hx-face{position:relative;display:grid;justify-items:center;align-content:center;gap:8px;aspect-ratio:auto;min-height:calc((var(--cw) - 12px) * 1.25);padding:30px 12px 14px;border-radius:26px;overflow:hidden;isolation:isolate;
   color:#fff4dc;border:3px solid var(--goldline);box-shadow:0 0 0 2px var(--bur3),0 16px 30px rgba(20,3,6,.45)}
 .k-cat .hx-face{background:radial-gradient(circle at 50% 22%,#c42634,#6b1420 72%)}
 .k-let .hx-face{background:radial-gradient(circle at 50% 22%,#2f5bb0,#12285a 72%)}
@@ -86,7 +86,7 @@
 
 .hx-badge{position:absolute;top:10px;inset-inline-start:50%;translate:50% 0;z-index:4;font-style:normal;white-space:nowrap;font-size:12px;font-weight:800;color:#4a1508;
   background:linear-gradient(180deg,#ffe9a6,#f2b632);border:1.5px solid #fff4cf;border-radius:999px;padding:2px 10px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
-.hx-logo2{width:92%;height:auto;transform:translateZ(50px);filter:drop-shadow(0 8px 12px rgba(0,0,0,.45));transition:transform .4s var(--p-spring)}
+.hx-logo2{width:92%;max-height:calc(var(--cw) * .62);object-fit:contain;height:auto;transform:translateZ(50px);filter:drop-shadow(0 8px 12px rgba(0,0,0,.45));transition:transform .4s var(--p-spring)}
 .hx-art{width:56%;aspect-ratio:1;display:block;transform:translateZ(50px);transition:transform .4s var(--p-spring)}
 .hx-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));animation:hxfloat 4s ease-in-out infinite}
 .k-prv .hx-art img{border-radius:50%;object-fit:cover;border:3px solid var(--goldline)}
@@ -141,3 +141,8 @@ html.fj-nofx .hx-dust,html.fj-nofx .hx-bub,html.fj-nofx .hx-spark{display:none}
 html.fj-dark .hx-face{border-color:#c9a14a}
 
 .pfoot .plegal{color:#ffe7b0;text-decoration:underline;font-size:13px;opacity:.85;padding:4px 8px}
+
+/* play button never squeezed or clipped */
+.hx-go{white-space:nowrap;flex:none}
+/* the sticky top bar turns solid once the page scrolls, so the big logo never shows through it */
+html.fj-scrolled .pnav{background:rgba(74,13,22,.94);border-color:rgba(255,215,140,.35)}
