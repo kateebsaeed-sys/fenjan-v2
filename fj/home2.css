@@ -59,6 +59,10 @@
 .k-trk .hx-face{background:radial-gradient(circle at 50% 22%,#8f37a6,#3a0f47 72%)}
 .k-tour .hx-face{background:radial-gradient(circle at 50% 22%,#1e9a5a,#0d4a2c 72%)}
 .k-prv .hx-face{background:radial-gradient(circle at 50% 22%,#5a4636,#22160f 72%)}
+.k-kids .hx-face{background:radial-gradient(circle at 50% 22%,#ffd23f,#c98a06 72%)}
+.k-kids .hx-logo2{max-height:calc(var(--cw) * .5)}
+.k-kids .hx-t{color:#5e1019;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.k-kids .hx-d{color:#3b1a05}
 /* breathing glow: a separate layer whose opacity changes (GPU only) instead of repainting the box-shadow every frame */
 .hx-flow{position:relative}
 .hx-flow::before{content:"";position:absolute;inset:0 6px;z-index:-1;border-radius:26px;pointer-events:none;box-shadow:0 4px 38px rgba(255,200,90,.3);opacity:0;

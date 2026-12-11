@@ -13,18 +13,18 @@ function cards(){
   const me = window.FJPAY && FJPAY.me;
   const lfree = !me || me.lfree;
   return [
-    /* order = right to left on screen (RTL): الخدعة on the right, الفئات in the middle */
+    /* order = right to left on screen (RTL): الخدعة on the right, then الحروف, الفئات, فنجان الأطفال on its left */
     {k:"trk", tag:"a", at:'href="trick.html"', img:"fj/logo-trick-s.webp", alt:"لعبة الخدعة", d:"كل واحد من جواله: اكتب جواب مزيّف واخدع الباقين", badge:"📱 من الجوال"},
     {k:"let", at:'data-act="lettersmenu"', img:"fj/logo-letters-s.webp", alt:"لعبة الحروف", d:"لوحة ٢٥ حرف: جاوب، خذ الخلية، وكمّل طريقك", badge: lfree ? "🎁 أول لعبة مجاناً" : "سرعة وذكاء"},
     {k:"cat", at:'data-fj="sections"', img:"fj/logo-cats-s.webp", alt:"لعبة الفئات", d:`${n ? "+" + AR(n) + " فئة" : "فئات كثيرة"}، ٣٦ سؤال، و٣ وسائل مساعدة`, badge:"الأكثر لعباً"},
+    {k:"kids", tag:"a", at:'href="kids/"', img:"fj/logo-kids-s.webp", alt:"فنجان الأطفال", t:"فنجان الأطفال", d:"ألعاب وقصص وقرآن ومدينة كاملة للأطفال من ٣ إلى ١٢ سنة", badge:"🧒 مجاني دائماً"},
     {k:"tour", at:'data-fj="tour"', art:"fj/tour/trophy.webp", t:"البطولة", d:"من ٣ إلى ٨ فرق، خروج المغلوب، والبطل ياخذ الكأس", badge:"🏆 تحدي كبير"},
-    {k:"prv", at:'data-fj="priv"', art:"fj/g/private.webp", t:"برايفت", d:"أسئلتكم الخاصة عن عائلتكم وربعكم، للأعراس والجمعات", badge:"🔒 بالكود"},
-    {k:"kids", tag:"a", at:'href="kids/"', art:"kids/img/logo-kids.webp", t:"فنجان الأطفال", d:"ألعاب وقصص وقرآن ومدينة كاملة للأطفال من ٣ إلى ١٢ سنة", badge:"🧒 مجاني دائماً"}
+    {k:"prv", at:'data-fj="priv"', art:"fj/g/private.webp", t:"برايفت", d:"أسئلتكم الخاصة عن عائلتكم وربعكم، للأعراس والجمعات", badge:"🔒 بالكود"}
   ];
 }
 function card(c, i){
   const tag = c.tag || "button";
-  const face = c.img ? `<img class="hx-logo2" src="${c.img}" alt="${c.alt}" draggable="false">`
+  const face = c.img ? `<img class="hx-logo2" src="${c.img}" alt="${c.alt}" draggable="false">${c.t ? `<b class="hx-t">${c.t}</b>` : ""}`
     : `<span class="hx-art"><img src="${c.art}" alt="" draggable="false"></span><b class="hx-t">${c.t}</b>`;
   return `<${tag} class="hx-card k-${c.k}" ${c.at} style="--i:${i}" data-i="${i}" ${tag === "button" ? 'type="button"' : ""}>
     <span class="hx-flow"><span class="hx-in"><span class="hx-face">
