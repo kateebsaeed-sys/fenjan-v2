@@ -60,7 +60,8 @@
 .k-tour .hx-face{background:radial-gradient(circle at 50% 22%,#1e9a5a,#0d4a2c 72%)}
 .k-prv .hx-face{background:radial-gradient(circle at 50% 22%,#5a4636,#22160f 72%)}
 .k-kids .hx-face{background:radial-gradient(circle at 50% 22%,#ffd23f,#c98a06 72%)}
-.k-kids .hx-logo2{max-height:calc(var(--cw) * .5)}
+.k-kids .hx-logo2{width:auto;height:calc(var(--cw) * .38);max-width:72%;max-height:none}
+.k-kids .hx-t{font-size:1.15em;margin-top:-4px}
 .k-kids .hx-t{color:#5e1019;text-shadow:0 1px 0 rgba(255,255,255,.5)}
 .k-kids .hx-d{color:#3b1a05}
 /* breathing glow: a separate layer whose opacity changes (GPU only) instead of repainting the box-shadow every frame */
@@ -128,12 +129,15 @@
 
 /* ---------- wide screens: a fanned hand of cards ---------- */
 @media (min-width:900px){
-  .hx-track{overflow:visible;justify-content:center;padding:30px 20px 40px;--cw:min(220px,calc((100% - 40px)/5 + 12px))}  /* the 5 cards always fit beside the side mascot */
-  .hx-card{margin:0 -8px;transform:rotate(calc((var(--i) - 2)*5deg)) translateY(calc(var(--i) * (4 - var(--i)) * -7px + 28px));opacity:1;
+  /* 6 cards: لعبة الفئات stays the centre of the fan (the track is shifted half a card so it sits mid-screen) */
+  .hx-track{overflow:visible;justify-content:center;padding:30px 20px 40px;--cw:min(210px,calc((100% - 40px)/6 + 14px));padding-inline-start:calc(var(--cw) - 32px)}  /* extra space on the right pushes the centred group half a card left */
+  .hx-card{margin:0 -8px;transform:rotate(calc(var(--p)*5deg)) translateY(calc(var(--p) * var(--p) * 7px));opacity:1;
     transition:transform .45s var(--p-spring);transform-origin:50% 120%}
   .hx-card:hover,.hx-card:focus-visible{transform:translateY(-26px) scale(1.07);z-index:20}
   .hx-track:hover .hx-card:not(:hover){filter:brightness(.82) saturate(.9)}
   .hx-flow{transform:none;opacity:1}
+  .k-cat{z-index:6}.k-let,.k-kids{z-index:5}
+  .k-cat .hx-face{box-shadow:0 0 0 3px #ffd75e,0 18px 40px rgba(0,0,0,.45)}
   .hx-dots{display:none}
   .hx-mini{width:120px}
 }

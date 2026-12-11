@@ -17,7 +17,7 @@ function cards(){
     {k:"trk", tag:"a", at:'href="trick.html"', img:"fj/logo-trick-s.webp", alt:"لعبة الخدعة", d:"كل واحد من جواله: اكتب جواب مزيّف واخدع الباقين", badge:"📱 من الجوال"},
     {k:"let", at:'data-act="lettersmenu"', img:"fj/logo-letters-s.webp", alt:"لعبة الحروف", d:"لوحة ٢٥ حرف: جاوب، خذ الخلية، وكمّل طريقك", badge: lfree ? "🎁 أول لعبة مجاناً" : "سرعة وذكاء"},
     {k:"cat", at:'data-fj="sections"', img:"fj/logo-cats-s.webp", alt:"لعبة الفئات", d:`${n ? "+" + AR(n) + " فئة" : "فئات كثيرة"}، ٣٦ سؤال، و٣ وسائل مساعدة`, badge:"الأكثر لعباً"},
-    {k:"kids", tag:"a", at:'href="kids/"', img:"fj/logo-kids-s.webp", alt:"فنجان الأطفال", t:"فنجان الأطفال", d:"ألعاب وقصص وقرآن ومدينة كاملة للأطفال من ٣ إلى ١٢ سنة", badge:"🧒 مجاني دائماً"},
+    {k:"kids", tag:"a", at:'href="kids/"', img:"fj/logo-kids-s.webp", alt:"فنجان الأطفال", t:"فنجان الأطفال", d:"ألعاب وقصص وقرآن للأطفال من ٣ إلى ١٢ سنة", badge:"🧒 مجاني دائماً"},
     {k:"tour", at:'data-fj="tour"', art:"fj/tour/trophy.webp", t:"البطولة", d:"من ٣ إلى ٨ فرق، خروج المغلوب، والبطل ياخذ الكأس", badge:"🏆 تحدي كبير"},
     {k:"prv", at:'data-fj="priv"', art:"fj/g/private.webp", t:"برايفت", d:"أسئلتكم الخاصة عن عائلتكم وربعكم، للأعراس والجمعات", badge:"🔒 بالكود"}
   ];
@@ -26,7 +26,8 @@ function card(c, i){
   const tag = c.tag || "button";
   const face = c.img ? `<img class="hx-logo2" src="${c.img}" alt="${c.alt}" draggable="false">${c.t ? `<b class="hx-t">${c.t}</b>` : ""}`
     : `<span class="hx-art"><img src="${c.art}" alt="" draggable="false"></span><b class="hx-t">${c.t}</b>`;
-  return `<${tag} class="hx-card k-${c.k}" ${c.at} style="--i:${i}" data-i="${i}" ${tag === "button" ? 'type="button"' : ""}>
+  /* --p = place in the fan counted from لعبة الفئات (index 2), which is always the centre card */
+  return `<${tag} class="hx-card k-${c.k}" ${c.at} style="--i:${i};--p:${i - 2}" data-i="${i}" ${tag === "button" ? 'type="button"' : ""}>
     <span class="hx-flow"><span class="hx-in"><span class="hx-face">
       <span class="hx-ring" aria-hidden="true"></span><span class="hx-pat" aria-hidden="true"></span><span class="hx-glare" aria-hidden="true"></span>
       <span class="hx-bub" aria-hidden="true">${"<i></i>".repeat(6)}</span>
