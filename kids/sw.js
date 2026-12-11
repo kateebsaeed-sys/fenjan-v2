@@ -1,6 +1,6 @@
 /* يحفظ ملفات فنجان الأطفال ليعمل بدون إنترنت بعد أول زيارة */
-const V = "fk-v1";
-const CORE = ["./", "index.html", "kids.css?v=1", "kids.js?v=1", "engines.js?v=1", "data/content.js?v=1", "data/media.js?v=1"];
+const V = "fk-v2";
+const CORE = ["./", "index.html", "kids.css?v=2", "kids.js?v=1", "engines.js?v=2", "data/content.js?v=1", "data/media.js?v=2"];
 self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {

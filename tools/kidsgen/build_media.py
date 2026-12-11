@@ -26,9 +26,18 @@ def main():
                          for i in c.get("images", {}).values() if (KIDS / i["file"]).exists()]
     av = MEDIA / "av.json"
     if av.exists():
-        for it in json.loads(av.read_text(encoding="utf-8")).get("items", {}).values():
-            if (KIDS / it["file"]).exists():
-                (out["songs"] if it["type"] == "audio" else out["videos"]).append(it)
+        import re
+        for key, it in json.loads(av.read_text(encoding="utf-8")).get("items", {}).items():
+            if it.get("type") == "audio" and (KIDS / it.get("file", "~")).exists():
+                out["songs"].append(it); continue
+            # every video is shown embedded from YouTube (no file on the site): it plays from YouTube and counts as a view
+            m = re.search(r"(?:v=|youtu\.be/)([\w-]{11})", it.get("url") or "")
+            yt = it.get("yt") or (m.group(1) if m else None)
+            if yt and it.get("type") in ("video", "embed"):
+                out["videos"].append({"type": "embed", "yt": yt, "title": it.get("title"), "dur": it.get("dur"),
+                                      "channel": it.get("channel"), "kind": it.get("kind") or "edu", "topic": it.get("topic", ""),
+                                      "thumb": f"https://i.ytimg.com/vi/{yt}/hqdefault.jpg",
+                                      "credit": f"من قناة {it.get('channel') or ''} على يوتيوب"})
     q = MEDIA / "quran"
     if q.exists():
         need = ["001001.mp3"] + [f"{n:03d}{a:03d}.mp3" for n, cnt in SURAHS.items() for a in range(1, cnt + 1)]
@@ -38,7 +47,7 @@ def main():
     js = ("/* يكتبه tools/kidsgen/build_media.py تلقائيًا بعد التحميل. لا تعدّله يدويًا. */\nwindow.FK_MEDIA = "
           + json.dumps(out, ensure_ascii=False, indent=1) + ";\n")
     (KIDS / "data" / "media.js").write_text(js, encoding="utf-8")
-    print(f"kids/data/media.js: {len(out['stories'])} stories, {len(out['videos'])} videos, {len(out['songs'])} songs, "
+    print(f"kids/data/media.js: {len(out['stories'])} stories, {len(out['videos'])} videos (YouTube embeds), {len(out['songs'])} songs, "
           f"{len(out['images'])} images, local Quran: {', '.join(out['quranLocal']) or 'none'}")
 
 

@@ -42,7 +42,7 @@ DEFAULT_RECITERS = ["Husary_Muallim_128kbps", "Minshawy_Teacher_128kbps"]
 
 MAX_MIN = 12          # skip videos longer than this (minutes)
 MAX_HEIGHT = 480      # keeps the site light; GitHub Pages is not a video host
-BLOCK_WORDS = re.compile(r"horror|scary|prank|\bamv\b|ilahi|ilahisi|çocuk|remix|tiktok|مرعب|رعب|مقلب|عنف|violence|gun|shoot", re.I)
+BLOCK_WORDS = re.compile(r"horror|scary|prank|\bamv\b|ilahi|ilahisi|çocuk|remix|tiktok|frozen|elsa|إلسا|ديزني|disney|سانتا|santa|halloween|هالوين|قتل|ماشطة|تزلزل|عذاب القبر|فيلم سينمائي|لطمية|لطميات|عاشوراء|أئمتي|ائمتي|ردود|مناظرة|مرعب|رعب|مقلب|عنف|violence|gun|shoot", re.I)
 
 
 def log(*a):
@@ -286,9 +286,48 @@ def batch(audio_default, sources=None):
     from_channels(8, audio_default)
 
 
+# ------------------------------------------------------------------ YouTube embeds (no download)
+def collect_embeds(sources_file, per_query_default=12):
+    """Finds videos and saves only their id, title, channel and length, to show them embedded from YouTube.
+    Nothing is downloaded, so hundreds of videos cost no space, and every play counts as a view for the channel."""
+    import yt_dlp
+    src = json.loads(Path(sources_file).read_text(encoding="utf-8"))
+    av = load_av()
+    total = 0
+    opts = {"quiet": True, "no_warnings": True, "skip_download": True, "ignoreerrors": True}
+    for q in src.get("searches", []):
+        want, kind, max_min = q.get("max", per_query_default), q.get("kind", "edu"), q.get("max_min")
+        with yt_dlp.YoutubeDL(dict(opts, extract_flat=True)) as y:
+            res = y.extract_info(f"ytsearch{want * 4}:{q['q']}", download=False) or {}
+        got = 0
+        with yt_dlp.YoutubeDL(opts) as y:
+            for e in res.get("entries") or []:
+                if got >= want or not e or not e.get("id"):
+                    continue
+                if e["id"] in av["items"]:
+                    got += 1; continue
+                if e.get("duration") and e["duration"] > (max_min or MAX_MIN) * 60:
+                    continue
+                if BLOCK_WORDS.search(e.get("title") or ""):
+                    continue
+                info = y.extract_info(f"https://www.youtube.com/watch?v={e['id']}", download=False)
+                good, why = ok_for_kids(info, False, max_min)
+                if not good or info.get("playable_in_embed") is False:
+                    continue
+                av["items"][info["id"]] = {"type": "embed", "kind": kind, "yt": info["id"], "title": info.get("title"),
+                                           "dur": info.get("duration"), "channel": info.get("channel") or info.get("uploader"),
+                                           "url": info.get("webpage_url"), "views": info.get("view_count"),
+                                           "topic": q.get("topic", q["q"]), "license": "youtube-embed",
+                                           "credit": f"من قناة {info.get('channel') or info.get('uploader')} على يوتيوب"}
+                got += 1; total += 1
+                save_av(av)
+        log(f"[embed] «{q['q']}»: {got}")
+    log(f"[embed] new videos: {total}, all embeds: {sum(1 for v in av['items'].values() if v.get('type') == 'embed')}")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["quran", "quran-full", "youtube", "channels", "url", "batch"])
+    ap.add_argument("what", choices=["quran", "quran-full", "youtube", "channels", "url", "batch", "embeds"])
     ap.add_argument("link", nargs="?")
     ap.add_argument("--reciters", default=",".join(DEFAULT_RECITERS))
     ap.add_argument("--q", default="أناشيد أطفال")
@@ -307,6 +346,8 @@ def main():
         fetch_quran_full(a.reciter, parse_range(a.surahs))
     elif a.what == "youtube":
         youtube_search(a.q, a.max, a.audio, a.cc_only, a.max_min or None)
+    elif a.what == "embeds":
+        collect_embeds(HERE / (a.sources or "sources_embeds.json"))
     elif a.what == "batch":
         batch(a.audio, (HERE / a.sources) if a.sources else None)
     elif a.what == "channels":
