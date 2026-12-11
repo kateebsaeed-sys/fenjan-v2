@@ -4,93 +4,132 @@
 <title>فنجان • صفحة المالك</title>
 <link rel="icon" href="fj/icon-64.png">
 <style>
-:root{--bur:#6b1420;--bur3:#4a0c15;--gold:#e5b655;--cream:#fff4dc;--ink:#3a0d12}
+:root{--bur:#6b1420;--bur3:#4a0c15;--gold:#e5b655;--gold2:#ffd877;--cream:#fff4dc;--ink:#3a0d12;--ok:#9ff0bf;--bad:#ffb3a8}
 *{box-sizing:border-box}
-body{margin:0;background:#3a0d12;color:var(--cream);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif}
-main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
-h1{display:flex;align-items:center;gap:10px;font-size:22px;margin:4px 0 14px;color:#ffd877}
-h1 img{width:40px;height:40px;border-radius:10px}
-h2{font-size:17px;margin:0 0 10px;color:#ffd877}
-section{background:linear-gradient(180deg,#7f1b29,#5a101a);border:3px solid var(--gold);border-radius:18px;padding:14px 16px;margin-bottom:14px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
-.stats div{background:rgba(74,12,21,.75);border:1.5px solid var(--gold);border-radius:12px;padding:8px;text-align:center}
-.stats b{display:block;font-size:24px;color:#ffd877}.stats small{opacity:.85}
-label{display:inline-flex;flex-direction:column;gap:3px;font-size:13px;margin:0 0 8px 8px}
-input{border:2px solid var(--gold);border-radius:10px;padding:7px 10px;font-size:15px;background:var(--cream);color:var(--ink);min-width:0}
-input[type=number]{width:90px}
-select{border:2px solid var(--gold);border-radius:10px;padding:7px 8px;font-size:15px;background:var(--cream);color:var(--ink)}
-.tag{display:inline-block;font-size:11.5px;border-radius:999px;padding:0 7px;background:rgba(229,182,85,.25);white-space:nowrap}
-button{background:linear-gradient(180deg,#ffe089,#e9a92a);color:#4a1508;border:2px solid #fff2c4;border-radius:999px;padding:7px 18px;font-weight:700;font-size:15px;cursor:pointer}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#3a0d12;color:var(--cream);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif}
+main{max-width:820px;margin:0 auto;padding:12px 12px 80px}
+a{color:#ffe7b0}
+header{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+header img{width:42px;height:42px;border-radius:12px}
+header h1{flex:1;margin:0;font-size:21px;color:var(--gold2);line-height:1.2}
+header h1 small{display:block;font-size:12.5px;color:var(--cream);opacity:.75;font-weight:400}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 2px;margin:0 -2px 10px;background:#3a0d12;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;padding:6px 13px;border-radius:999px;border:1.5px solid var(--gold);background:#5a101a;font-size:14px;font-weight:700;white-space:nowrap}
+section{background:linear-gradient(180deg,#7f1b29,#5a101a);border:3px solid var(--gold);border-radius:20px;padding:16px;margin-bottom:16px}
+h2{font-size:19px;margin:0 0 4px;color:var(--gold2)}
+.lead{margin:0 0 12px;opacity:.85;font-size:14px}
+.step{display:flex;align-items:center;gap:8px;margin:14px 0 8px;font-weight:800}
+.step i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold2);color:var(--ink);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.pk{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border-radius:16px;border:2px solid rgba(229,182,85,.6);background:rgba(74,12,21,.7);color:var(--cream);font:inherit;cursor:pointer;text-align:center}
+.pk b{font-size:16px}.pk span{font-size:13px;opacity:.85}.pk em{font-style:normal;font-size:18px;font-weight:800;color:var(--gold2)}
+.pk[aria-pressed=true]{background:linear-gradient(180deg,#ffe089,#e9a92a);color:var(--ink);border-color:#fff2c4}.pk[aria-pressed=true] em{color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 120px;padding:10px 8px;border-radius:14px;border:2px solid rgba(229,182,85,.6);background:rgba(74,12,21,.7);color:var(--cream);font:inherit;font-weight:700;font-size:14.5px;cursor:pointer}
+.seg button small{display:block;font-weight:400;font-size:12px;opacity:.8}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,#ffe089,#e9a92a);color:var(--ink);border-color:#fff2c4}
+.big{display:block;width:100%;margin-top:14px;padding:14px;font-size:19px;border-radius:18px}
+button{background:linear-gradient(180deg,#ffe089,#e9a92a);color:#4a1508;border:2px solid #fff2c4;border-radius:999px;padding:8px 18px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
 button.sec{background:#5e1019;color:#ffe7b0;border-color:var(--gold)}
+button.wa{background:linear-gradient(180deg,#3be27a,#18a84c);color:#fff;border-color:#c8ffd9}
 button:disabled{opacity:.5;cursor:default}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;font-size:14px;opacity:.9}
+label{display:inline-flex;flex-direction:column;gap:3px;font-size:13px;margin:8px 8px 0 0}
+input,select{border:2px solid var(--gold);border-radius:12px;padding:8px 10px;font-size:16px;background:var(--cream);color:var(--ink);min-width:0;font-family:inherit}
+input[type=number]{width:100px}
 .row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px}
-textarea{width:100%;min-height:150px;border:2px solid var(--gold);border-radius:10px;padding:8px;font:15px ui-monospace,monospace;direction:ltr;background:var(--cream);color:var(--ink)}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{padding:6px 5px;border-bottom:1px solid rgba(229,182,85,.35);text-align:right;vertical-align:top}
+.result{margin-top:14px;padding:12px;border-radius:16px;background:rgba(0,0,0,.25);border:2px dashed var(--gold2)}
+.result pre{margin:0 0 10px;white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.6;background:var(--cream);color:var(--ink);border-radius:12px;padding:10px;max-height:260px;overflow:auto}
+.codes{font:15px ui-monospace,monospace;direction:ltr;text-align:left}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.stats div{background:rgba(74,12,21,.75);border:1.5px solid var(--gold);border-radius:14px;padding:10px 8px;text-align:center}
+.stats b{display:block;font-size:26px;color:var(--gold2);line-height:1.3}.stats small{display:block;font-size:13.5px}.stats i{display:block;font-style:normal;font-size:11.5px;opacity:.7;margin-top:2px}
+.grp{margin:12px 0 6px;font-weight:800;font-size:14px;opacity:.9}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:0 8px;background:rgba(229,182,85,.25);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 5px;border-bottom:1px solid rgba(229,182,85,.35);text-align:right;vertical-align:top}
+th{color:var(--gold2);font-size:13px}
 td.c{font-family:ui-monospace,monospace;direction:ltr;text-align:left;white-space:nowrap}
-.ok{color:#9ff0bf}.bad{color:#ffb3a8}.muted{opacity:.75;font-size:13px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.muted{opacity:.75;font-size:13.5px}
 .wrap{overflow-x:auto}
-#gate{text-align:center}
+.give{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
+.give .n{display:flex;align-items:center;gap:6px}
+.give .n button{width:44px;height:44px;padding:0;font-size:22px}
+.give .n input{width:70px;text-align:center;font-size:20px;font-weight:800}
+#gate{text-align:center;padding:30px 16px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#1d6f45;color:#fff;border:2px solid var(--ok);border-radius:999px;padding:9px 18px;font-weight:700;transition:.3s;pointer-events:none;z-index:20}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 </style></head>
 <body><main>
-<h1><img src="fj/app-180.png" alt="">فنجان • صفحة المالك</h1>
+<header><img src="fj/app-180.png" alt=""><h1>صفحة المالك<small id="who">فنجان</small></h1><a href="./" class="muted">← اللعبة</a></header>
 
 <section id="gate"><p id="gmsg">لحظة…</p><button id="glogin" hidden>ادخل بحساب Google</button> <button id="gout" class="sec" hidden>تسجيل خروج</button></section>
 
 <div id="panel" hidden>
-  <section><h2>📊 الأرقام</h2><div class="stats" id="stats"></div><p class="muted" style="margin:8px 0 0"><a href="./" style="color:#ffe7b0">← رجوع للعبة</a> • <button class="sec" id="out">تسجيل خروج</button></p></section>
+  <nav><a href="#sell">🧾 بيع كود</a><a href="#nums">📊 الأرقام</a><a href="#money">💰 الفلوس</a><a href="#give">🎁 لعبات لشخص</a><a href="#list">📋 الأكواد</a><a href="#adv">⚙️ متقدم</a></nav>
 
-  <section><h2>🎟️ توليد أكواد</h2>
-    <div class="row">
-      <label>الباقة<select id="cpk">
-        <option value="1|1.000">لعبة وحدة • 1.000</option>
-        <option value="3|2.500" selected>باقة الفنجان (3) • 2.500</option>
-        <option value="6|4.500">باقة اللمة (6) • 4.500</option>
-        <option value="12|8.000">باقة المجلس (12) • 8.000</option>
-        <option value="">مخصصة</option>
-      </select></label>
-      <label>النوع<select id="ck">
-        <option value="sale">بيع</option>
-        <option value="gift">هدية (الزبون يهديها لغيره)</option>
-        <option value="corp">جهة (مدرسة / شركة / فعالية)</option>
-        <option value="promo">مجاني (مسابقة / مؤثر)</option>
-        <option value="service">خدمة عملاء</option>
-      </select></label>
-      <label>عدد الأكواد<input type="number" id="cn" value="1" min="1" max="200"></label>
-      <label>لعبات لكل كود<input type="number" id="cg" value="3" min="1" max="1000"></label>
-      <label>السعر لكل كود (ر.ع)<input type="number" id="cp" value="2.500" min="0" step="0.1" style="width:100px"></label>
-      <label style="flex:1">ملاحظة (مثلاً: دفعة 1 / مقهى فلان)<input id="cnote" maxlength="80"></label>
-      <button id="cmake" style="margin-bottom:8px">ولّد</button>
+  <section id="sell"><h2>🧾 بيع كود لزبون</h2>
+    <p class="lead">ثلاث خطوات: اختر الباقة، واختر لمن، واضغط الزر. تطلع لك رسالة جاهزة ترسلها للزبون في واتساب.</p>
+    <div class="step"><i>١</i>وش اشترى؟</div>
+    <div class="grid" id="pks"></div>
+    <div class="step"><i>٢</i>لمن الكود؟</div>
+    <div class="seg" id="kinds"></div>
+    <details id="more"><summary>خيارات أكثر (عدد الأكواد، سعر خاص، ملاحظة)</summary>
+      <div class="row">
+        <label>عدد الأكواد<input type="number" id="cn" value="1" min="1" max="200"></label>
+        <label>لعبات في كل كود<input type="number" id="cg" value="3" min="1" max="1000"></label>
+        <label>سعر الكود (ر.ع)<input type="number" id="cp" value="2.500" min="0" step="0.1"></label>
+        <label style="flex:1;min-width:180px">ملاحظة لك (مثلاً اسم الزبون)<input id="cnote" maxlength="80"></label>
+      </div>
+      <p class="muted" style="margin:6px 0 0">لجهة (مدرسة أو شركة) تقدر تولّد مثلاً ٣٠ كود مرة وحدة.</p>
+    </details>
+    <button class="big" id="cmake">✨ جهّز الكود والرسالة</button>
+    <div class="result" id="cout" hidden>
+      <div class="step" style="margin-top:0"><i>٣</i>أرسلها للزبون</div>
+      <pre id="cmsg"></pre>
+      <div class="row"><button class="wa" id="cwa">💬 افتح واتساب</button><button id="ccopy">📋 انسخ الرسالة</button><button class="sec" id="ccodes">انسخ الأكواد بس</button></div>
+      <p id="cstat" class="muted" style="margin:8px 0 0"></p>
     </div>
-    <div id="cout" hidden><textarea id="clist" readonly></textarea><div class="row" style="margin-top:6px"><button id="ccopy">نسخ الأكواد</button><button id="cmsgs" class="sec">نسخ رسالة جاهزة للزبون</button><span id="ccmsg" class="ok"></span></div>
-    <p class="muted" style="margin:6px 0 0">الرسالة الجاهزة فيها رابط يفتح فنجان والكود مكتوب، والزبون بس يضغط «فعّل».</p></div>
   </section>
 
-  <section><h2>💰 المبيعات</h2>
-    <p class="muted" style="margin-top:0">كل كود ينحسب بسعره في الشهر اللي انولّد فيه. الأكواد المجانية سعرها صفر.</p>
+  <section id="nums"><h2>📊 الأرقام</h2><p class="lead">تتحدث كل ما تفتح الصفحة. <button class="sec" id="reload" style="padding:3px 12px;font-size:13px">↻ تحديث</button></p><div id="stats"></div></section>
+
+  <section id="money"><h2>💰 الفلوس</h2>
+    <p class="lead">كل كود ينحسب بسعره في الشهر اللي سوّيته فيه. الأكواد المجانية سعرها صفر.</p>
     <div class="stats" id="sales"></div>
     <div class="wrap" style="margin-top:10px"><table><thead><tr><th>الشهر</th><th>المبلغ</th><th>بيع</th><th>هدايا</th><th>جهات</th><th>أكواد</th><th>لعبات</th></tr></thead><tbody id="stab"></tbody></table></div>
   </section>
 
-  <section><h2>🎁 إضافة لعبات يدوياً (خدمة العملاء)</h2>
-    <div class="row">
-      <label style="flex:1">إيميل اللاعب في Google<input id="gemail" dir="ltr" type="email"></label>
-      <label>عدد اللعبات (سالب للخصم)<input type="number" id="ggames" value="1" min="-100" max="100"></label>
-      <button id="ggive" style="margin-bottom:8px">أضف</button>
+  <section id="give"><h2>🎁 أعط لعبات لشخص</h2>
+    <p class="lead">لخدمة العملاء: اكتب إيميل Google حق اللاعب وكم لعبة. للخصم اكتب رقم بالسالب. اللاعب لازم يكون دخل فنجان مرة على الأقل.</p>
+    <div class="give">
+      <label style="flex:1;min-width:220px;margin:0">إيميل اللاعب<input id="gemail" dir="ltr" type="email" placeholder="name@gmail.com"></label>
+      <div class="n"><button class="sec" data-d="-1" aria-label="أنقص">−</button><input type="number" id="ggames" value="1" min="-100" max="100" aria-label="عدد اللعبات"><button class="sec" data-d="1" aria-label="زِد">+</button></div>
+      <button id="ggive">أضف</button>
     </div><p id="gmsg2" class="muted" role="status"></p>
-    <p class="muted" style="margin:0">اللاعب لازم يكون دخل فنجان مرة وحدة على الأقل.</p>
   </section>
 
-  <section><h2>📋 آخر الأكواد</h2><div class="wrap"><table><thead><tr><th>الكود</th><th>لعبات</th><th>السعر</th><th>ملاحظة</th><th>الحالة</th></tr></thead><tbody id="ctab"></tbody></table></div></section>
+  <section id="list"><h2>📋 الأكواد</h2>
+    <div class="row" style="margin-bottom:8px"><input id="q" placeholder="🔍 دوّر: كود، ملاحظة، أو إيميل" style="flex:1;min-width:200px">
+      <div class="seg" id="flt" style="flex:none"><button data-f="all" aria-pressed="true">الكل</button><button data-f="new" aria-pressed="false">جديد</button><button data-f="used" aria-pressed="false">مستخدم</button></div></div>
+    <div class="wrap"><table><thead><tr><th>الكود</th><th>لعبات</th><th>السعر</th><th>ملاحظة</th><th>الحالة</th></tr></thead><tbody id="ctab"></tbody></table></div>
+  </section>
 
-  <section><h2>⬆️ رفع الأسئلة المدفوعة</h2>
-    <p class="muted" style="margin-top:0">اختر ملف <b>paid-questions.json</b> اللي جهّزه Claude. يرفعها على دفعات، والرفع مرة ثانية يحدّث الأسئلة نفسها بدون تكرار.</p>
-    <div class="row"><input type="file" id="qfile" accept=".json,application/json"><button id="qup">ارفع</button></div>
-    <p id="qmsg" class="muted" role="status"></p>
+  <section id="adv"><h2>⚙️ متقدم</h2>
+    <details><summary>⬆️ رفع الأسئلة المدفوعة</summary>
+      <p class="muted">اختر ملف <b>paid-questions.json</b> اللي جهّزه Claude. يرفعها على دفعات، والرفع مرة ثانية يحدّث نفس الأسئلة بدون تكرار.</p>
+      <div class="row"><input type="file" id="qfile" accept=".json,application/json"><button id="qup">ارفع</button></div>
+      <p id="qmsg" class="muted" role="status"></p>
+    </details>
+    <p style="margin:14px 0 0"><button class="sec" id="out">تسجيل خروج</button></p>
   </section>
 </div>
+<div class="toast" id="toast" role="status"></div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="fj/supabase.js?v=2.120.0"></script>
 <script>
 const SB_URL = "https://mjvocaygevxjzwnyedii.supabase.co";
 const SB_KEY = "sb_publishable_cKks6wymjk90-y0BFQ41Og_GYP7q9GC";
@@ -99,70 +138,129 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function rpc(fn, args){ const {data, error} = await sb.rpc(fn, args || {}); if(error) throw new Error(error.message); return data; }
 const day = t => t ? new Date(t).toLocaleString("ar-OM", {dateStyle: "short", timeStyle: "short"}) : "";
+const omr = v => (+v || 0).toFixed(3);
+const SITE = new URL("./", location.href).href;
+const gw = g => g === 1 ? "لعبة وحدة" : g === 2 ? "لعبتين" : g <= 10 ? g + " لعبات" : g + " لعبة";
+let toastT;
+function toast(t){ const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove("on"), 2200); }
+async function copy(t){ try{ await navigator.clipboard.writeText(t); return true; }catch(e){ return false; } }
 
+/* ---------- sign in: only the owner's Google account ---------- */
 async function boot(){
   if(new URLSearchParams(location.search).has("code")){ for(let i = 0; i < 20; i++){ const {data} = await sb.auth.getSession(); if(data.session) break; await new Promise(r => setTimeout(r, 150)); } history.replaceState(null, "", location.pathname); }
   const {data} = await sb.auth.getSession();
   if(!data.session){ $("gmsg").textContent = "هذي الصفحة لمالك فنجان فقط."; $("glogin").hidden = false; return; }
   let me; try{ me = await rpc("fj_me", {p_device: "admin-page"}); }catch(e){ $("gmsg").textContent = "خطأ: " + e.message; $("gout").hidden = false; return; }
   if(!me.admin){ $("gmsg").textContent = "الحساب " + (me.email || "") + " مب حساب المالك. ادخل بـ fenjan.om@gmail.com"; $("gout").hidden = false; return; }
+  $("who").textContent = me.email || "";
   $("gate").hidden = true; $("panel").hidden = false;
   stats(); codes(); sales();
 }
+$("glogin").onclick = () => sb.auth.signInWithOAuth({provider: "google", options: {redirectTo: location.origin + location.pathname}});
+$("gout").onclick = $("out").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+
+/* ---------- 1. sell a code ---------- */
+const PACKS = [{n: "لعبة وحدة", g: 1, p: 1}, {n: "باقة الفنجان", g: 3, p: 2.5}, {n: "باقة اللمة", g: 6, p: 4.5}, {n: "باقة المجلس", g: 12, p: 8}, {n: "مخصصة", g: 0, p: 0}];
+const KINDS = [
+  {k: "sale", t: "🙋 لنفسه", d: "زبون اشترى لنفسه", paid: true},
+  {k: "gift", t: "🎁 هدية", d: "يهديها لشخص ثاني", paid: true},
+  {k: "corp", t: "🏫 جهة", d: "مدرسة / شركة / فعالية", paid: true},
+  {k: "promo", t: "🎉 مجاني", d: "مسابقة أو مؤثر", paid: false},
+  {k: "service", t: "🛟 خدمة عملاء", d: "تعويض أو مساعدة", paid: false}];
 const KIND = {sale: "بيع", gift: "هدية", corp: "جهة", promo: "مجاني", service: "خدمة"};
-const SITE = new URL("./", location.href).href;
-const omr = v => (+v || 0).toFixed(3);
-let NEWV2 = true;      // false until the database update 2026-12-09-money.sql is run
+let pkI = 1, kind = "sale", NEWV2 = true;
+function drawSell(){
+  $("pks").innerHTML = PACKS.map((p, i) => `<button class="pk" data-i="${i}" aria-pressed="${i === pkI}"><b>${p.n}</b>${p.g ? `<span>${gw(p.g)}</span><em>${omr(p.p)} ر.ع</em>` : `<span>اكتب العدد والسعر</span><em>✏️</em>`}</button>`).join("");
+  $("kinds").innerHTML = KINDS.map(x => `<button data-k="${x.k}" aria-pressed="${x.k === kind}">${x.t}<small>${x.d}</small></button>`).join("");
+}
+function sync(){
+  const p = PACKS[pkI], K = KINDS.find(x => x.k === kind);
+  if(p.g){ $("cg").value = p.g; $("cp").value = K.paid ? p.p.toFixed(3) : "0"; }
+  else { $("more").open = true; if(!K.paid) $("cp").value = "0"; }
+  $("cmake").textContent = `✨ جهّز ${+$("cn").value > 1 ? $("cn").value + " أكواد" : "الكود"} والرسالة`;
+}
+$("pks").onclick = e => { const b = e.target.closest(".pk"); if(!b) return; pkI = +b.dataset.i; drawSell(); sync(); };
+$("kinds").onclick = e => { const b = e.target.closest("button"); if(!b) return; kind = b.dataset.k; drawSell(); sync(); };
+$("cn").oninput = sync;
+$("cg").oninput = $("cp").oninput = () => { if(PACKS[pkI].g){ pkI = PACKS.length - 1; drawSell(); } };
+drawSell(); sync();
+
+let made = {codes: [], games: 0, kind: "sale"};
+function message(code, games, k){
+  const url = SITE + "?gift=" + encodeURIComponent(code);
+  if(k === "gift") return `🎁 وصلتك هدية من فنجان!\n${gw(games)} في لعبة الجمعات العُمانية ☕\n\nافتح الرابط وسجّل دخولك، والكود يتفعّل لك:\n${url}\n\nالكود: ${code}`;
+  if(k === "promo") return `🎉 مبروك! هذي هديتك من فنجان: ${gw(games)} ☕\n\nافتح الرابط وسجّل دخولك، والكود يتفعّل لك:\n${url}\n\nالكود: ${code}`;
+  return `شكراً لشرائك من فنجان ☕\nكودك: ${code} (${gw(games)})\n\nافتح الرابط وسجّل دخولك، والكود يتفعّل لك:\n${url}`;
+}
+const allMsgs = () => made.codes.map(c => message(c, made.games, made.kind)).join("\n\n————\n\n");
+$("cmake").onclick = async () => {
+  const b = $("cmake"), n = +$("cn").value, g = +$("cg").value;
+  if(!(n >= 1 && n <= 200) || !(g >= 1 && g <= 1000)){ toast("تأكد من عدد الأكواد واللعبات"); return; }
+  b.disabled = true; b.textContent = "لحظة…";
+  try{
+    const args = {p_n: n, p_games: g, p_note: $("cnote").value};
+    const l = NEWV2 ? await rpc("fj_admin_make_codes2", {...args, p_price: +$("cp").value || 0, p_kind: kind}) : await rpc("fj_admin_make_codes", args);
+    made = {codes: l, games: g, kind};
+    $("cmsg").textContent = allMsgs(); $("cout").hidden = false;
+    $("cstat").textContent = `✓ ${l.length === 1 ? "انسوّى كود" : `انسوّت ${l.length} أكواد`} (${gw(g)}${l.length > 1 ? " لكل كود" : ""}، ${KIND[kind]}، ${omr($("cp").value)} ر.ع${l.length > 1 ? " للكود" : ""})`;
+    $("cstat").className = "ok";
+    $("cout").scrollIntoView({behavior: "smooth", block: "nearest"});
+    stats(); codes(); sales();
+  }catch(e){ $("cout").hidden = false; $("cmsg").textContent = ""; $("cstat").textContent = "ما قدرنا نسوي الكود: " + e.message; $("cstat").className = "bad"; }
+  b.disabled = false; sync();
+};
+$("ccopy").onclick = async () => toast(await copy(allMsgs()) ? "✓ انسخت الرسالة، الصقها في واتساب" : "انسخها من المربع");
+$("ccodes").onclick = async () => toast(await copy(made.codes.join("\n")) ? "✓ انسخت الأكواد" : "انسخها من المربع");
+$("cwa").onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent(allMsgs()), "_blank", "noopener");
+
+/* ---------- 2. numbers ---------- */
+async function stats(){
+  let s; try{ s = await rpc("fj_admin_stats"); }catch(e){ $("stats").innerHTML = `<p class="bad">${esc(e.message)}</p>`; return; }
+  const v = k => s[k] == null ? "—" : s[k];
+  const box = (k, t, hint) => `<div><b>${v(k)}</b><small>${t}</small>${hint ? `<i>${hint}</i>` : ""}</div>`;
+  $("stats").innerHTML =
+    `<div class="grp">اليوم</div><div class="stats">${box("games_today", "لعبة انلعبت")}${box("players_today", "لاعب جديد")}</div>
+     <div class="grp">هذا الشهر</div><div class="stats">${box("games_month", "لعبة انلعبت")}</div>
+     <div class="grp">من البداية</div><div class="stats">
+       ${box("players", "لاعب سجّل")}${box("paid_games", "لعبة مدفوعة", "من رصيد الناس")}
+       ${box("free_games", "لعبة ترحيب مجانية", "أول لعبة لكل حساب")}${box("bonus_games", "لعبة مجانية كل ٣ شهور")}
+       ${box("credits_left", "لعبة في أرصدة الناس", "اشتروها وما لعبوها بعد")}
+       <div><b>${v("codes_used")} / ${v("codes")}</b><small>كود مستخدم من الكل</small></div>
+       ${box("questions", "سؤال في الخادم")}</div>`
+    + (s.bonus_games == null ? `<p class="bad" style="margin:10px 0 0">شغّل ملف التحديث <b dir="ltr">2026-12-11-bonus.sql</b> في Supabase عشان تشتغل اللعبة المجانية كل ٣ شهور وأرقامها.</p>` : "");
+}
+$("reload").onclick = () => { stats(); sales(); codes(); toast("✓ تحدّثت"); };
+
+/* ---------- 3. money ---------- */
 async function sales(){
   let s; try{ s = await rpc("fj_admin_sales"); }catch(e){ NEWV2 = false; $("sales").innerHTML = `<div style="grid-column:1/-1" class="bad">شغّل ملف تحديث قاعدة البيانات <b dir="ltr">2026-12-09-money.sql</b> في Supabase عشان يشتغل سجل المبيعات.</div>`; return; }
   const m0 = s.months[0], now = new Date().toISOString().slice(0, 7), thisM = m0 && m0.month === now ? m0 : null;
   $("sales").innerHTML = [[omr(thisM ? thisM.money : 0) + " ر.ع", "هذا الشهر"], [omr(s.total) + " ر.ع", "من البداية"], [s.refs, "صديق انضم بدعوة"]]
-    .map(([v, t]) => `<div><b style="font-size:20px">${v}</b><small>${t}</small></div>`).join("");
+    .map(([v, t]) => `<div><b style="font-size:22px">${v}</b><small>${t}</small></div>`).join("");
   $("stab").innerHTML = s.months.length ? s.months.map(m => `<tr><td dir="ltr" style="white-space:nowrap">${esc(m.month)}</td><td><b>${omr(m.money)}</b></td><td>${omr(m.sale)}</td><td>${omr(m.gift)}</td><td>${omr(m.corp)}</td><td>${m.codes}${m.free_codes ? ` <span class="muted">(${m.free_codes} مجاني)</span>` : ""}</td><td>${m.games}</td></tr>`).join("") : `<tr><td colspan="7" class="muted">ما في مبيعات بعد</td></tr>`;
 }
-function syncPk(){ const v = $("cpk").value; if(!v) return; const [g, p] = v.split("|"); $("cg").value = g; $("cp").value = ["promo", "service"].includes($("ck").value) ? "0" : p; }
-$("cpk").onchange = syncPk;
-$("ck").onchange = () => { if(["promo", "service"].includes($("ck").value)) $("cp").value = "0"; else syncPk(); };
-$("cg").oninput = $("cp").oninput = () => { $("cpk").value = ""; };
-let lastMade = {codes: [], games: 0, kind: "sale"};
-const gw = g => g === 1 ? "لعبة وحدة" : g === 2 ? "لعبتين" : g <= 10 ? g + " لعبات" : g + " لعبة";
-function message(code, games, kind){
-  const url = SITE + "?gift=" + encodeURIComponent(code);
-  if(kind === "gift") return `🎁 وصلتك هدية من فنجان!\n${gw(games)} في لعبة الجمعات العُمانية ☕\n\nافتح الرابط وسجّل دخولك، والكود يتفعّل لك:\n${url}\n\nالكود: ${code}`;
-  return `شكراً لشرائك من فنجان ☕\nكودك: ${code} (${gw(games)})\n\nافتح الرابط وسجّل دخولك، والكود يتفعّل لك:\n${url}`;
-}
-async function stats(){
-  const s = await rpc("fj_admin_stats");
-  const items = [["players","لاعب"],["free_games","لعبة مجانية"],["paid_games","لعبة مدفوعة"],["games_today","لعبة اليوم"],["codes","كود"],["codes_used","كود مستخدم"],["credits_left","لعبة في أرصدة الناس"],["questions","سؤال في الخادم"]];
-  $("stats").innerHTML = items.map(([k, t]) => `<div><b>${s[k] ?? 0}</b><small>${t}</small></div>`).join("");
-}
-async function codes(){
-  const l = await rpc("fj_admin_codes");
-  $("ctab").innerHTML = l.length ? l.map(c => `<tr><td class="c">${esc(c.code)}</td><td>${c.games}</td><td>${c.price != null ? omr(c.price) : ""}${c.kind ? `<br><span class="tag">${esc(KIND[c.kind] || c.kind)}</span>` : ""}</td><td>${esc(c.note || "")}</td><td>${c.used ? `<span class="bad">مستخدم</span> <span class="muted" dir="ltr">${esc(c.by || "")}</span><br><span class="muted">${day(c.used)}</span>` : `<span class="ok">جديد</span>`}</td></tr>`).join("") : `<tr><td colspan="5" class="muted">ما في أكواد بعد</td></tr>`;
-}
-$("glogin").onclick = () => sb.auth.signInWithOAuth({provider: "google", options: {redirectTo: location.origin + location.pathname, queryParams: {prompt: "select_account"}}});
-$("gout").onclick = $("out").onclick = async () => { await sb.auth.signOut(); location.reload(); };
-$("cmake").onclick = async () => {
-  const b = $("cmake"); b.disabled = true;
-  try{
-    const args = {p_n: +$("cn").value, p_games: +$("cg").value, p_note: $("cnote").value};
-    const l = NEWV2 ? await rpc("fj_admin_make_codes2", {...args, p_price: +$("cp").value || 0, p_kind: $("ck").value}) : await rpc("fj_admin_make_codes", args);
-    lastMade = {codes: l, games: args.p_games, kind: $("ck").value};
-    $("clist").value = l.join("\n"); $("cout").hidden = false; $("ccmsg").textContent = ""; $("ccmsg").className = "ok";
-    stats(); codes(); sales();
-  }catch(e){ alertBox(e.message); }
-  b.disabled = false;
-};
-$("ccopy").onclick = async () => { try{ await navigator.clipboard.writeText($("clist").value); $("ccmsg").textContent = "✓ انسخت"; }catch(e){ $("clist").select(); $("ccmsg").textContent = "اضغط نسخ من لوحة المفاتيح"; } };
-$("cmsgs").onclick = async () => {
-  const t = lastMade.codes.map(c => message(c, lastMade.games, lastMade.kind)).join("\n\n————\n\n");
-  try{ await navigator.clipboard.writeText(t); $("ccmsg").textContent = "✓ انسخت الرسالة، الصقها في واتساب"; }catch(e){ $("clist").value = t; $("clist").select(); $("ccmsg").textContent = "انسخ من المربع"; }
-};
+
+/* ---------- 4. give games ---------- */
+document.querySelectorAll(".give .n button").forEach(b => b.onclick = () => { const i = $("ggames"); i.value = Math.max(-100, Math.min(100, (+i.value || 0) + +b.dataset.d)); });
 $("ggive").onclick = async () => {
-  const m = $("gmsg2");
-  try{ const r = await rpc("fj_admin_give", {p_email: $("gemail").value, p_games: +$("ggames").value}); m.textContent = r.ok ? "✓ رصيده الحين " + r.credits : "ما لقينا لاعب بهذا الإيميل"; m.className = r.ok ? "ok" : "bad"; stats(); }
+  const m = $("gmsg2"), n = +$("ggames").value;
+  if(!$("gemail").value.includes("@") || !n){ m.textContent = "اكتب الإيميل وعدد اللعبات"; m.className = "bad"; return; }
+  try{ const r = await rpc("fj_admin_give", {p_email: $("gemail").value.trim(), p_games: n}); m.textContent = r.ok ? `✓ ${n > 0 ? "انضافت" : "انخصمت"} ${gw(Math.abs(n))}، رصيده الحين ${r.credits}` : "ما لقينا لاعب بهذا الإيميل (لازم يكون دخل فنجان مرة)"; m.className = r.ok ? "ok" : "bad"; stats(); }
   catch(e){ m.textContent = e.message; m.className = "bad"; }
 };
+
+/* ---------- 5. codes list ---------- */
+let CODES = [], flt = "all";
+async function codes(){ try{ CODES = await rpc("fj_admin_codes"); }catch(e){ CODES = []; } drawCodes(); }
+function drawCodes(){
+  const q = $("q").value.trim().toLowerCase();
+  const l = CODES.filter(c => (flt === "all" || (flt === "used") === !!c.used) && (!q || [c.code, c.note, c.by].some(x => String(x || "").toLowerCase().includes(q))));
+  $("ctab").innerHTML = l.length ? l.slice(0, 200).map(c => `<tr><td class="c">${esc(c.code)}</td><td>${c.games}</td><td>${c.price != null ? omr(c.price) : ""}${c.kind ? `<br><span class="tag">${esc(KIND[c.kind] || c.kind)}</span>` : ""}</td><td>${esc(c.note || "")}<br><span class="muted">${day(c.created)}</span></td><td>${c.used ? `<span class="bad">مستخدم</span> <span class="muted" dir="ltr">${esc(c.by || "")}</span><br><span class="muted">${day(c.used)}</span>` : `<span class="ok">جديد</span>`}</td></tr>`).join("") : `<tr><td colspan="5" class="muted">${CODES.length ? "ما في نتائج" : "ما في أكواد بعد"}</td></tr>`;
+}
+$("q").oninput = drawCodes;
+$("flt").onclick = e => { const b = e.target.closest("button"); if(!b) return; flt = b.dataset.f; $("flt").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawCodes(); };
+
+/* ---------- 6. upload questions ---------- */
 $("qup").onclick = async () => {
   const f = $("qfile").files[0], m = $("qmsg"), b = $("qup");
   if(!f){ m.textContent = "اختر الملف أول"; return; }
@@ -178,7 +276,6 @@ $("qup").onclick = async () => {
   }catch(e){ m.textContent = "توقف الرفع: " + e.message + " (اضغط ارفع مرة ثانية، ما يتكرر شي)"; m.className = "bad"; }
   b.disabled = false;
 };
-function alertBox(t){ const m = $("ccmsg"); $("cout").hidden = false; m.textContent = t; m.className = "bad"; }
 boot();
 </script>
 </body></html>

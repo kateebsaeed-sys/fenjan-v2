@@ -126,7 +126,7 @@ startGame = function(){
   if(prepared && prepared.s === cur.s){
     const p = prepared; prepared = null; forced = p.forced;
     try{ _sg.apply(this, arguments); } finally { forced = null; startTour = false; }
-    toast(p.mode === "free" ? "🎁 هذي لعبتكم المجانية، استمتعوا!" : p.cost ? `🎟️ انخصمت ${p.cost === 2 ? "لعبتين" : "لعبة"} • باقي في رصيدكم ${p.credits}` : "");
+    toast(p.mode === "bonus" ? "🎁 هذي لعبتكم المجانية الهدية (كل ٣ شهور)، استمتعوا!" : p.mode === "free" ? "🎁 هذي لعبتكم المجانية، استمتعوا!" : p.cost ? `🎟️ انخصمت ${p.cost === 2 ? "لعبتين" : "لعبة"} • باقي في رصيدكم ${p.credits}` : "");
     return;
   }
   prepare(cur);
@@ -154,7 +154,7 @@ async function prepare(cur){
       chip();
       return open(r.reason === "tour_full" ? "tourfull" : cur.kind === "tour" ? "credits-tour" : "credits");
     }
-    if(r.mode === "free" && me) me.free = false;
+    if((r.mode === "free" || r.mode === "bonus") && me){ me.free = false; me.bonus = false; }
     (r.qs || []).forEach(q => fjAddQ(q.id, q.d));
     cacheQs(r.qs || []);
     const f = {};
@@ -228,34 +228,51 @@ function inviteHTML(){
 function codeHTML(){
   return `<form class="fjp-code" data-fjp="redeem"><input id="fjpcode" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="FJ-XXXX-XXXX" aria-label="كود التفعيل"><button class="fjp-gold" type="submit">فعّل</button></form><p class="fjp-msg" id="fjpmsg" role="status"></p>`;
 }
+/* in-app browsers (Instagram, Snapchat, TikTok, Facebook...): Google refuses to sign in there, so send people to Safari / Chrome */
+function inApp(){ const u = navigator.userAgent || ""; return /Instagram|FBAN|FBAV|FB_IAB|Snapchat|musical_ly|BytedanceWebview|TikTok|Line\/|LinkedInApp|Twitter/i.test(u); }
+function googleBtn(){
+  if(!inApp()) return `<button class="fjp-google" data-fjp="google">${G_ICON}<span>ادخل بحساب Google</span></button>`;
+  const android = /Android/i.test(navigator.userAgent), url = location.href.split("#")[0];
+  const chrome = "intent://" + url.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;end";
+  return `<div class="fjp-inapp"><b>⚠️ افتحوا فنجان في ${android ? "Chrome" : "Safari"}</b>
+    <small>Google ما يسمح بتسجيل الدخول من داخل هذا التطبيق. ${android ? "اضغطوا الزر:" : "اضغطوا ⋯ أو ↗ فوق واختاروا «فتح في Safari»، أو انسخوا الرابط:"}</small>
+    ${android ? `<a class="fjp-google" href="${e_(chrome)}">🌐<span>افتح في Chrome</span></a>` : ""}
+    <button class="fjp-gold" data-fjp="copylink">📋 انسخ رابط فنجان</button><p class="fjp-msg" id="fjpmsg" role="status"></p></div>`;
+}
+/* when the next free game (every 3 months) is ready */
+function nextHTML(){
+  if(!me || me.free || !me.bonus_next) return "";
+  const d = Math.max(1, Math.ceil((new Date(me.bonus_next) - Date.now()) / 864e5));
+  return `<div><b>⏳ ${d}</b><small>${d === 1 ? "يوم" : d === 2 ? "يومين" : d <= 10 ? "أيام" : "يوم"} على لعبتك المجانية الجاية</small></div>`;
+}
 function body(st){
   const n = me ? me.credits : 0;
   switch(st){
     case "loading": return `<div class="fjp-spin" aria-hidden="true"></div><p>لحظة… نجهّز أسئلتكم</p>`;
     case "neterr": return `<h3>ما قدرنا نتصل 😕</h3><p>تأكدوا من الإنترنت وجربوا مرة ثانية.</p><button class="fjp-gold" data-fjp="close">تمام</button>`;
-    case "login": return `<h3>سجّل دخولك عشان تبدأ</h3><p>🎁 أول لعبة <b>مجانية</b> لكل حساب.</p>
-      <button class="fjp-google" data-fjp="google">${G_ICON}<span>ادخل بحساب Google</span></button>
+    case "login": return `<h3>سجّل دخولك عشان تبدأ</h3><p>🎁 أول لعبة <b>مجانية</b> لكل حساب، وبعدها <b>لعبة مجانية كل ٣ شهور</b>.</p>
+      ${googleBtn()}<small class="fjp-note">ضغطة وحدة بس، وفنجان يتذكركم على هذا الجهاز.</small>
       <small class="fjp-note">نستخدم حسابك بس عشان نحفظ رصيدك والأسئلة اللي لعبتوها. <a href="privacy.html" style="color:#ffe7b0">سياسة الخصوصية</a> • <a href="terms.html" style="color:#ffe7b0">الشروط</a></small>
       <button class="fjp-try" data-fjp="try">🎮 أو جرّبوا لعبة جاهزة الحين بدون تسجيل</button>`;
     case "trialdone": return `<div class="fjp-big">🎉</div><h3>عجبتكم التجربة؟</h3><p>سجّلوا دخولكم وخذوا <b>لعبة فئات كاملة مجانية</b> تختارون فئاتها بنفسكم من أكثر من ١٥٠ فئة، و<b>لعبة حروف مجانية</b> بعد.</p>
-      <button class="fjp-google" data-fjp="google">${G_ICON}<span>ادخل بحساب Google</span></button>
+      ${googleBtn()}
       <button class="fjp-link" data-fjp="close">لاحقاً</button>`;
     case "letters": return `<h3>لعبة الحروف 🔤</h3><p>سجّل دخولك وخذ <b>أول لعبة حروف مجانية</b>، وبعدها كل لعبة من رصيدك.</p>
-      <button class="fjp-google" data-fjp="google">${G_ICON}<span>ادخل بحساب Google</span></button>
+      ${googleBtn()}
       <button class="fjp-try" data-fjp="try">🎮 أو جرّبوا لعبة الفئات التجريبية بدون تسجيل</button>`;
     case "credits": case "credits-tour": case "credits-letters": return `<h3>${st === "credits-tour" ? "البطولة تحتاج لعبتين من رصيدكم" : st === "credits-letters" ? "لعبة الحروف المجانية انلعبت 🔤" : "خلصت لعباتكم 🎟️"}</h3>
       <p>${st === "credits-tour" ? "البطولة كاملة بكل مبارياتها تنحسب لعبتين بس." : st === "credits-letters" ? "الرصيد واحد لكل الألعاب: لعبة الحروف بلعبة من رصيدكم." : "اللعبة المجانية انلعبت، وكل لعبة جديدة تحتاج رصيد."} رصيدكم الحين: <b>${n}</b></p>
       ${codeHTML()}${buyHTML()}<button class="fjp-link" data-fjp="close">رجوع</button>`;
     case "gift": return `<div class="fjp-big">🎁</div><h3>وصلتك هدية من فنجان!</h3>
       <p>سجّل دخولك بحساب Google، والكود <b dir="ltr">${e_(lsGet(LSGIFT) || "")}</b> يتفعّل لك على طول.</p>
-      <button class="fjp-google" data-fjp="google">${G_ICON}<span>ادخل بحساب Google</span></button>
+      ${googleBtn()}
       <small class="fjp-note"><a href="privacy.html" style="color:#ffe7b0">سياسة الخصوصية</a> • <a href="terms.html" style="color:#ffe7b0">الشروط</a></small>`;
     case "tourfull": return `<h3>البطولة خلصت مبارياتها</h3><p>ابدأوا بطولة جديدة من شاشة البطولة.</p><button class="fjp-gold" data-fjp="close">تمام</button>`;
     case "resume": return `<h3>أهلاً ${e_((me && me.email || "").split("@")[0])} 👋</h3>
       <p>${me && me.free ? "🎁 عندكم لعبة مجانية جاهزة." : `رصيدكم: <b>${n}</b>`}</p>
       <p class="fjp-msg" id="fjpmsg" role="status"></p><button class="fjp-gold" data-fjp="go">ابدأ اللعب ▶</button><button class="fjp-link" data-fjp="close">لاحقاً</button>`;
     case "account": return `<h3>حسابي</h3><p class="fjp-mail" dir="ltr">${e_(me.email || "")}</p>
-      <div class="fjp-bal"><div><b>${n}</b><small>لعبات في رصيدك</small></div>${me.free ? `<div><b>🎁</b><small>لعبة فئات مجانية</small></div>` : ""}${me.lfree ? `<div><b>🔤</b><small>لعبة حروف مجانية</small></div>` : ""}</div>
+      <div class="fjp-bal"><div><b>${n}</b><small>لعبات في رصيدك</small></div>${me.free ? `<div><b>🎁</b><small>لعبة فئات مجانية</small></div>` : ""}${nextHTML()}${me.lfree ? `<div><b>🔤</b><small>لعبة حروف مجانية</small></div>` : ""}</div>
       <p class="fjp-sub">عندك كود؟ اكتبه هنا:</p>${codeHTML()}${inviteHTML()}${buyHTML()}
       <div class="fjp-row">${me.admin ? `<a class="fjp-link" href="admin.html">⚙️ صفحة المالك</a>` : ""}<button class="fjp-link" data-fjp="signout">تسجيل خروج</button><button class="fjp-link" data-fjp="close">إغلاق</button></div>`;
   }
@@ -297,10 +314,16 @@ async function onModal(ev){
     return;
   }
   if(a === "go"){ close(); try{ sessionStorage.removeItem(SSRES); }catch(e){} if(ui.pickCats.length === 6) startGame(); return; }
+  if(a === "copylink"){
+    const u = location.href.split("#")[0], m = $("fjpmsg");
+    try{ await navigator.clipboard.writeText(u); if(m) m.textContent = "✓ انسخ الرابط، الصقوه في Safari أو Chrome"; }
+    catch(e){ prompt("انسخ الرابط:", u); }
+    return;
+  }
   if(a === "google"){
     try{
       await loadSB();
-      await sb.auth.signInWithOAuth({provider: "google", options: {redirectTo: location.origin + location.pathname, queryParams: {prompt: "select_account"}}});
+      await sb.auth.signInWithOAuth({provider: "google", options: {redirectTo: location.origin + location.pathname}});
     }catch(e){ open("neterr"); }
     return;
   }
@@ -450,6 +473,7 @@ css.textContent = `
 .fjp-bal b{font:700 30px var(--display,inherit);color:#ffd877}.fjp-bal small{font-size:12.5px}
 .fjp-sub{margin:8px 0 4px!important;font-weight:700}
 .fjp-row{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:6px}
+.fjp-inapp{display:flex;flex-direction:column;gap:8px;background:rgba(255,216,119,.12);border:1.5px dashed #ffd877;border-radius:14px;padding:10px 12px;margin:6px 0}.fjp-inapp b{color:#ffd877}.fjp-inapp a.fjp-google{text-decoration:none}.fjp-inapp .fjp-msg:empty{display:none}
 .fjp-spin{width:46px;height:46px;margin:6px auto 4px;border-radius:50%;border:5px solid rgba(255,216,119,.25);border-top-color:#ffd877;animation:fjpspin .8s linear infinite}
 @keyframes fjpspin{to{transform:rotate(1turn)}}
 #fjptoast{position:fixed;z-index:210;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translate(-50%,30px);opacity:0;pointer-events:none;
