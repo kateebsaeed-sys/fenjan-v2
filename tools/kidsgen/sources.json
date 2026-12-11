@@ -1,0 +1,112 @@
+{
+  "_note": "كل ما يحمّله fetch_av.py batch و fetch_open_media.py web --batch. عدّل وأضف كما تحب. audio=true يحفظ صوتًا فقط (mp3). max_min = أطول مدة بالدقائق.",
+  "searches": [
+    {
+      "q": "أناشيد أطفال إسلامية عربية بدون موسيقى",
+      "max": 10,
+      "audio": true
+    },
+    {
+      "q": "أناشيد تعليمية للأطفال باللغة العربية",
+      "max": 10,
+      "audio": true
+    },
+    {
+      "q": "نشيد الحروف العربية للأطفال",
+      "max": 6,
+      "audio": false
+    },
+    {
+      "q": "أنشودة الأرقام للأطفال بالعربي",
+      "max": 5,
+      "audio": false
+    },
+    {
+      "q": "سورة الفاتحة للأطفال مكررة",
+      "max": 3,
+      "audio": true
+    },
+    {
+      "q": "جزء عم للأطفال مكرر للحفظ",
+      "max": 5,
+      "audio": true
+    },
+    {
+      "q": "قصص الأنبياء للأطفال",
+      "max": 6,
+      "audio": false,
+      "max_min": 15
+    },
+    {
+      "q": "تعليم الوضوء للأطفال",
+      "max": 3,
+      "audio": false
+    },
+    {
+      "q": "أناشيد عمانية للأطفال",
+      "max": 6,
+      "audio": true
+    },
+    {
+      "q": "English alphabet song for kids",
+      "max": 4,
+      "audio": false
+    },
+    {
+      "q": "science experiments for kids",
+      "max": 4,
+      "audio": false
+    }
+  ],
+  "urls": [],
+  "channels": [],
+  "image_searches": [
+    {
+      "q": "قصة مصورة للأطفال الأرنب والسلحفاة",
+      "max": 10,
+      "topic": "stories_web"
+    },
+    {
+      "q": "قلعة نزوى",
+      "max": 6,
+      "topic": "oman_places"
+    },
+    {
+      "q": "رأس الجنز السلاحف",
+      "max": 6,
+      "topic": "oman_places"
+    },
+    {
+      "q": "المها العربي عمان",
+      "max": 6,
+      "topic": "oman_animals"
+    },
+    {
+      "q": "جامع السلطان قابوس الأكبر",
+      "max": 6,
+      "topic": "oman_places"
+    },
+    {
+      "q": "planets solar system for kids illustration",
+      "max": 8,
+      "topic": "space"
+    }
+  ],
+  "_examples": {
+    "urls": [
+      {
+        "url": "https://www.youtube.com/playlist?list=XXXX",
+        "name": "اسم القناة",
+        "audio": true
+      }
+    ],
+    "channels": [
+      {
+        "name": "اسم القناة",
+        "url": "https://www.youtube.com/@channel/videos",
+        "audio": false,
+        "max": 10
+      }
+    ]
+  }
+}

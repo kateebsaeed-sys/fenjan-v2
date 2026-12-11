@@ -18,7 +18,8 @@ function cards(){
     {k:"let", at:'data-act="lettersmenu"', img:"fj/logo-letters-s.webp", alt:"لعبة الحروف", d:"لوحة ٢٥ حرف: جاوب، خذ الخلية، وكمّل طريقك", badge: lfree ? "🎁 أول لعبة مجاناً" : "سرعة وذكاء"},
     {k:"cat", at:'data-fj="sections"', img:"fj/logo-cats-s.webp", alt:"لعبة الفئات", d:`${n ? "+" + AR(n) + " فئة" : "فئات كثيرة"}، ٣٦ سؤال، و٣ وسائل مساعدة`, badge:"الأكثر لعباً"},
     {k:"tour", at:'data-fj="tour"', art:"fj/tour/trophy.webp", t:"البطولة", d:"من ٣ إلى ٨ فرق، خروج المغلوب، والبطل ياخذ الكأس", badge:"🏆 تحدي كبير"},
-    {k:"prv", at:'data-fj="priv"', art:"fj/g/private.webp", t:"برايفت", d:"أسئلتكم الخاصة عن عائلتكم وربعكم، للأعراس والجمعات", badge:"🔒 بالكود"}
+    {k:"prv", at:'data-fj="priv"', art:"fj/g/private.webp", t:"برايفت", d:"أسئلتكم الخاصة عن عائلتكم وربعكم، للأعراس والجمعات", badge:"🔒 بالكود"},
+    {k:"kids", tag:"a", at:'href="kids/"', art:"kids/img/logo-kids.webp", t:"فنجان الأطفال", d:"ألعاب وقصص وقرآن ومدينة كاملة للأطفال من ٣ إلى ١٢ سنة", badge:"🧒 مجاني دائماً"}
   ];
 }
 function card(c, i){

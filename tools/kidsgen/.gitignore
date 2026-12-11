@@ -1,0 +1,6 @@
+kids_images_state.json
+kids_images.log
+kids_images.lock
+screens/
+__pycache__/
+debug_sw*

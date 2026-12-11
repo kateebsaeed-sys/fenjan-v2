@@ -247,7 +247,8 @@ def wait_done(page, timeout, want_image, before):
                 return True, txt, resp
         if not busy and txt and LIMITED.search(txt[-600:]):
             return False, txt, resp
-        if not busy and want_image and txt and txt == last_txt:
+        # a short UI word like "Edit" under a picture that is still drawing is not a text-only answer
+        if not busy and want_image and txt and len(txt.strip()) > 25 and txt == last_txt:
             stable += 1
             if stable >= 8:          # finished with text only (refusal, question, error)
                 return False, txt, resp
