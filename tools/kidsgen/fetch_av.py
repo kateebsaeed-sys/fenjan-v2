@@ -306,6 +306,8 @@ def collect_embeds(sources_file, per_query_default=12):
                     continue
                 if e["id"] in av["items"]:
                     got += 1; continue
+                if e["id"] in av.get("excluded", []):   # removed by review: never add again
+                    continue
                 if e.get("duration") and e["duration"] > (max_min or MAX_MIN) * 60:
                     continue
                 if BLOCK_WORDS.search(e.get("title") or ""):
