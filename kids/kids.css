@@ -316,6 +316,11 @@ canvas.pad{width:100%;background:#fff;border-radius:var(--r);box-shadow:var(--sh
 .wst{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;padding-bottom:8px}
 .wst img,.wst .fb{width:100%;aspect-ratio:1;object-fit:cover;background:#f6eedf}.wst b{padding:6px 8px 0}.wst small{color:var(--muted)}
 .mgroup{color:var(--maroon);margin:18px 4px 8px}
+.mtabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:4px 0 14px}
+.mtabs button{background:#fff;border:3px solid var(--line);border-radius:16px;padding:8px 14px;font-weight:700}
+.mtabs button.on{background:var(--red);border-color:#b9161d;color:#fff}.mtabs small{opacity:.75}
+.yt{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000;box-shadow:var(--sh)}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .player{text-align:center}.player video,.player img{width:100%;max-height:60vh;border-radius:var(--r);background:#000}.player audio{width:100%;margin:12px 0}
 
 /* tree */

@@ -926,16 +926,36 @@ E.worldStories = function (area, act, done) {
 E.media = function (area, act, done) {
   const M = window.FK_MEDIA || {}; const list = (M.videos || []).concat(M.songs || []);
   if (!C.S.videos) { area.innerHTML = `<p class="empty">أوقف ولي الأمر الفيديوهات من قسم الوالدين.</p>`; return; }
-  if (!list.length) { area.innerHTML = `<div class="empty">${guide("talk", "fn")}<p>لا توجد أناشيد أو فيديوهات محمّلة بعد.</p><p class="hint">لولي الأمر: شغّل <code>tools/kidsgen/fetch_av.bat</code> لتحميل أناشيد وفيديوهات مرخصة.</p></div>`; return; }
-  const kindOf = m => m.kind || (m.type === "audio" ? "song" : "video");
-  const GROUPS = [["story", "📚 قصص مصورة"], ["song", "🎵 أناشيد"], ["quran", "📖 تلاوات"], ["video", "🎬 فيديوهات تعليمية"]];
-  area.innerHTML = GROUPS.map(([g, t]) => { const items = list.map((m, k) => [m, k]).filter(([m]) => kindOf(m) === g); return items.length ? `<h3 class="mgroup">${t}</h3><div class="wlist">${items.map(([m, k]) => `<button class="wst" data-k="${k}"><img src="${esc(m.thumb || "")}" data-fb="${m.type === "audio" ? "🎵" : "🎬"}" alt=""><b>${esc(m.title)}</b><small>${m.dur ? Math.round(m.dur / 60) + " د" : ""}</small></button>`).join("")}</div>` : ""; }).join("");
-  area.onclick = e => { const b = e.target.closest("[data-k]"); if (!b) return; const m = list[+b.dataset.k];
-    area.innerHTML = `<div class="player">${m.type === "audio" ? `<img src="${esc(m.thumb || "")}" data-fb="🎵" alt=""><audio src="${esc(m.file)}" controls autoplay></audio>` : `<video src="${esc(m.file)}" poster="${esc(m.thumb || "")}" controls autoplay playsinline></video>`}
-      <h3>${esc(m.title)}</h3><p class="credit">${esc(m.credit || "")}</p><button class="btn" data-a="list">⬅ القائمة</button></div>`;
-    const el = area.querySelector("audio,video"); C.onCleanup(() => el && el.pause());
-    el.onended = () => done(2, "استمتعت بالمشاهدة!");
-    area.querySelector("[data-a=list]").onclick = () => E.media(area, act, done); };
+  if (!list.length) { area.innerHTML = `<div class="empty">${guide("talk", "fn")}<p>لا توجد أناشيد أو فيديوهات بعد.</p></div>`; return; }
+  const kindOf = m => m.kind === "video" ? "edu" : (m.kind || (m.type === "audio" ? "song" : "edu"));
+  const GROUPS = [["story", "📚 قصص مصورة"], ["song", "🎵 أناشيد"], ["quran", "📖 تلاوات"], ["edu", "🎬 فيديوهات تعليمية"]];
+  let cur = localStorage.getItem("fk_mgroup") || "story", shown = 24;
+  function draw() {
+    const items = list.map((m, k) => [m, k]).filter(([m]) => kindOf(m) === cur);
+    area.innerHTML = `<div class="mtabs">${GROUPS.map(([g, t]) => { const n = list.filter(m => kindOf(m) === g).length;
+        return n ? `<button class="${g === cur ? "on" : ""}" data-g="${g}">${t} <small>${n}</small></button>` : ""; }).join("")}</div>
+      <div class="wlist">${items.slice(0, shown).map(([m, k]) => `<button class="wst" data-k="${k}"><img src="${esc(m.thumb || "")}" data-fb="${m.type === "audio" ? "🎵" : "🎬"}" alt="" loading="lazy"><b>${esc(m.title)}</b><small>${m.dur ? Math.max(1, Math.round(m.dur / 60)) + " د" : ""}${m.channel ? " • " + esc(m.channel) : ""}</small></button>`).join("")}</div>
+      ${items.length > shown ? `<div class="row"><button class="btn" data-more="1">عرض المزيد (${items.length - shown})</button></div>` : ""}`;
+  }
+  function play(m) {
+    const body = m.type === "embed"
+      ? `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(m.yt)}?rel=0&modestbranding=1&playsinline=1&autoplay=1&hl=ar" title="${esc(m.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`
+      : m.type === "audio" ? `<img src="${esc(m.thumb || "")}" data-fb="🎵" alt=""><audio src="${esc(m.file)}" controls autoplay></audio>`
+      : `<video src="${esc(m.file)}" poster="${esc(m.thumb || "")}" controls autoplay playsinline></video>`;
+    area.innerHTML = `<div class="player">${body}<h3>${esc(m.title)}</h3><p class="credit">${esc(m.credit || "")}</p>
+      <div class="row"><button class="btn" data-a="list">⬅ القائمة</button>${m.type === "embed" ? `<button class="btn pri" data-a="done">⭐ شاهدته</button>` : ""}</div></div>`;
+    const el = area.querySelector("audio,video"); if (el) { C.onCleanup(() => el.pause()); el.onended = () => done(2, "استمتعت!"); }
+  }
+  area.onclick = e => {
+    const g = e.target.closest("[data-g]"); if (g) { cur = g.dataset.g; shown = 24; localStorage.setItem("fk_mgroup", cur); return draw(); }
+    if (e.target.closest("[data-more]")) { shown += 24; return draw(); }
+    const a = e.target.closest("[data-a]");
+    if (a && a.dataset.a === "list") return draw();
+    if (a && a.dataset.a === "done") return done(2, "استمتعت بالمشاهدة!");
+    const b = e.target.closest("[data-k]"); if (b) { sfx("pop"); play(list[+b.dataset.k]); }
+  };
+  if (!list.some(m => kindOf(m) === cur)) cur = kindOf(list[0]);
+  draw();
 };
 
 window.FKE = E;
