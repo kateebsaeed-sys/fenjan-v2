@@ -539,3 +539,7 @@ button{touch-action:manipulation}
 /* انتقال الشاشات: تلاشي بسيط بالشفافية بس (بدون transform عشان ما يخرّب الأشرطة الثابتة والكيبورد) */
 .tkin{animation:tkIn .22s ease-out both}
 @keyframes tkIn{from{opacity:0}}
+/* خدعة فنجان في الكشف + ملاحظة الكتابة لين آخر ثانية */
+.fk.fjdc{background:#f3e7ff;border-color:#e0c8ff;box-shadow:0 5px 0 #9b6fc9}
+.fk.fjdc .ftag{background:#3b0d2a}
+.dock .autonote{display:block;text-align:center;font-size:12.5px;color:#7a5a2a;margin-top:-4px}
