@@ -21,25 +21,30 @@ const plus = n => `<span dir="ltr" class="plus">+${arNum(n)}</span>`;
 
 /* ---------- الأسئلة ---------- */
 const CATS = window.TK_CATS || [];
-const Q = {}; CATS.forEach(c => c.qs.forEach((x, i) => { const id = c.id + "-" + i; Q[id] = {id, cat:c.id, q:x[0], a:x[1], alt:x[2] || [], img:x[3] || "", exp:x[4] || ""}; }));
+const Q = {}; CATS.forEach(c => c.qs.forEach((x, i) => { const id = c.id + "-" + i; Q[id] = {id, cat:c.id, q:x[0], a:x[1], alt:x[2] || [], img:x[3] || "", exp:x[4] || "", dec:x[5] || []}; }));
 const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
 function norm(s){
   return String(s || "").toLowerCase()
     .replace(/[ً-ٰٟـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
     .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
-    .replace(/[^\p{L}\p{N}]+/gu, " ").trim().split(" ").filter(Boolean).map(w => w.length > 3 ? w.replace(/^(ال|وال)/, "") : w).join(" ");
+    .replace(/[^\p{L}\p{N}.\-]+/gu, " ").replace(/[.\-](?!\d)/g, " ")
+    .trim().split(" ").filter(Boolean).map(w => w.length > 3 ? w.replace(/^(ال|وال)/, "") : w).join(" ");
 }
+// الجواب الصح ثابت: الجواب المزيّف ينرفض بس لو هو نفس الجواب (أو وحدة من طرق كتابته) بالضبط.
+// «سورة التوبة» تنقبل كجواب مزيّف حتى لو الجواب «التوبة».
 function isRight(text, q){
   const n = norm(text); if(!n) return false;
-  return [q.a, ...q.alt].map(norm).some(x => x && (x === n || (x.length >= 4 && n.includes(x)) || (n.length >= 4 && x.includes(n) && n.length >= x.length * 0.6)));
+  return [q.a, ...q.alt].some(x => norm(x) === n);
 }
 // نوع الجواب يطلع تحت السؤال (اسم ثنائي، رقم، سنة، كلمتين…) بدل الفراغات
 const PERSON = new Set(window.TK_PERSON || []);
 function kindHint(qid){
   const q = Q[qid], a = String(q.a).trim(), w = a.split(/\s+/).length;
-  if(/^[\d٠-٩][\d٠-٩.,\s-]*$/.test(a)){
+  if(/^[A-Za-z]+\d+$/.test(a)) return "🔤 الجواب حروف وأرقام بالإنجليزي";
+  if(/^-?[\d٠-٩]/.test(a)){
     if(/^\d{4}$/.test(a) && /سنة/.test(q.q)) return "📅 الجواب سنة";
-    if(/-/.test(a)) return "🔢 الجواب نتيجة بالأرقام";
+    if(/\d-\d/.test(a)) return "🔢 الجواب نتيجة بالأرقام";
+    if(/^-/.test(a)) return "🔢 الجواب رقم (تحت الصفر)";
     return "🔢 الجواب رقم";
   }
   if(/^[A-Za-z]$/.test(a)) return "🔤 الجواب حرف إنجليزي";
@@ -346,7 +351,7 @@ if(!S.me || !S.me.pid){ S.me = {pid: rid(10), n: "", a: avRandom()}; saveMe(); }
 /* ---------- التلفاز: الحكم ---------- */
 // في وضع التجربة المحلي كل تبويب له مفتاحه، عشان تبويبات اللاعبين ما تحسب نفسها المضيف
 const HOST_KEY = LOCAL ? "tk-host-" + (sessionStorage.getItem("tkTab") || (sessionStorage.setItem("tkTab", Math.random().toString(36).slice(2)), sessionStorage.getItem("tkTab"))) : "tk-host";
-const PICK_S = 20, SCORE_S = 90, INTRO = 2200;      // النتائج والكشف بزر «المتابعة» (٩٠ ثانية احتياط لو المضيف غاب)
+const PICK_S = 20, SCORE_S = 90, INTRO = 2200, GRACE = 1300;      // النتائج والكشف بزر «المتابعة» (٩٠ ثانية احتياط لو المضيف غاب)
 // مراحل الكشف (مثل «كلك»): 1 الأجوبة، 2 مين اختار كل جواب، 3 مين كتبه، 4 الجواب الصح
 const REVEAL_AT = [0], REVEAL_END = 90000;      // الكشف كله مرة وحدة مثل «كلك»
 function freshGame(code, keep){
@@ -544,22 +549,30 @@ function startWrite(catId){
   setPhase(g, "write", g.wt * 1000 + INTRO);      // صفحة «الجولة N» لحالها أول، وبعدها السؤال بوقته كامل
   push();
 }
+// الأجوبة المزيّفة: اللي انرسلت بزر «أجب» (sent)، ومعها لين نهاية الوقت اللي انكتب وما انرسل (مسودة d تنحفظ وهو يكتب)
 function fakesNow(){
-  const g = S.g, q = Q[S.sec.qid], out = {}, bad = {};
+  const g = S.g, q = Q[S.sec.qid], out = {}, sent = {}, bad = {};
   for(const id of active(g)){
-    const p = pdoc(id);
-    if(p && p.fk === g.key && p.f && String(p.f).trim()){
-      const t = String(p.f).trim().slice(0, 60);
-      if(isRight(t, q)) bad[id] = t; else out[id] = t;
-    }
+    const p = pdoc(id); if(!p) continue;
+    const f = p.fk === g.key && p.f && String(p.f).trim(), d = p.dk === g.key && p.d && String(p.d).trim();
+    const t = (f || d || "").slice(0, 60); if(!t) continue;
+    if(isRight(t, q)){ if(f) bad[id] = t; continue; }
+    out[id] = t; if(f) sent[id] = t;
   }
-  return {out, bad};
+  return {out, sent, bad};
+}
+// أجوبة فنجان المزيّفة: جوابين لو اللاعبين ٤ أو أقل، وجواب واحد لو أكثر (وما تتكرر مع جواب لاعب)
+function decoys(q, taken){
+  const n = active(S.g).length <= 4 ? 2 : 1;
+  return shuffle(q.dec || []).filter(t => { const k = norm(t); if(!k || taken.has(k) || isRight(t, q)) return false; taken.add(k); return true; }).slice(0, n);
 }
 function startVote(){
   const g = S.g, q = Q[S.sec.qid], {out} = fakesNow();
   const groups = new Map();
   for(const [id, t] of Object.entries(out)){ const k = norm(t); if(!groups.has(k)) groups.set(k, {t, by:[]}); groups.get(k).by.push(id); }
-  const items = shuffle([...groups.values(), {t:q.a, by:[], tr:1}]);
+  const taken = new Set([...groups.keys(), norm(q.a)]);
+  const fj = decoys(q, taken).map(t => ({t, by:[], dc:1}));
+  const items = shuffle([...groups.values(), ...fj, {t:q.a, by:[], tr:1}]);
   S.sec.items = items;
   g.opts = items.map(x => x.t);
   S.vot = [];
@@ -592,13 +605,14 @@ function startReveal(){
   let leg = null;
   for(const it of items){
     if(it.tr){ it.vs.forEach(id => st(id).c++); continue; }
+    if(it.dc){ it.vs.forEach(id => st(id).t++); continue; }      // انخدع بجواب فنجان: بدون نقاط لأحد
     const vic = it.vs.filter(v => !it.by.includes(v));
     it.vs.forEach(v => { if(it.by.includes(v)) st(v).o++; else st(v).t++; });
     it.by.forEach(a => { const s0 = st(a); s0.f += vic.length; if(vic.length && (!s0.best || vic.length > s0.best.n)) s0.best = {t:it.t, n:vic.length}; });
     const others = active(g).filter(id => !it.by.includes(id));
     if(vic.length >= 2 && vic.length === others.length) leg = it.by;
   }
-  g.rv = {items: items.map(x => ({t:x.t, by:x.by, vs:x.vs, tr:x.tr ? 1 : 0})), at: active(g), leg};      // نفس ترتيب التصويت
+  g.rv = {items: items.map(x => ({t:x.t, by:x.by, vs:x.vs, tr:x.tr ? 1 : 0, dc:x.dc ? 1 : 0})), at: active(g), leg};      // نفس ترتيب التصويت
   g.a = truth.t;
   setPhase(g, "reveal", 0);
   g.rv.t0 = g.t0;
@@ -627,10 +641,11 @@ function hostTick(){
     if(left <= 0 || !p || (p.w && now - g.t0 > 4000)) return startWrite(g.ch[Math.floor(Math.random() * g.ch.length)]);
   }
   else if(g.ph === "write"){
-    const {out, bad} = fakesNow(), sub = Object.keys(out).sort();
+    const {sent, bad} = fakesNow(), sub = Object.keys(sent).sort();
     if(sub.join() !== (S.sub || []).join()){ S.sub = sub; render(); }
     if(JSON.stringify(bad) !== JSON.stringify(g.bad || {})){ g.bad = bad; push(); }
-    if(left <= 0 || doneAll(ids, id => out[id])) return startVote();
+    // بعد نهاية الوقت ننتظر شوي (GRACE) عشان آخر حروف كتبها اللاعب في آخر ثانية توصل
+    if(left <= -GRACE || doneAll(ids, id => sent[id])) return startVote();
   }
   else if(g.ph === "vote"){
     const items = S.sec.items || [];
@@ -759,6 +774,23 @@ async function playSend(field, val){
   if(field === "c" && S.pickedKey === d.ck) S.pickedKey = "";
   S.err = "ما وصل، تأكد من النت واضغط مرة ثانية"; render();
 }
+/* المسودة: اللي يكتبه اللاعب ينحفظ وهو يكتب (حقل d)، فلو خلص الوقت قبل ما يضغط «أجب» ينحسب جوابه.
+   آخر ٤ ثواني ينرسل مع كل حرف بدون انتظار، وقبلها كل ٤٠٠ms عشان ما نكثر الكتابات. */
+let draftT = null;
+function draftSoon(){
+  const g = S.g; if(!g || g.ph !== "write" || S.sentKey === g.key) return;
+  clearTimeout(draftT);
+  if(leftMs() < 4000) return draftFlush();
+  draftT = setTimeout(draftFlush, 400);
+}
+function draftFlush(){
+  clearTimeout(draftT); draftT = null;
+  const g = S.g; if(!g || g.ph !== "write" || !S.code || !(g.pl || {})[S.me.pid]) return;
+  const t = String(S.draft || "").trim().slice(0, 60);
+  if(S.sentKey === g.key || t === (S.draftSent || "")) return;
+  S.draftSent = t;
+  DB.setPlayer(S.code, S.me.pid, {d: t, dk: g.key}).catch(() => { if(S.draftSent === t) S.draftSent = ""; });
+}
 function adminCmd(cmd, arg){
   if(!S.g || S.g.adm !== S.me.pid) return;
   if(cmd === "skip" && S.g.ph !== "score" && S.g.ph !== "reveal") return;
@@ -798,7 +830,7 @@ function totalMs(){ const g = S.g; return g.ph === "reveal" ? REVEAL_END : g.ph 
 function tickTimers(){
   if(!S.g) return;
   if(S.g.ph === "reveal"){ const st = revStep(); if(st !== S.shownStep){ S.shownStep = st; render(); return; } }
-  if(S.g.ph === "write"){ const ii = inIntro(); if(ii !== S.wasIntro){ S.wasIntro = ii; render(); return; } }
+  if(S.g.ph === "write"){ const ii = inIntro(); if(ii !== S.wasIntro){ S.wasIntro = ii; render(); return; } if(S.role === "play" && leftMs() < 1500 && S.draft) draftFlush(); }
   const l = leftMs(), t = totalMs(), s = Math.ceil(l / 1000);
   const timed = ["pick","write","vote"].includes(S.g.ph);
   // نكتب بس اللي تغيّر: كل كتابة في الصفحة تكلّف الجوال إعادة حساب ورسم
@@ -1006,8 +1038,8 @@ function revealView(tv){
   const ban = `<div class="truthban ${tv ? "big" : ""}"><small>الإجابة هي</small><b>${esc(truth.t)}</b>${picHTML(g.q.img)}
       <div class="tvoters">${truth.vs.map((id, j) => voterAv(id, j, false)).join("")}</div>${truth.vs.length ? `<span class="tpts">${plus(2)}</span>` : ""}${g.q.e ? `<p class="texp">💡 ${esc(g.q.e)}</p>` : ""}</div>`;
   const list = `<div class="fakes ${tv ? "big" : ""}">${fakes.map((it, k) => {
-      const self = it.vs.filter(v => it.by.includes(v)), gain = it.vs.length - self.length;
-      return `<div class="fk" style="--k:${k}"><span class="ftag">${it.by.map(nm).join(" و ")}</span><div class="ft">${esc(it.t)}</div>
+      const self = it.vs.filter(v => it.by.includes(v)), gain = it.dc ? 0 : it.vs.length - self.length;
+      return `<div class="fk ${it.dc ? "fjdc" : ""}" style="--k:${k}"><span class="ftag">${it.dc ? "☕ خدعة فنجان" : it.by.map(nm).join(" و ")}</span><div class="ft">${esc(it.t)}</div>
         ${gain ? `<span class="fpts">${plus(gain)}</span>` : ""}<div class="fvs">${it.vs.map((id, j) => voterAv(id, j, self.includes(id))).join("")}</div></div>`; }).join("")}</div>`;
   const lateRow = late.length ? `<div class="late"><span>⏰ ما لحقوا يصوّتون:</span>${late.map(id => `<span class="vav">${avHTML(g.pl[id].a)}<i>${nm(id)}</i></span>`).join("")}</div>` : "";
   const legb = rv.leg ? `<div class="legend"><span>👑</span>${rv.leg.map(id => g.pl[id] ? avHTML(g.pl[id].a, "huge") : "").join("")}<b>خدعة أسطورية!</b><small>${rv.leg.map(nm).join(" و ")} خدع الجميع</small></div>` : "";
@@ -1018,13 +1050,16 @@ function quip(){
   const g = S.g, rv = g.rv, nm = id => esc((g.pl[id] || {}).n || "");
   const truth = rv.items.find(x => x.tr), voters = rv.items.flatMap(x => x.vs).length;
   const selfs = rv.items.filter(x => !x.tr).flatMap(x => x.vs.filter(v => x.by.includes(v)));
-  const top = rv.items.filter(x => !x.tr).map(x => ({x, n:x.vs.filter(v => !x.by.includes(v)).length})).sort((a, b) => b.n - a.n)[0];
+  const dc = rv.items.filter(x => x.dc).flatMap(x => x.vs);
+  const top = rv.items.filter(x => !x.tr && !x.dc).map(x => ({x, n:x.vs.filter(v => !x.by.includes(v)).length})).sort((a, b) => b.n - a.n)[0];
   let t, img = "fn/laugh";
   if(rv.leg) { t = `${rv.leg.map(nm).join(" و ")} خدع الكل! 👑 ما شاء الله عليه`; img = "fa/win"; }
   else if(selfs.length) t = `${nm(selfs[0])} صوّت لجوابه هو 🤦‍♂️😂`;
   else if(voters && !truth.vs.length) { t = "ولا واحد عرف الصح! 😂"; img = "fn/burnt"; }
   else if(voters && truth.vs.length === voters) { t = "ما انخدع أحد… الأجوبة مكشوفة يا جماعة 😏"; img = "fa/thinking"; }
   else if(top && top.n >= 3) t = `${arNum(top.n)} صدّقوا ${top.x.by.map(nm).join(" و ")}! 🎭`;
+  else if(dc.length >= 2) { t = `فنجان خدع ${arNum(dc.length)} منكم ☕😏`; img = "fn/laugh"; }
+  else if(dc.length === 1) t = `${nm(dc[0])} انخدع بخدعة فنجان ☕😏`;
   else return "";
   return `<div class="quip"><img src="fj/${img}.webp" alt=""><span>${t}</span></div>`;
 }
@@ -1125,11 +1160,12 @@ function phWrite(){
   const sent = (S.sentKey === g.key && S.sentText) || (p && p.fk === g.key && p.f) || "";
   const badNow = bad && sent && norm(bad) === norm(sent);
   const q = `<div class="pq" style="--cc:${catCol(g.cat)}">${catTag(g.cat)}${picHTML(g.q.img)}<div class="qt">${esc(g.q.t)}</div>${hintHTML(g.q.h)}</div>`;
-  if(sent && !badNow && !S.editing) return `<div class="phone withdock">${phTop()}${q}${whoRow()}
-    <div class="dock"><div class="sentbox">📨 انرسل جوابك: <b>${esc(sent)}</b></div><div class="waitbar">بانتظار باقي اللاعبين</div><button class="lnk" data-a="reedit">عدّل جوابي</button></div></div>`;
+  if(sent && !badNow) return `<div class="phone withdock">${phTop()}${q}${whoRow()}
+    <div class="dock"><div class="sentbox">📨 انرسل جوابك: <b>${esc(sent)}</b></div><div class="waitbar">بانتظار باقي اللاعبين</div></div></div>`;
   return `<div class="phone withdock">${roundBanner()}${phTop()}${q}${whoRow()}
     ${badNow ? `<p class="err bad">😄 جوابك طلع هو الصح! اكتب جواب مزيّف ثاني يخدعهم</p>` : S.err ? `<p class="err">${esc(S.err)}</p>` : ""}
-    <div class="dock"><input id="fk" class="fakein" maxlength="60" placeholder="اكتب إجابة تخدع بها باقي اللاعبين" value="${esc(S.draft)}" autocomplete="off">
+    <div class="dock"><input id="fk" class="fakein" maxlength="60" placeholder="اكتب إجابة تخدع بها باقي اللاعبين" value="${esc(S.draft)}" autocomplete="off" enterkeyhint="send">
+    <small class="autonote">✍️ اكتب لين آخر ثانية، اللي تكتبه ينحسب حتى لو ما ضغطت «أجب»</small>
     <button class="gbtn wide dark" data-a="sendf">أجب</button></div></div>`;
 }
 function phVote(){
@@ -1145,6 +1181,7 @@ function myResult(){
   const picked = items.find(x => x.vs.includes(id)), mine = items.find(x => x.by.includes(id));
   let h = "";
   if(picked && picked.tr) h += `<div class="res good">✅ صح! <b>${plus(2)}</b></div>`;
+  else if(picked && picked.dc) h += `<div class="res bad">☕ انخدعت بخدعة فنجان!</div>`;
   else if(picked && picked.by.includes(id)) h += `<div class="res bad">😂 اخترت جوابك أنت!</div>`;
   else if(picked) h += `<div class="res bad">😅 انخدعت بجواب ${picked.by.map(x => esc((g.pl[x] || {}).n)).join(" و ")}</div>`;
   else h += `<div class="res">ما صوّتت هالمرة</div>`;
@@ -1212,7 +1249,7 @@ function draw0(){
     if(w > 30 && Date.now() - S.holdAt < 2000){ S.holding = true; clearTimeout(S.holdT); S.holdT = setTimeout(render, Math.min(w, 2000)); return; }
   }
   S.holding = false;
-  if(g && g.ph === "write" && S.draftKey !== g.key){ S.draft = ""; S.draftKey = g.key; S.editing = false; }
+  if(g && g.ph === "write" && S.draftKey !== g.key){ S.draft = ""; S.draftKey = g.key; S.draftSent = ""; }
   if(g && S.admBusy && !S.admBusy.startsWith(g.key + "|")) S.admBusy = "";
   let html = S.role === "host" ? vHost() : S.role === "play" ? vPlay() : vHome();
   const k = S.role + "-" + (g ? g.key : "") + (S.edit ? "-e" : "") + (g && g.ph === "write" && inIntro() ? "-i" : "");
@@ -1279,11 +1316,10 @@ app.addEventListener("click", e => {
   if(a === "erand"){ S.edit = {n: (document.getElementById("nm") || {}).value ?? S.edit.n, ...avParse(avRandom())}; return render(); }
   if(a === "esave"){ S.edit.n = (document.getElementById("nm") || {}).value || ""; return playSave(); }
   if(a === "pc") return playSend("c", v);
-  if(a === "sendf"){ const t = ((document.getElementById("fk") || {}).value || "").trim(); if(!t) return; S.draft = t; S.editing = false; return playSend("f", t); }
-  if(a === "reedit"){ S.editing = true; S.draft = S.sentKey === S.g.key && S.sentText || (myP() || {}).f || ""; return render(); }
+  if(a === "sendf"){ const t = ((document.getElementById("fk") || {}).value || "").trim(); if(!t) return; S.draft = t; clearTimeout(draftT); return playSend("f", t); }
   if(a === "vote") return playSend("v", +v);
 });
-app.addEventListener("input", e => { if(e.target.id === "cq"){ S.cq = e.target.value; return render(); } if(e.target.id === "fk") S.draft = e.target.value; if(e.target.id === "nm" && S.edit) S.edit.n = e.target.value; if(e.target.id === "jc") S.joinCode = e.target.value.toUpperCase(); });
+app.addEventListener("input", e => { if(e.target.id === "cq"){ S.cq = e.target.value; return render(); } if(e.target.id === "fk"){ S.draft = e.target.value; draftSoon(); } if(e.target.id === "nm" && S.edit) S.edit.n = e.target.value; if(e.target.id === "jc") S.joinCode = e.target.value.toUpperCase(); });
 app.addEventListener("keydown", e => {
   if(e.key !== "Enter" || e.shiftKey) return;
   if(e.target.id === "jc"){ e.preventDefault(); S.joinCode = e.target.value; playJoin(S.joinCode); }
