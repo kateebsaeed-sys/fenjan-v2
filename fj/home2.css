@@ -154,3 +154,9 @@ html.fj-dark .hx-face{border-color:#c9a14a}
 .hx-go{white-space:nowrap;flex:none}
 /* the sticky top bar turns solid once the page scrolls, so the big logo never shows through it */
 html.fj-scrolled .pnav{background:rgba(74,13,22,.94);border-color:rgba(255,215,140,.35)}
+
+/* packages & prices, always visible on the home screen (12 Dec 2026) */
+.hx-buy{display:flex;align-items:center;gap:8px;margin:14px auto 0;padding:10px 20px;border-radius:999px;cursor:pointer;direction:rtl;
+  background:rgba(74,12,21,.82);color:#ffd877;border:2px solid var(--goldline,#e5b655);font:700 16px inherit;font-family:inherit}
+.hx-buy small{font-weight:400;opacity:.85;color:#ffe7b0}
+.hx-buy:active{transform:scale(.97)}

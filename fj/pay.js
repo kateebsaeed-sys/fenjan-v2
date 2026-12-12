@@ -6,9 +6,10 @@
      questions of recent games in localStorage "fj_pq" so a reload in the middle of a game still works.
    Categories that are not built-in (برايفت) are played from the page as before. Letters and الخدعة are untouched. */
 {
-const SB_URL = "https://mjvocaygevxjzwnyedii.supabase.co";
-const SB_KEY = "sb_publishable_cKks6wymjk90-y0BFQ41Og_GYP7q9GC";          // public "publishable" key, safe in the page
-const SB_JS = "fj/supabase.js?v=2.120.0";   // on this site, not a CDN: one less server to reach while signing in
+const FJSB = window.FJSB || {};               // set in the <head> of index.html, which may already have made the client
+const SB_URL = FJSB.url || "https://mjvocaygevxjzwnyedii.supabase.co";
+const SB_KEY = FJSB.key || "sb_publishable_cKks6wymjk90-y0BFQ41Og_GYP7q9GC";          // public "publishable" key, safe in the page
+const SB_JS = FJSB.js || "fj/supabase.js?v=2.120.0";   // on this site, not a CDN: one less server to reach while signing in
 /* prices (9 Dec 2026): one game = 1 OMR. Codes are sold by hand on WhatsApp until the Thawani gateway is live. */
 const BUY = {wa: "96876915234", mail: "fenjan.om@gmail.com", packs: [
   {n: "لعبة وحدة", g: 1, p: "1.000"},
@@ -40,15 +41,20 @@ function loadSB(){
   if(sb) return Promise.resolve(sb);
   if(sbP) return sbP;
   sbP = new Promise((res, rej) => {
-    const s = document.createElement("script"); s.src = SB_JS; s.async = true;
-    s.onload = () => {
-      try{ sb = window.supabase.createClient(SB_URL, SB_KEY, {auth: {flowType: "pkce", persistSession: true, autoRefreshToken: true, detectSessionInUrl: true}}); }
-      catch(e){ sbP = null; return rej(e); }
+    /* one client for the whole page: the <head> of index.html starts it early (and with it the Google code exchange) */
+    const ready = () => {
+      try{
+        sb = FJSB.client || window.supabase.createClient(SB_URL, SB_KEY, {auth: {flowType: "pkce", persistSession: true, autoRefreshToken: true, detectSessionInUrl: true}});
+        FJSB.client = sb;
+      }catch(e){ sbP = null; return rej(e); }
       sb.auth.onAuthStateChange((ev) => { if(ev === "SIGNED_OUT"){ me = null; chip(); } });
       res(sb);
     };
-    s.onerror = () => { sbP = null; rej(new Error("net")); };
-    document.head.appendChild(s);
+    if(window.supabase && window.supabase.createClient) return ready();
+    let s = document.getElementById("fjsbjs");
+    if(!s){ s = document.createElement("script"); s.id = "fjsbjs"; s.src = SB_JS; s.async = true; document.head.appendChild(s); }
+    s.addEventListener("load", ready);
+    s.addEventListener("error", () => { sbP = null; s.remove(); rej(new Error("net")); });
   });
   return sbP;
 }
@@ -138,6 +144,8 @@ async function prepare(cur){
   try{
     /* not signed in on this device: show the Google button straight away, and load the sign-in library behind it */
     if(!sb && !hasToken()){ keepSetup(); open("login"); loadSB().catch(() => {}); return; }
+    /* we already know this account has no free game and no credits: show the packages now, no trip to the server */
+    if(me && cur.kind === "game" && !me.free && !me.bonus && me.credits < 1){ chip(); return open("credits"); }
     open("loading");
     let s; try{ s = await session(); }catch(e){ return open("neterr"); }
     if(!s){ keepSetup(); return open("login"); }
@@ -191,11 +199,17 @@ render = function(){ const r = _render.apply(this, arguments); try{ chip(); }cat
 
 async function openAccount(){
   if(!sb && !hasToken()){ open("login"); loadSB().catch(() => {}); return; }
-  open("loading");
+  /* the balance on the chip is already known: open the account straight away and refresh it quietly behind */
+  if(me){
+    open("account");
+    refreshMe().then(() => { if(modalState === "account" && me) open("account"); }).catch(() => {});
+    return;
+  }
+  open("wait");
   let s; try{ s = await session(); }catch(e){ return open("neterr"); }
   if(!s) return open("login");
   await refreshMe();
-  open(me ? "account" : "neterr");
+  if(modalState === "wait") open(me ? "account" : "neterr");
 }
 
 /* ---------- modal ---------- */
@@ -249,11 +263,14 @@ function body(st){
   const n = me ? me.credits : 0;
   switch(st){
     case "loading": return `<div class="fjp-spin" aria-hidden="true"></div><p>لحظة… نجهّز أسئلتكم</p>`;
+    case "wait": return `<div class="fjp-spin" aria-hidden="true"></div><p>لحظة…</p>`;
+    case "buy": return `${buyHTML()}${me ? `<p class="fjp-sub">عندك كود؟ اكتبه هنا:</p>${codeHTML()}` : ""}<button class="fjp-link" data-fjp="close">رجوع</button>`;
     case "neterr": return `<h3>ما قدرنا نتصل 😕</h3><p>تأكدوا من الإنترنت وجربوا مرة ثانية.</p><button class="fjp-gold" data-fjp="close">تمام</button>`;
     case "login": return `<h3>سجّل دخولك عشان تبدأ</h3><p>🎁 أول لعبة <b>مجانية</b> لكل حساب، وبعدها <b>لعبة مجانية كل ٣ شهور</b>.</p>
       ${googleBtn()}<small class="fjp-note">ضغطة وحدة بس، وفنجان يتذكركم على هذا الجهاز.</small>
       <small class="fjp-note">نستخدم حسابك بس عشان نحفظ رصيدك والأسئلة اللي لعبتوها. <a href="privacy.html" style="color:#ffe7b0">سياسة الخصوصية</a> • <a href="terms.html" style="color:#ffe7b0">الشروط</a></small>
-      <button class="fjp-try" data-fjp="try">🎮 أو جرّبوا لعبة جاهزة الحين بدون تسجيل</button>`;
+      <button class="fjp-try" data-fjp="try">🎮 أو جرّبوا لعبة جاهزة الحين بدون تسجيل</button>
+      <button class="fjp-link" data-fjp="buy">🎟️ شوف الباقات والأسعار</button>`;
     case "trialdone": return `<div class="fjp-big">🎉</div><h3>عجبتكم التجربة؟</h3><p>سجّلوا دخولكم وخذوا <b>لعبة فئات كاملة مجانية</b> تختارون فئاتها بنفسكم من أكثر من ١٥٠ فئة، و<b>لعبة حروف مجانية</b> بعد.</p>
       ${googleBtn()}
       <button class="fjp-link" data-fjp="close">لاحقاً</button>`;
@@ -262,7 +279,7 @@ function body(st){
       <button class="fjp-try" data-fjp="try">🎮 أو جرّبوا لعبة الفئات التجريبية بدون تسجيل</button>`;
     case "credits": case "credits-tour": case "credits-letters": return `<h3>${st === "credits-tour" ? "البطولة تحتاج لعبتين من رصيدكم" : st === "credits-letters" ? "لعبة الحروف المجانية انلعبت 🔤" : "خلصت لعباتكم 🎟️"}</h3>
       <p>${st === "credits-tour" ? "البطولة كاملة بكل مبارياتها تنحسب لعبتين بس." : st === "credits-letters" ? "الرصيد واحد لكل الألعاب: لعبة الحروف بلعبة من رصيدكم." : "اللعبة المجانية انلعبت، وكل لعبة جديدة تحتاج رصيد."} رصيدكم الحين: <b>${n}</b></p>
-      ${codeHTML()}${buyHTML()}<button class="fjp-link" data-fjp="close">رجوع</button>`;
+      ${buyHTML()}<p class="fjp-sub">عندك كود؟ اكتبه هنا:</p>${codeHTML()}<button class="fjp-link" data-fjp="close">رجوع</button>`;
     case "gift": return `<div class="fjp-big">🎁</div><h3>وصلتك هدية من فنجان!</h3>
       <p>سجّل دخولك بحساب Google، والكود <b dir="ltr">${e_(lsGet(LSGIFT) || "")}</b> يتفعّل لك على طول.</p>
       ${googleBtn()}
@@ -273,7 +290,7 @@ function body(st){
       <p class="fjp-msg" id="fjpmsg" role="status"></p><button class="fjp-gold" data-fjp="go">ابدأ اللعب ▶</button><button class="fjp-link" data-fjp="close">لاحقاً</button>`;
     case "account": return `<h3>حسابي</h3><p class="fjp-mail" dir="ltr">${e_(me.email || "")}</p>
       <div class="fjp-bal"><div><b>${n}</b><small>لعبات في رصيدك</small></div>${me.free ? `<div><b>🎁</b><small>لعبة فئات مجانية</small></div>` : ""}${nextHTML()}${me.lfree ? `<div><b>🔤</b><small>لعبة حروف مجانية</small></div>` : ""}</div>
-      <p class="fjp-sub">عندك كود؟ اكتبه هنا:</p>${codeHTML()}${inviteHTML()}${buyHTML()}
+      ${buyHTML()}<p class="fjp-sub">عندك كود؟ اكتبه هنا:</p>${codeHTML()}${inviteHTML()}
       <div class="fjp-row">${me.admin ? `<a class="fjp-link" href="admin.html">⚙️ صفحة المالك</a>` : ""}<button class="fjp-link" data-fjp="signout">تسجيل خروج</button><button class="fjp-link" data-fjp="close">إغلاق</button></div>`;
   }
   return "";
@@ -286,7 +303,7 @@ function open(st){
     m.addEventListener("click", onModal); m.addEventListener("submit", onModal);
     document.body.appendChild(m);
   }
-  m.innerHTML = `<div class="fjp-card">${st === "loading" ? "" : `<button class="fjp-x" data-fjp="close" aria-label="إغلاق">✕</button>`}${body(st)}</div>`;
+  m.innerHTML = `<div class="fjp-card">${st === "loading" || st === "wait" ? "" : `<button class="fjp-x" data-fjp="close" aria-label="إغلاق">✕</button>`}${body(st)}</div>`;
   m.hidden = false;
 }
 function close(){ const m = $("fjpay"); if(m) m.hidden = true; modalState = null; }
@@ -297,7 +314,7 @@ async function onModal(ev){
   const a = t.dataset.fjp;
   if(ev.type === "click" && a === "redeem") return;
   ev.preventDefault(); ev.stopPropagation();
-  if(a === "bg"){ if(modalState !== "loading") close(); return; }
+  if(a === "bg"){ if(modalState !== "loading" && modalState !== "wait") close(); return; }
   if(a === "close"){ close(); try{ sessionStorage.removeItem(SSRES); }catch(e){} return; }
   if(a === "try"){ close(); window.FJTRY && FJTRY.start(); return; }
   if(a === "gift-on" || a === "gift-off"){
@@ -327,6 +344,7 @@ async function onModal(ev){
     }catch(e){ open("neterr"); }
     return;
   }
+  if(a === "buy"){ giftMode = false; open("buy"); return; }
   if(a === "signout"){ try{ await loadSB(); await sb.auth.signOut(); }catch(e){} me = null; chip(); close(); render(); return; }
   if(a === "redeem"){
     const inp = $("fjpcode"), msg = $("fjpmsg"), code = (inp && inp.value || "").trim();
@@ -369,6 +387,7 @@ const _sl = startLetters;
 startLetters = async function(){
   if(lbusy) return;
   if(!sb && !hasToken()){ open("letters"); loadSB().catch(() => {}); return; }
+  if(me && !me.lfree && me.credits < 1){ chip(); return open("credits-letters"); }
   lbusy = true; open("loading");
   try{
     let s; try{ s = await session(); }catch(e){ return open("neterr"); }
@@ -420,6 +439,10 @@ async function pending(){
   return true;
 }
 
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-fjpbuy]"); if(!b) return;
+  e.preventDefault(); giftMode = false; open("buy");
+});
 window.FJPAY = { open, close, signedIn: () => !!(me || hasToken()), get me(){ return me; } };
 
 /* ---------- styles ---------- */
@@ -489,10 +512,16 @@ document.head.appendChild(css);
   try{ hasSession = Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k)); }catch(e){}
   readLinks();
   chip();
-  if(!returning && !hasSession){ if(lsGet(LSGIFT)){ open("gift"); loadSB().catch(() => {}); } return; }
+  if(!returning && !hasSession){
+    if(lsGet(LSGIFT)){ open("gift"); loadSB().catch(() => {}); }
+    /* so the Google button answers at once later: fetch the sign-in library quietly once the page has settled */
+    else { const pre = () => setTimeout(() => loadSB().catch(() => {}), 1500); document.readyState === "complete" ? pre() : addEventListener("load", pre, {once: true}); }
+    return;
+  }
   try{
     await loadSB();
-    if(returning){ for(let i = 0; i < 20 && !(await session()); i++) await new Promise(r => setTimeout(r, 150)); }
+    /* getSession() waits for the client to finish the Google code exchange; one short retry is enough */
+    if(returning && !(await session())) await new Promise(r => setTimeout(r, 300));
     await refreshMe();
     if(returning){
       const u = new URL(location.href); u.searchParams.delete("code"); u.searchParams.delete("state");

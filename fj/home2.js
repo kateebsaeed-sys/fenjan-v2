@@ -54,6 +54,7 @@ function hero(){
       <div class="hx-track">${L.map(card).join("")}</div>
     </div>
     <div class="hx-dots" aria-hidden="true">${L.map((_, i) => `<button tabindex="-1" data-hxdot="${i}"></button>`).join("")}</div>
+    <button class="hx-buy" type="button" data-fjpbuy>🎟️ الباقات والأسعار <small>من ١ ر.ع</small></button>
   </section>`;
 }
 
